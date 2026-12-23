@@ -3,16 +3,16 @@
 Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
-02 — Initialiser Vite, React et TypeScript : réalisée le 2026-12-23, en attente de validation.
+03 — Installer les dépendances 3D : réalisée le 2026-12-23, en attente de validation.
 
 ## Étapes terminées
-01 — Analyser et vérifier l'environnement (validée).
+01 et 02 (validées).
 
 ## Étapes restantes
-03 à 100, après validation de la 02.
+04 à 100, après validation de la 03.
 
 ## Fonctionnalités opérationnelles
-Projet qui démarre, se type et se compile. Écran provisoire seulement.
+Projet qui démarre, se type et se compile. Bibliothèques 3D installées, pas encore utilisées dans l'application.
 
 ## Fonctionnalités incomplètes
 Aucune.
@@ -35,6 +35,8 @@ zustand 5.1.1, vitest 5.1.2, eslint 10.17.0, prettier 3.10.3, idb 8.0.4.
 - Performances et rendu final non mesurables ici (pas de GPU).
 - L'atelier distant est temporaire : prévoir un dépôt GitHub.
 
+- Avertissement console « THREE.Clock deprecated » avec @react-three/fiber 9.8.2 et three 0.188 (sans effet sur le rendu testé).
+
 ## Points à décider
 - Dépôt GitHub (compte pas encore relié à Claude).
 - Proposition : installer Vitest à l'étape 04 au lieu de l'étape 10.
@@ -42,4 +44,4 @@ zustand 5.1.1, vitest 5.1.2, eslint 10.17.0, prettier 3.10.3, idb 8.0.4.
 Machine cible : Windows, RTX 4060, 32 Go de RAM.
 
 ## Prochaine étape autorisée
-Aucune tant que l'étape 02 n'est pas validée. Ensuite : 03.
+Aucune tant que l'étape 03 n'est pas validée. Ensuite : 04.

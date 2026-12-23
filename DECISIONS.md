@@ -13,3 +13,6 @@ Images de démonstration retirées. Le linter est retiré jusqu'à l'étape 04 (
 
 ## npm
 Raison : livré avec Node.js, rien de plus à installer sous Windows.
+
+## three limité à ~0.188
+Raison : version testée ; three peut casser des interfaces d'une version mineure à l'autre.

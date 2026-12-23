@@ -9,7 +9,7 @@
 - docs/ : cahier des charges
 
 ## Dépendances
-React 19.3 et React DOM. Vite 8, TypeScript 6.0 (développement).
+React 19.3 et React DOM. three 0.188, @react-three/fiber 9, @react-three/drei 10 (installés, utilisés à partir de l'étape 21). Vite 8, TypeScript 6.0 (développement).
 
 ## Moteurs et circulation des données
 Aucun pour le moment. Les modules seront définis à l'étape 05.
