@@ -1,8 +1,9 @@
 # Architecture
 
-## Organisation actuelle (étape 06)
+## Organisation actuelle (étape 07)
 
 - src/config : paramètres globaux, utilisables par toutes les couches, sans dépendance
+- src/logging : journal sans dépendance ; la sortie console est dans src/app/logging.ts
 - src/app : assemblage et démarrage de l'application
 - src/ui : interface React
 - src/rendering : rendu 3D

@@ -8,3 +8,4 @@
 - Étape 04 : options TypeScript renforcées, ESLint avec règles typées, Prettier, script `npm run check`.
 - Étape 05 : architecture modulaire, écran provisoire déplacé dans src/app, règles de dépendances.
 - Étape 06 : paramètres globaux (nom, version, niveaux de qualité graphique).
+- Étape 07 : journal avec niveaux et historique, écran d'erreur, capture des erreurs globales.

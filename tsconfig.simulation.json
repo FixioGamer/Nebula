@@ -5,5 +5,5 @@
     "lib": ["ES2023"],
     "types": []
   },
-  "include": ["src/simulation", "src/config"]
+  "include": ["src/simulation", "src/config", "src/logging"]
 }

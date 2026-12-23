@@ -4,19 +4,19 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-06 — Configurer les paramètres globaux : réalisée le 2026-12-23, en attente de validation.
+07 — Ajouter les logs et la gestion des erreurs : réalisée le 2026-12-23, en attente de validation.
 
 ## Étapes terminées
 
-01 à 05 (validées).
+01 à 06 (validées).
 
 ## Étapes restantes
 
-07 à 100, après validation de la 06.
+08 à 100, après validation de la 07.
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. Vérification des types, lint et format par `npm run check`. Bibliothèques 3D installées, pas encore utilisées.
+Projet qui démarre et se compile. `npm run check`. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Bibliothèques 3D installées, pas encore utilisées.
 
 ## Fonctionnalités incomplètes
 
@@ -54,4 +54,4 @@ Machine cible : Windows, RTX 4060, 32 Go de RAM.
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 06 n'est pas validée. Ensuite : 07.
+Aucune tant que l'étape 07 n'est pas validée. Ensuite : 08.

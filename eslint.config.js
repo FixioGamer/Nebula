@@ -42,6 +42,13 @@ export default defineConfig([
   forbidLayers('rendering', 'app|ui|persistence'),
   forbidLayers('persistence', 'app|ui|rendering'),
   forbidLayers('config', 'app|ui|rendering|persistence|simulation'),
+  forbidLayers('logging', 'app|ui|rendering|persistence|simulation'),
+  {
+    // Les messages passent par le journal.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/app/logging.ts'],
+    rules: { 'no-console': 'error' },
+  },
   {
     // Le moteur reste autonome et déterministe.
     files: ['src/simulation/**/*.ts'],
