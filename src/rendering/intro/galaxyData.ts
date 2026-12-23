@@ -91,9 +91,28 @@ function barPoint(random: Random): Rgb {
 }
 
 export function generateGalaxy(starCount: number, seed = 2026): GalaxyData {
+  const steps = galaxySteps(starCount, seed)
+  let step = steps.next()
+  while (!step.done) step = steps.next()
+  return step.value
+}
+
+/**
+ * Même calcul, découpé en tranches : chaque valeur produite est la part des points
+ * réellement créés (de 0 à 1), pour afficher une progression sans bloquer l'écran.
+ */
+export function* galaxySteps(
+  starCount: number,
+  seed = 2026,
+): Generator<number, GalaxyData> {
+  const glowCount = Math.round(starCount / 40)
+  const dustCount = Math.round(starCount / 25)
+  const total = starCount + glowCount + dustCount
+  const slice = Math.max(1, Math.ceil(total / 25))
   const random = createRandom(seed)
   const stars = createCloud(starCount)
   for (let i = 0; i < starCount; i++) {
+    if (i > 0 && i % slice === 0) yield i / total
     const kind = random()
     const light = 0.45 + random() * 0.55
     const tint = (r: number, g: number, b: number): Rgb => [
@@ -125,7 +144,8 @@ export function generateGalaxy(starCount: number, seed = 2026): GalaxyData {
     }
   }
 
-  const glowCount = Math.round(starCount / 40)
+  yield starCount / total
+
   const glow = createCloud(glowCount)
   for (let i = 0; i < glowCount; i++) {
     if (random() < 0.25) {
@@ -135,7 +155,8 @@ export function generateGalaxy(starCount: number, seed = 2026): GalaxyData {
     }
   }
 
-  const dustCount = Math.round(starCount / 25)
+  yield (starCount + glowCount) / total
+
   const dust = createCloud(dustCount)
   for (let i = 0; i < dustCount; i++) {
     // Les bandes de poussière longent le bord intérieur des bras.
@@ -145,6 +166,7 @@ export function generateGalaxy(starCount: number, seed = 2026): GalaxyData {
     setPoint(dust, i, position, [0.05, 0.03, 0.06], (0.05 + random() * 0.13) * fade)
   }
 
+  yield 1
   return { stars, glow, dust }
 }
 

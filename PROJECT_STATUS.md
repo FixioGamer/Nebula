@@ -16,7 +16,7 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 24 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Store des réglages et sauvegarde locale (testés, pas encore utilisés par l'écran). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). Le niveau de qualité par défaut s'applique à ce décor.
+Projet qui démarre et se compile. `npm run check` (types, lint, format, 27 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Store des réglages et sauvegarde locale (testés, pas encore utilisés par l'écran). Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). Le niveau de qualité par défaut s'applique à ce décor.
 
 ## Fonctionnalités incomplètes
 

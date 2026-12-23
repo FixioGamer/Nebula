@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useMemo, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
   AdditiveBlending,
   NormalBlending,
@@ -8,7 +8,12 @@ import {
   type ShaderMaterial,
 } from 'three'
 import { GRAPHICS_PRESETS, type QualityLevel } from '../../config/index.ts'
-import { generateBackdrop, generateGalaxy, type PointCloud } from './galaxyData.ts'
+import {
+  galaxySteps,
+  generateBackdrop,
+  type GalaxyData,
+  type PointCloud,
+} from './galaxyData.ts'
 
 const STAR_COUNTS: Record<QualityLevel, number> = {
   low: 30_000,
@@ -18,7 +23,10 @@ const STAR_COUNTS: Record<QualityLevel, number> = {
 }
 
 /** Secondes pour un tour complet. */
-const TURN_DURATION = 240
+const TURN_DURATION = 100
+
+/** Position moyenne de la caméra, et durée de son approche à l'ouverture. */
+const CAMERA = { distance: 11.2, elevation: 0.7, arrival: 3 }
 
 const vertexShader = /* glsl */ `
   attribute float aSize;
@@ -103,9 +111,71 @@ function Cloud({
   )
 }
 
-function Galaxy({ count, moving }: { readonly count: number; readonly moving: boolean }) {
+/** Crée les étoiles par tranches pour que la barre de chargement puisse avancer. */
+function useGalaxyData(count: number, onProgress: (fraction: number) => void) {
+  const [data, setData] = useState<GalaxyData | null>(null)
+
+  useEffect(() => {
+    const steps = galaxySteps(count)
+    let timer = window.setTimeout(function next() {
+      const step = steps.next()
+      if (step.done) {
+        setData(step.value)
+        return
+      }
+      onProgress(step.value)
+      timer = window.setTimeout(next)
+    })
+    return () => window.clearTimeout(timer)
+  }, [count, onProgress])
+
+  return data
+}
+
+/** La caméra approche à l'ouverture puis oscille lentement autour de la galaxie. */
+function CameraMotion({ moving }: { readonly moving: boolean }) {
+  const elapsed = useRef(0)
+
+  useFrame(({ camera }, delta) => {
+    if (!moving) return
+    elapsed.current += Math.min(delta, 0.1)
+    const t = elapsed.current
+    const remaining = Math.pow(1 - Math.min(1, t / CAMERA.arrival), 3)
+    const distance = CAMERA.distance * (1 + remaining * 0.8)
+    const elevation = CAMERA.elevation + Math.sin((t * Math.PI * 2) / 40) * 0.08
+    const azimuth = Math.sin((t * Math.PI * 2) / 60) * 0.18
+    camera.position.set(
+      Math.sin(azimuth) * Math.cos(elevation) * distance,
+      Math.sin(elevation) * distance,
+      Math.cos(azimuth) * Math.cos(elevation) * distance,
+    )
+    camera.lookAt(0, 0, 0)
+  })
+
+  return null
+}
+
+/** Signale que la galaxie est réellement dessinée (après quelques images). */
+function FirstFrames({ onReady }: { readonly onReady: () => void }) {
+  const frames = useRef(0)
+
+  useFrame(({ invalidate }) => {
+    if (frames.current > 2) return
+    frames.current++
+    if (frames.current > 2) onReady()
+    else invalidate()
+  })
+
+  return null
+}
+
+interface GalaxyProps {
+  readonly data: GalaxyData
+  readonly moving: boolean
+}
+
+function Galaxy({ data, moving }: GalaxyProps) {
   const spin = useRef<Group>(null)
-  const data = useMemo(() => generateGalaxy(count), [count])
   const aspect = useThree((state) => state.size.width / state.size.height)
   const wide = aspect > 1
   // Grand écran : galaxie à droite du titre. Écran étroit : au-dessus.
@@ -161,21 +231,41 @@ function subscribeMotion(onChange: () => void) {
   return () => query.removeEventListener('change', onChange)
 }
 
-export default function IntroGalaxy({ quality }: { readonly quality: QualityLevel }) {
+interface IntroGalaxyProps {
+  readonly quality: QualityLevel
+  /** Part des étoiles créées, de 0 à 1. */
+  readonly onProgress: (fraction: number) => void
+  readonly onReady: () => void
+}
+
+export default function IntroGalaxy({ quality, onProgress, onReady }: IntroGalaxyProps) {
   const moving = !useSyncExternalStore(
     subscribeMotion,
     () => window.matchMedia(reducedMotion).matches,
   )
   const settings = GRAPHICS_PRESETS[quality]
+  const data = useGalaxyData(STAR_COUNTS[quality], onProgress)
+
+  if (!data) return null
 
   return (
     <Canvas
-      camera={{ position: [0, 7.2, 8.6], fov: 45 }}
+      className="fade-in"
+      camera={{
+        position: [
+          0,
+          Math.sin(CAMERA.elevation) * CAMERA.distance,
+          Math.cos(CAMERA.elevation) * CAMERA.distance,
+        ],
+        fov: 45,
+      }}
       dpr={[1, settings.maxPixelRatio]}
       gl={{ antialias: settings.antialias }}
       frameloop={moving ? 'always' : 'demand'}
     >
-      <Galaxy count={STAR_COUNTS[quality]} moving={moving} />
+      <CameraMotion moving={moving} />
+      <Galaxy data={data} moving={moving} />
+      <FirstFrames onReady={onReady} />
     </Canvas>
   )
 }
