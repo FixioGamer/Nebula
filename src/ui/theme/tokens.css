@@ -1,0 +1,29 @@
+/*
+ * Couleurs tirées des raies d'émission des nébuleuses :
+ * hydrogène (rose), oxygène (turquoise), soufre (ambre).
+ */
+:root {
+  --color-night: #0b1026;
+  --color-panel: #151c3b;
+  --color-line: #2b355f;
+  --color-starlight: #edf1ff;
+  --color-haze: #9aa6c8;
+  --color-hydrogen: #ff6f91;
+  --color-oxygen: #4fd6c6;
+  --color-sulfur: #ffc36b;
+
+  --font-display: 'Michroma', sans-serif;
+  --font-text: 'IBM Plex Sans', system-ui, sans-serif;
+
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-title: 1.5rem;
+  --text-wordmark: clamp(1.75rem, 7vw, 3.5rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  --space-4: 4rem;
+
+  --radius-control: 2px;
+}

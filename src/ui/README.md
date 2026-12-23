@@ -5,4 +5,4 @@
 Peut utiliser la simulation, jamais le rendu 3D.
 
 Développé à partir de : l’étape 11.
-Aucun code pour le moment.
+Contient le logo et le thème.

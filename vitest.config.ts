@@ -7,5 +7,7 @@ export default defineConfig({
     environment: 'node',
     restoreMocks: true,
     unstubGlobals: true,
+    // Sans cela, Vitest vide les fichiers CSS importés.
+    css: { include: [/tokens\.css/] },
   },
 })

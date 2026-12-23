@@ -4,19 +4,19 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-10 — Mettre en place les tests et la documentation initiale : réalisée le 2026-12-23, en attente de validation. Elle termine la phase 1.
+11 — Créer l'identité visuelle : réalisée le 2026-12-23, en attente de validation.
 
 ## Étapes terminées
 
-01 à 09 (validées).
+01 à 10 (validées). Phase 1 terminée.
 
 ## Étapes restantes
 
-11 à 100, après validation de la 10.
+12 à 100, après validation de la 11.
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 17 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Store des réglages et sauvegarde locale (testés, pas encore utilisés par l'écran). Bibliothèques 3D installées, pas encore utilisées.
+Projet qui démarre et se compile. `npm run check` (types, lint, format, 22 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Store des réglages et sauvegarde locale (testés, pas encore utilisés par l'écran). Bibliothèques 3D installées, pas encore utilisées.
 
 ## Fonctionnalités incomplètes
 
@@ -54,4 +54,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 10 n'est pas validée. Ensuite : 11.
+Aucune tant que l'étape 11 n'est pas validée. Ensuite : 12.

@@ -1,0 +1,67 @@
+@import './tokens.css';
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-text);
+  font-size: 100%;
+  line-height: 1.5;
+  background: var(--color-night);
+  color: var(--color-starlight);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) clamp(1.25rem, 8vw, 8rem);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+}
+
+p {
+  margin: 0;
+  max-width: 34rem;
+}
+
+.wordmark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-wordmark);
+  letter-spacing: 0.08em;
+}
+
+.muted {
+  color: var(--color-haze);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font: inherit;
+  color: var(--color-night);
+  background: var(--color-oxygen);
+  border: 0;
+  border-radius: var(--radius-control);
+  padding: var(--space-1) var(--space-2);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sulfur);
+  outline-offset: 3px;
+}
