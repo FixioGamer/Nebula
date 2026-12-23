@@ -4,15 +4,15 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-05 — Construire l'architecture modulaire : réalisée le 2026-12-23, en attente de validation.
+06 — Configurer les paramètres globaux : réalisée le 2026-12-23, en attente de validation.
 
 ## Étapes terminées
 
-01 à 04 (validées).
+01 à 05 (validées).
 
 ## Étapes restantes
 
-06 à 100, après validation de la 05.
+07 à 100, après validation de la 06.
 
 ## Fonctionnalités opérationnelles
 
@@ -20,7 +20,7 @@ Projet qui démarre et se compile. Vérification des types, lint et format par `
 
 ## Fonctionnalités incomplètes
 
-Les modules sont définis (dossiers et règles) mais ne contiennent aucun code.
+Les modules de simulation ne contiennent aucun code. Les réglages graphiques sont définis mais pas encore appliqués (étape 21).
 
 ## Environnement constaté (atelier distant)
 
@@ -54,4 +54,4 @@ Machine cible : Windows, RTX 4060, 32 Go de RAM.
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 05 n'est pas validée. Ensuite : 06.
+Aucune tant que l'étape 06 n'est pas validée. Ensuite : 07.

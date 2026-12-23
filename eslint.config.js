@@ -41,6 +41,7 @@ export default defineConfig([
   forbidLayers('ui', 'app|rendering|persistence'),
   forbidLayers('rendering', 'app|ui|persistence'),
   forbidLayers('persistence', 'app|ui|rendering'),
+  forbidLayers('config', 'app|ui|rendering|persistence|simulation'),
   {
     // Le moteur reste autonome et déterministe.
     files: ['src/simulation/**/*.ts'],
