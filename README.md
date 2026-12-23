@@ -3,6 +3,7 @@
 Générateur d'univers procéduraux et moteur d'exploration planétaire (en développement).
 
 ## Lancer le projet sous Windows
+
 Prérequis : Node.js 22 LTS (22.12 ou plus) depuis https://nodejs.org
 
 Dans un terminal ouvert dans le dossier du projet :
@@ -13,4 +14,5 @@ Dans un terminal ouvert dans le dossier du projet :
 Puis ouvrir l'adresse affichée (http://localhost:5173). Ctrl+C pour arrêter.
 
 ## Récupérer les mises à jour (GitHub Desktop)
+
 Cliquer sur « Fetch origin » puis « Pull origin », et relancer `npm install` avant `npm run dev`.

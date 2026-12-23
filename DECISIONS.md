@@ -1,18 +1,29 @@
 # Décisions techniques
 
 ## TypeScript 6.0 au lieu de 7.1
+
 Raison : typescript-eslint exige TypeScript < 6.1.
 Alternative : TypeScript 7.1 avec oxlint (fourni par le modèle Vite).
 Conséquence : à réévaluer quand l'outillage prendra en charge la 7.x.
 
 ## React limité à ~19.3
+
 Raison : @react-three/fiber exige React < 19.4.
 
 ## Modèle Vite allégé
+
 Images de démonstration retirées. Le linter est retiré jusqu'à l'étape 04 (outils de qualité).
 
 ## npm
+
 Raison : livré avec Node.js, rien de plus à installer sous Windows.
 
 ## three limité à ~0.188
+
 Raison : version testée ; three peut casser des interfaces d'une version mineure à l'autre.
+
+## ESLint et Prettier
+
+Raison : ESLint avec typescript-eslint détecte les erreurs liées aux types et aux hooks React ; Prettier gère le format.
+Alternative : oxlint (modèle Vite), plus rapide.
+Conséquence : TypeScript reste en 6.0.
