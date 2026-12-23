@@ -65,3 +65,24 @@ button {
   outline: 2px solid var(--color-sulfur);
   outline-offset: 3px;
 }
+
+.scenery {
+  position: fixed;
+  inset: 0;
+}
+
+/* Écran de démarrage : un voile garde le texte lisible sur la galaxie. */
+main.start {
+  position: relative;
+  min-height: 100dvh;
+  background: linear-gradient(90deg, rgb(11 16 38 / 85%), rgb(11 16 38 / 0%) 55%);
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  main.start {
+    justify-content: flex-end;
+    padding-bottom: var(--space-4);
+    background: linear-gradient(0deg, var(--color-night) 15%, rgb(11 16 38 / 0%) 55%);
+  }
+}

@@ -13,3 +13,4 @@
 - Étape 09 : sauvegarde locale versionnée (IndexedDB et mémoire).
 - Étape 10 : Vitest et 17 tests, documentation initiale. Fin de la phase 1.
 - Étape 11 : identité visuelle (couleurs, polices, logo, icône), test de contraste.
+- Étape 12 : écran de démarrage avec galaxie 3D animée.

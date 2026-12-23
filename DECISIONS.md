@@ -39,3 +39,9 @@ Conséquence : Math.random et Date.now y sont interdits.
 Raison : besoin limité à quatre opérations.
 Alternative : idb.
 Conséquence : une version de sauvegarde inconnue est refusée ; les migrations seront écrites à la version 2.
+
+## Galaxie d'introduction anticipée
+
+Raison : demande pour l'écran de démarrage, avant l'initialisation de la scène 3D (étape 21).
+Alternative : une photo ; aucune photo de la Voie lactée vue de l'extérieur n'existe.
+Conséquence : décor autonome dans src/rendering/intro, avec son propre tirage à graine. La scène principale reste à construire aux étapes 21 et suivantes.
