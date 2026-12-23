@@ -9,3 +9,4 @@
 - Étape 05 : architecture modulaire, écran provisoire déplacé dans src/app, règles de dépendances.
 - Étape 06 : paramètres globaux (nom, version, niveaux de qualité graphique).
 - Étape 07 : journal avec niveaux et historique, écran d'erreur, capture des erreurs globales.
+- Étape 08 : store Zustand des réglages.

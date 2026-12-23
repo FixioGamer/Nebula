@@ -1,9 +1,10 @@
 # Architecture
 
-## Organisation actuelle (étape 07)
+## Organisation actuelle (étape 08)
 
 - src/config : paramètres globaux, utilisables par toutes les couches, sans dépendance
 - src/logging : journal sans dépendance ; la sortie console est dans src/app/logging.ts
+- src/state : stores Zustand (réglages), utilisés par ui, rendering et app
 - src/app : assemblage et démarrage de l'application
 - src/ui : interface React
 - src/rendering : rendu 3D
@@ -31,4 +32,4 @@ Dépendances autorisées :
 
 Vérifié par ESLint. tsconfig.simulation.json compile le moteur sans les API du navigateur.
 Les dépendances entre domaines de la simulation seront fixées avec leur code.
-Les stores (étape 08) n'ont pas encore de place définie. Aucun moteur n'est écrit.
+state dépend seulement de config ; simulation et persistence ne l'importent pas. Aucun moteur n'est écrit.

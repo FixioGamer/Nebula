@@ -40,9 +40,10 @@ export default defineConfig([
   },
   forbidLayers('ui', 'app|rendering|persistence'),
   forbidLayers('rendering', 'app|ui|persistence'),
-  forbidLayers('persistence', 'app|ui|rendering'),
-  forbidLayers('config', 'app|ui|rendering|persistence|simulation'),
-  forbidLayers('logging', 'app|ui|rendering|persistence|simulation'),
+  forbidLayers('persistence', 'app|ui|rendering|state'),
+  forbidLayers('config', 'app|ui|rendering|persistence|simulation|state'),
+  forbidLayers('logging', 'app|ui|rendering|persistence|simulation|state'),
+  forbidLayers('state', 'app|ui|rendering|persistence'),
   {
     // Les messages passent par le journal.
     files: ['src/**/*.{ts,tsx}'],
@@ -59,7 +60,7 @@ export default defineConfig([
           patterns: [
             { regex: '^[^.]', message: 'La simulation n’utilise aucune bibliothèque.' },
             {
-              regex: '(^|/)(app|ui|rendering|persistence)(/|$)',
+              regex: '(^|/)(app|ui|rendering|persistence|state)(/|$)',
               message: 'La simulation ne dépend d’aucune autre couche.',
             },
           ],

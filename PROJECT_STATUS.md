@@ -4,15 +4,15 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-07 — Ajouter les logs et la gestion des erreurs : réalisée le 2026-12-23, en attente de validation.
+08 — Mettre en place les stores Zustand : réalisée le 2026-12-23, en attente de validation.
 
 ## Étapes terminées
 
-01 à 06 (validées).
+01 à 07 (validées).
 
 ## Étapes restantes
 
-08 à 100, après validation de la 07.
+09 à 100, après validation de la 08.
 
 ## Fonctionnalités opérationnelles
 
@@ -20,7 +20,7 @@ Projet qui démarre et se compile. `npm run check`. Journal, écran d'erreur ave
 
 ## Fonctionnalités incomplètes
 
-Les modules de simulation ne contiennent aucun code. Les réglages graphiques sont définis mais pas encore appliqués (étape 21).
+Les modules de simulation ne contiennent aucun code. Le store des réglages n'est pas encore relié à l'interface ni sauvegardé ; les niveaux de qualité ne sont pas appliqués (étape 21).
 
 ## Environnement constaté (atelier distant)
 
@@ -54,4 +54,4 @@ Machine cible : Windows, RTX 4060, 32 Go de RAM.
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 07 n'est pas validée. Ensuite : 08.
+Aucune tant que l'étape 08 n'est pas validée. Ensuite : 09.
