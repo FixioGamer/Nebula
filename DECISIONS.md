@@ -27,3 +27,9 @@ Raison : version testée ; three peut casser des interfaces d'une version mineur
 Raison : ESLint avec typescript-eslint détecte les erreurs liées aux types et aux hooks React ; Prettier gère le format.
 Alternative : oxlint (modèle Vite), plus rapide.
 Conséquence : TypeScript reste en 6.0.
+
+## Moteur de simulation isolé
+
+Raison : le faire tourner plus tard dans un Web Worker ou sur un serveur, et le tester sans affichage.
+Alternative : des paquets séparés (monorepo), jugés trop lourds pour le moment.
+Conséquence : Math.random et Date.now y sont interdits.

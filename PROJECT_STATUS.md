@@ -4,15 +4,15 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-04 — Configurer TypeScript et les outils de qualité : réalisée le 2026-12-23, en attente de validation.
+05 — Construire l'architecture modulaire : réalisée le 2026-12-23, en attente de validation.
 
 ## Étapes terminées
 
-01 à 03 (validées).
+01 à 04 (validées).
 
 ## Étapes restantes
 
-05 à 100, après validation de la 04.
+06 à 100, après validation de la 05.
 
 ## Fonctionnalités opérationnelles
 
@@ -20,7 +20,7 @@ Projet qui démarre et se compile. Vérification des types, lint et format par `
 
 ## Fonctionnalités incomplètes
 
-Aucune.
+Les modules sont définis (dossiers et règles) mais ne contiennent aucun code.
 
 ## Environnement constaté (atelier distant)
 
@@ -54,4 +54,4 @@ Machine cible : Windows, RTX 4060, 32 Go de RAM.
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 04 n'est pas validée. Ensuite : 05.
+Aucune tant que l'étape 05 n'est pas validée. Ensuite : 06.

@@ -6,6 +6,19 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
+// Interdit à un module d'importer les couches indiquées.
+const forbidLayers = (folder, layers) => ({
+  files: [`src/${folder}/**/*.{ts,tsx}`],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: [{ regex: `(^|/)(${layers})(/|$)`, message: 'Couche interdite ici.' }],
+      },
+    ],
+  },
+})
+
 export default defineConfig([
   globalIgnores(['dist']),
   {
@@ -23,6 +36,32 @@ export default defineConfig([
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
+    },
+  },
+  forbidLayers('ui', 'app|rendering|persistence'),
+  forbidLayers('rendering', 'app|ui|persistence'),
+  forbidLayers('persistence', 'app|ui|rendering'),
+  {
+    // Le moteur reste autonome et déterministe.
+    files: ['src/simulation/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { regex: '^[^.]', message: 'La simulation n’utilise aucune bibliothèque.' },
+            {
+              regex: '(^|/)(app|ui|rendering|persistence)(/|$)',
+              message: 'La simulation ne dépend d’aucune autre couche.',
+            },
+          ],
+        },
+      ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'Math', property: 'random', message: 'Utiliser une graine.' },
+        { object: 'Date', property: 'now', message: 'Recevoir le temps en paramètre.' },
+      ],
     },
   },
 ])

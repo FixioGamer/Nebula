@@ -1,12 +1,12 @@
 # Architecture
 
-## Organisation actuelle (étape 02)
+## Organisation actuelle (étape 05)
 
-- index.html : page hôte
-- src/main.tsx : point d'entrée React
-- src/App.tsx : écran provisoire
-- src/index.css : style minimal
-- vite.config.ts, tsconfig*.json : construction et typage
+- src/app : assemblage et démarrage de l'application
+- src/ui : interface React
+- src/rendering : rendu 3D
+- src/persistence : sauvegardes
+- src/simulation : moteur en TypeScript pur, un dossier par domaine (voir leurs README)
 - docs/ : cahier des charges
 
 ## Qualité
@@ -21,4 +21,12 @@ React 19.3 et React DOM. three 0.188, @react-three/fiber 9, @react-three/drei 10
 
 ## Moteurs et circulation des données
 
-Aucun pour le moment. Les modules seront définis à l'étape 05.
+Dépendances autorisées :
+
+- app → ui, rendering, persistence, simulation
+- ui, rendering, persistence → simulation
+- simulation → rien d'extérieur
+
+Vérifié par ESLint. tsconfig.simulation.json compile le moteur sans les API du navigateur.
+Les dépendances entre domaines de la simulation seront fixées avec leur code.
+Les stores (étape 08) n'ont pas encore de place définie. Aucun moteur n'est écrit.
