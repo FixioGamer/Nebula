@@ -1,0 +1,45 @@
+# NEBULA — État du projet
+
+Référence : docs/CAHIER_DES_CHARGES.md
+
+## Étape actuelle
+02 — Initialiser Vite, React et TypeScript : réalisée le 2026-12-23, en attente de validation.
+
+## Étapes terminées
+01 — Analyser et vérifier l'environnement (validée).
+
+## Étapes restantes
+03 à 100, après validation de la 02.
+
+## Fonctionnalités opérationnelles
+Projet qui démarre, se type et se compile. Écran provisoire seulement.
+
+## Fonctionnalités incomplètes
+Aucune.
+
+## Environnement constaté (atelier distant)
+- Au départ (étape 01) : dossier vide, pas de dépôt Git.
+- Ubuntu 24.04, x86_64, 2 cœurs, 7,8 Go de RAM, 61 Go libres.
+- Node 22.24.0, npm 10.9.9, pnpm 10.28.0, Git 2.43.0, Python 3.13.
+- Registre npm accessible.
+- Chrome 159 + Playwright : WebGL2 en rendu logiciel (llvmpipe), pas de GPU, pas de WebGPU.
+
+## Versions npm relevées le 2026-12-23
+vite 8.4.5, react 19.3.1, typescript 7.1.2 (6.0.3 retenue, voir ci-dessous),
+three 0.188.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9,
+zustand 5.1.1, vitest 5.1.2, eslint 10.17.0, prettier 3.10.3, idb 8.0.4.
+
+## Contraintes et problèmes connus
+- typescript-eslint exige TypeScript < 6.1 : utiliser TypeScript 6.0.x.
+- @react-three/fiber exige React >= 19 < 19.4 : garder React en ~19.3.
+- Performances et rendu final non mesurables ici (pas de GPU).
+- L'atelier distant est temporaire : prévoir un dépôt GitHub.
+
+## Points à décider
+- Dépôt GitHub (compte pas encore relié à Claude).
+- Proposition : installer Vitest à l'étape 04 au lieu de l'étape 10.
+
+Machine cible : Windows, RTX 4060, 32 Go de RAM.
+
+## Prochaine étape autorisée
+Aucune tant que l'étape 02 n'est pas validée. Ensuite : 03.
