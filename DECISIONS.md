@@ -33,3 +33,9 @@ Conséquence : TypeScript reste en 6.0.
 Raison : le faire tourner plus tard dans un Web Worker ou sur un serveur, et le tester sans affichage.
 Alternative : des paquets séparés (monorepo), jugés trop lourds pour le moment.
 Conséquence : Math.random et Date.now y sont interdits.
+
+## IndexedDB sans bibliothèque
+
+Raison : besoin limité à quatre opérations.
+Alternative : idb.
+Conséquence : une version de sauvegarde inconnue est refusée ; les migrations seront écrites à la version 2.

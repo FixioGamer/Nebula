@@ -1,6 +1,6 @@
 # Architecture
 
-## Organisation actuelle (étape 08)
+## Organisation actuelle (étape 09)
 
 - src/config : paramètres globaux, utilisables par toutes les couches, sans dépendance
 - src/logging : journal sans dépendance ; la sortie console est dans src/app/logging.ts
@@ -8,7 +8,7 @@
 - src/app : assemblage et démarrage de l'application
 - src/ui : interface React
 - src/rendering : rendu 3D
-- src/persistence : sauvegardes
+- src/persistence : sauvegardes (saveStorage sur un stockage IndexedDB ou mémoire, format versionné)
 - src/simulation : moteur en TypeScript pur, un dossier par domaine (voir leurs README)
 - docs/ : cahier des charges
 

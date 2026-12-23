@@ -10,3 +10,4 @@
 - Étape 06 : paramètres globaux (nom, version, niveaux de qualité graphique).
 - Étape 07 : journal avec niveaux et historique, écran d'erreur, capture des erreurs globales.
 - Étape 08 : store Zustand des réglages.
+- Étape 09 : sauvegarde locale versionnée (IndexedDB et mémoire).

@@ -4,15 +4,15 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-08 — Mettre en place les stores Zustand : réalisée le 2026-12-23, en attente de validation.
+09 — Créer l'abstraction de sauvegarde locale : réalisée le 2026-12-23, en attente de validation.
 
 ## Étapes terminées
 
-01 à 07 (validées).
+01 à 08 (validées).
 
 ## Étapes restantes
 
-09 à 100, après validation de la 08.
+10 à 100, après validation de la 09.
 
 ## Fonctionnalités opérationnelles
 
@@ -20,7 +20,7 @@ Projet qui démarre et se compile. `npm run check`. Journal, écran d'erreur ave
 
 ## Fonctionnalités incomplètes
 
-Les modules de simulation ne contiennent aucun code. Le store des réglages n'est pas encore relié à l'interface ni sauvegardé ; les niveaux de qualité ne sont pas appliqués (étape 21).
+Les modules de simulation ne contiennent aucun code. La sauvegarde fonctionne mais l'application ne l'appelle pas encore ; les univers ne sont pas définis. Les niveaux de qualité ne sont pas appliqués (étape 21).
 
 ## Environnement constaté (atelier distant)
 
@@ -54,4 +54,4 @@ Machine cible : Windows, RTX 4060, 32 Go de RAM.
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 08 n'est pas validée. Ensuite : 09.
+Aucune tant que l'étape 09 n'est pas validée. Ensuite : 10.
