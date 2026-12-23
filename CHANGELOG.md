@@ -11,3 +11,4 @@
 - Étape 07 : journal avec niveaux et historique, écran d'erreur, capture des erreurs globales.
 - Étape 08 : store Zustand des réglages.
 - Étape 09 : sauvegarde locale versionnée (IndexedDB et mémoire).
+- Étape 10 : Vitest et 17 tests, documentation initiale. Fin de la phase 1.

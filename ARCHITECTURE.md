@@ -1,6 +1,6 @@
 # Architecture
 
-## Organisation actuelle (étape 09)
+## Organisation actuelle (étape 10)
 
 - src/config : paramètres globaux, utilisables par toutes les couches, sans dépendance
 - src/logging : journal sans dépendance ; la sortie console est dans src/app/logging.ts
@@ -16,11 +16,14 @@
 
 - eslint.config.js : règles (avec typage)
 - .prettierrc.json : format
-- `npm run check` : types, lint, format
+- vitest.config.ts : tests, placés à côté du code (`*.test.ts`)
+- `npm run check` : types, lint, format, tests
 
 ## Dépendances
 
-React 19.3 et React DOM. three 0.188, @react-three/fiber 9, @react-three/drei 10 (installés, utilisés à partir de l'étape 21). Vite 8, TypeScript 6.0 (développement).
+React 19.3, React DOM et Zustand 5. three 0.188, @react-three/fiber 9, @react-three/drei 10 (installés, utilisés à partir de l'étape 21).
+
+Développement : Vite 8, TypeScript 6.0, ESLint, Prettier, Vitest, Testing Library, jsdom, fake-indexeddb.
 
 ## Moteurs et circulation des données
 

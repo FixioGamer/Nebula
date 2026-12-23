@@ -53,6 +53,7 @@ export default defineConfig([
   {
     // Le moteur reste autonome et déterministe.
     files: ['src/simulation/**/*.ts'],
+    ignores: ['**/*.test.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
