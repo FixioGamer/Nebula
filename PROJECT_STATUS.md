@@ -38,7 +38,7 @@ zustand 5.1.1, vitest 5.1.2, eslint 10.17.0, prettier 3.10.3, idb 8.0.4.
 - Avertissement console « THREE.Clock deprecated » avec @react-three/fiber 9.8.2 et three 0.188 (sans effet sur le rendu testé).
 
 ## Points à décider
-- Dépôt GitHub (compte pas encore relié à Claude).
+- Dépôt GitHub : FixioGamer/Nebula (branche main), relié le 2026-12-23.
 - Proposition : installer Vitest à l'étape 04 au lieu de l'étape 10.
 
 Machine cible : Windows, RTX 4060, 32 Go de RAM.

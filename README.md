@@ -11,3 +11,6 @@ Dans un terminal ouvert dans le dossier du projet :
     npm run dev
 
 Puis ouvrir l'adresse affichée (http://localhost:5173). Ctrl+C pour arrêter.
+
+## Récupérer les mises à jour (GitHub Desktop)
+Cliquer sur « Fetch origin » puis « Pull origin », et relancer `npm install` avant `npm run dev`.
