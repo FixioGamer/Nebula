@@ -16,11 +16,19 @@ interface Props {
   readonly onRetry: () => void
   readonly onBack: () => void
   readonly onCreate: () => void
+  readonly onOpen: (universe: UniverseDefinition) => void
 }
 
 const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
 
-export function UniverseLibrary({ state, onDelete, onRetry, onBack, onCreate }: Props) {
+export function UniverseLibrary({
+  state,
+  onDelete,
+  onRetry,
+  onBack,
+  onCreate,
+  onOpen,
+}: Props) {
   const [confirming, setConfirming] = useState<string | null>(null)
 
   return (
@@ -77,14 +85,23 @@ export function UniverseLibrary({ state, onDelete, onRetry, onBack, onCreate }: 
                     </button>
                   </div>
                 ) : (
-                  <button
-                    type="button"
-                    className="secondary"
-                    aria-label={`Supprimer ${universe.name}`}
-                    onClick={() => setConfirming(universe.id)}
-                  >
-                    Supprimer
-                  </button>
+                  <div className="actions">
+                    <button
+                      type="button"
+                      aria-label={`Ouvrir ${universe.name}`}
+                      onClick={() => onOpen(universe)}
+                    >
+                      Ouvrir
+                    </button>
+                    <button
+                      type="button"
+                      className="secondary"
+                      aria-label={`Supprimer ${universe.name}`}
+                      onClick={() => setConfirming(universe.id)}
+                    >
+                      Supprimer
+                    </button>
+                  </div>
                 )}
               </li>
             ))}

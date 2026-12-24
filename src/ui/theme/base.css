@@ -277,3 +277,41 @@ input[type='radio'] {
   width: auto;
   accent-color: var(--color-oxygen);
 }
+
+main.hud {
+  position: relative;
+  min-height: 100dvh;
+  justify-content: space-between;
+  padding: var(--space-2);
+  pointer-events: none;
+}
+
+main.hud > * {
+  pointer-events: auto;
+}
+
+.readout {
+  box-sizing: border-box;
+  width: min(22rem, 100%);
+  padding: var(--space-2);
+  background: rgb(11 16 38 / 80%);
+  border-left: 2px solid var(--color-oxygen);
+  overflow-wrap: anywhere;
+}
+
+.readout dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem var(--space-2);
+  margin: var(--space-2) 0;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.readout dt {
+  color: var(--color-haze);
+}
+
+.readout dd {
+  margin: 0;
+}

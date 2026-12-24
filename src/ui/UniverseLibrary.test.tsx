@@ -11,6 +11,7 @@ function setup(state: LibraryState) {
     onRetry: vi.fn(),
     onBack: vi.fn(),
     onCreate: vi.fn(),
+    onOpen: vi.fn(),
   }
   render(<UniverseLibrary state={state} {...handlers} />)
   return handlers
@@ -33,6 +34,12 @@ describe('bibliothèque d’univers', () => {
     click('Supprimer Alpha')
     click('Confirmer la suppression')
     expect(onDelete).toHaveBeenCalledWith('universe:a')
+  })
+
+  it('ouvre l’univers choisi', () => {
+    const { onOpen } = setup(ready)
+    click('Ouvrir Alpha')
+    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ name: 'Alpha' }))
   })
 
   it('propose de réessayer après un échec', () => {
