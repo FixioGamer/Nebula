@@ -1,0 +1,112 @@
+export type BenchReport =
+  | { readonly status: 'loading' }
+  | { readonly status: 'failed' }
+  | {
+      readonly status: 'ready'
+      readonly backend: string
+      readonly resolution: string
+      readonly frameRate: number
+    }
+
+type Engine = 'classic' | 'recent'
+
+interface Props {
+  /** Avancement du calcul des textures, ou null une fois terminé. */
+  readonly preparation: number | 'failed' | null
+  readonly report: BenchReport
+  readonly card: string
+  readonly engine: Engine
+  readonly steps: number
+  readonly exposure: number
+  readonly onEngine: (engine: Engine) => void
+  readonly onSteps: (steps: number) => void
+  readonly onExposure: (exposure: number) => void
+  readonly onBack: () => void
+}
+
+const ENGINES: readonly (readonly [Engine, string])[] = [
+  ['classic', 'Moteur actuel'],
+  ['recent', 'Moteur récent'],
+]
+
+export function BenchPanel(props: Props) {
+  const { preparation, report, card, engine, steps, exposure } = props
+
+  return (
+    <main className="hud">
+      <div className="actions">
+        <button type="button" className="secondary" onClick={props.onBack}>
+          Retour à l’accueil
+        </button>
+        {ENGINES.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className={engine === id ? undefined : 'secondary'}
+            aria-pressed={engine === id}
+            onClick={() => props.onEngine(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="hud-bottom">
+        <section className="readout" aria-label="Mesures">
+          <h1>Banc d’essai</h1>
+          {preparation === 'failed' && (
+            <p role="alert">La planète n’a pas pu être calculée. Rechargez la page.</p>
+          )}
+          {typeof preparation === 'number' && (
+            <p role="status">Calcul de la planète : {Math.round(preparation * 100)} %</p>
+          )}
+          {preparation === null && report.status === 'loading' && (
+            <p role="status">Démarrage du moteur…</p>
+          )}
+          {report.status === 'failed' && (
+            <p role="alert">Ce moteur ne démarre pas sur ce navigateur.</p>
+          )}
+          {preparation === null && report.status === 'ready' && (
+            <dl>
+              <dt>Images par seconde</dt>
+              <dd>{report.frameRate}</dd>
+              <dt>Technique</dt>
+              <dd>{report.backend}</dd>
+              <dt>Résolution</dt>
+              <dd>{report.resolution}</dd>
+              <dt>Carte graphique</dt>
+              <dd>{card}</dd>
+            </dl>
+          )}
+          <p className="muted">
+            Planète d’essai, pas encore un monde simulé. Glisser pour tourner, molette
+            pour approcher.
+          </p>
+        </section>
+
+        <section className="readout" aria-label="Réglages du rendu">
+          <label htmlFor="steps">Finesse de l’atmosphère</label>
+          <select
+            id="steps"
+            value={steps}
+            onChange={(event) => props.onSteps(Number(event.target.value))}
+          >
+            <option value={16}>Rapide</option>
+            <option value={32}>Fine</option>
+            <option value={64}>Très fine</option>
+          </select>
+          <label htmlFor="exposure">Exposition</label>
+          <input
+            id="exposure"
+            type="range"
+            min={0.4}
+            max={2}
+            step={0.05}
+            value={exposure}
+            onChange={(event) => props.onExposure(Number(event.target.value))}
+          />
+        </section>
+      </div>
+    </main>
+  )
+}

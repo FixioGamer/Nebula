@@ -1,0 +1,142 @@
+import { createNoise, fbm } from '../../simulation/index.ts'
+
+/** Textures d'une planète, en projection équirectangulaire (RGBA). */
+export interface PlanetMaps {
+  readonly width: number
+  readonly height: number
+  readonly color: Uint8Array<ArrayBuffer>
+  /** Normales exprimées dans le repère de la planète. */
+  readonly normal: Uint8Array<ArrayBuffer>
+  readonly roughness: Uint8Array<ArrayBuffer>
+  readonly clouds: Uint8Array<ArrayBuffer>
+}
+
+type Rgb = readonly [number, number, number]
+
+const smooth = (from: number, to: number, value: number) => {
+  const t = Math.min(1, Math.max(0, (value - from) / (to - from)))
+  return t * t * (3 - 2 * t)
+}
+const mix = (a: Rgb, b: Rgb, t: number): Rgb => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t,
+  a[2] + (b[2] - a[2]) * t,
+]
+
+// Teintes sobres, proches de ce qu'on photographie depuis l'orbite (sRGB).
+const DEEP: Rgb = [5, 16, 34]
+const SHALLOW: Rgb = [20, 58, 76]
+const FOREST: Rgb = [34, 48, 26]
+const GRASS: Rgb = [82, 86, 50]
+const DESERT: Rgb = [156, 128, 90]
+const ROCK: Rgb = [98, 86, 74]
+const SNOW: Rgb = [226, 230, 236]
+
+export function generatePlanetMaps(
+  seed: string,
+  width: number,
+  onProgress: (fraction: number) => void = () => {},
+): PlanetMaps {
+  const height = width / 2
+  const terrain = createNoise(seed)
+  const climate = createNoise(`${seed}/climat`)
+  const sky = createNoise(`${seed}/nuages`)
+  const elevation = new Float32Array(width * height)
+  const color = new Uint8Array(width * height * 4)
+  const normal = new Uint8Array(width * height * 4)
+  const roughness = new Uint8Array(width * height * 4)
+  const clouds = new Uint8Array(width * height * 4)
+
+  const cosPhi = new Float64Array(width)
+  const sinPhi = new Float64Array(width)
+  for (let i = 0; i < width; i++) {
+    const phi = ((i + 0.5) / width) * Math.PI * 2
+    cosPhi[i] = Math.cos(phi)
+    sinPhi[i] = Math.sin(phi)
+  }
+  const thetaOf = (j: number) => Math.PI * (1 - (j + 0.5) / height)
+
+  for (let j = 0; j < height; j++) {
+    const theta = thetaOf(j)
+    const y = Math.cos(theta)
+    const ring = Math.sin(theta)
+    for (let i = 0; i < width; i++) {
+      // Le bruit est lu sur la sphère : ni couture ni pincement aux pôles.
+      const x = -cosPhi[i]! * ring
+      const z = sinPhi[i]! * ring
+      const wx = x + 0.35 * fbm(terrain, x * 2 + 11, y * 2, z * 2, 4)
+      const wy = y + 0.35 * fbm(terrain, x * 2, y * 2 + 23, z * 2, 4)
+      const wz = z + 0.35 * fbm(terrain, x * 2, y * 2, z * 2 + 37, 4)
+      const base = fbm(terrain, wx * 1.7, wy * 1.7, wz * 1.7, 8) - 0.03
+      let ridge = 1 - Math.abs(fbm(terrain, wx * 4 + 5, wy * 4, wz * 4, 6) * 2)
+      ridge = ridge * ridge * ridge
+      const land = smooth(0.0, 0.16, base)
+      const h = base > 0 ? base * 0.6 + ridge * land * 0.22 : base
+      const index = j * width + i
+      elevation[index] = h
+
+      const latitude = Math.abs(y)
+      const heat = 1 - latitude - Math.max(0, h) * 1.4
+      const wet = fbm(climate, wx * 3, wy * 3, wz * 3, 6) * 1.6 + 0.5
+      const grain = fbm(climate, x * 40, y * 40, z * 40, 3)
+      let rgb: Rgb
+      let rough = 0.92
+      if (h <= 0) {
+        rgb = mix(DEEP, SHALLOW, smooth(-0.07, 0, h))
+        rough = 0.32
+      } else {
+        const dry = smooth(0.55, 0.3, wet) * smooth(0.3, 0.6, heat)
+        rgb = mix(GRASS, FOREST, smooth(0.4, 0.65, wet))
+        rgb = mix(rgb, DESERT, dry)
+        rgb = mix(rgb, ROCK, smooth(0.1, 0.24, h + grain * 0.08))
+      }
+      const ice = smooth(0.14, 0.02, heat + grain * 0.12)
+      rgb = mix(rgb, SNOW, ice)
+      rough = rough + (0.6 - rough) * ice
+      const shade = 1 + grain * (h > 0 ? 0.35 : 0.04)
+
+      const offset = index * 4
+      color[offset] = Math.min(255, rgb[0] * shade)
+      color[offset + 1] = Math.min(255, rgb[1] * shade)
+      color[offset + 2] = Math.min(255, rgb[2] * shade)
+      color[offset + 3] = 255
+      roughness.fill(rough * 255, offset, offset + 4)
+
+      const swirl = fbm(sky, x * 2.5, y * 6, z * 2.5, 4) * 0.9
+      const cover = fbm(sky, wx * 3.2 + swirl, wy * 5 + swirl, wz * 3.2 - swirl, 7)
+      clouds.fill(255, offset, offset + 3)
+      clouds[offset + 3] = smooth(0.0, 0.42, cover) * 235
+    }
+    if (j % 32 === 31) onProgress((j + 1) / height)
+  }
+
+  // Normales tirées des pentes du relief ; l'océan reste lisse.
+  const at = (i: number, j: number) =>
+    Math.max(
+      0,
+      elevation[Math.min(height - 1, Math.max(0, j)) * width + ((i + width) % width)]!,
+    )
+  const step = Math.PI / height
+  for (let j = 0; j < height; j++) {
+    const theta = thetaOf(j)
+    const ring = Math.sin(theta)
+    const cosTheta = Math.cos(theta)
+    for (let i = 0; i < width; i++) {
+      const east =
+        ((at(i + 1, j) - at(i - 1, j)) / (2 * step * Math.max(ring, 0.05))) * 0.06
+      const north = ((at(i, j + 1) - at(i, j - 1)) / (2 * step)) * 0.06
+      const c = cosPhi[i]!
+      const s = sinPhi[i]!
+      const nx = -c * ring - (east * s + north * c * cosTheta)
+      const ny = cosTheta - north * ring
+      const nz = s * ring - (east * c - north * s * cosTheta)
+      const length = Math.hypot(nx, ny, nz)
+      const offset = (j * width + i) * 4
+      normal[offset] = (nx / length) * 127.5 + 127.5
+      normal[offset + 1] = (ny / length) * 127.5 + 127.5
+      normal[offset + 2] = (nz / length) * 127.5 + 127.5
+      normal[offset + 3] = 255
+    }
+  }
+  return { width, height, color, normal, roughness, clouds }
+}

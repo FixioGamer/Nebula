@@ -30,3 +30,4 @@
 - Étape 0201 : scène 3D principale à l'ouverture d'un univers (src/rendering/scene).
 - Exigences visuelles photoréalistes ajoutées (documents seulement).
 - Reprise V3 : diagnostic et feuille de route à 400 étapes. Aucun code modifié.
+- Étape 032 : banc d'essai graphique (planète éclairée, atmosphère, deux moteurs).

@@ -7,6 +7,7 @@ describe('adresses des écrans', () => {
       { screen: 'start' },
       { screen: 'create' },
       { screen: 'library' },
+      { screen: 'bench' },
       { screen: 'universe', id: 'universe:a b/é' },
     ]
     for (const route of routes) {

@@ -48,3 +48,7 @@ state dépend seulement de config ; simulation et persistence ne l'importent pas
 ## Scène principale (0201)
 
 `src/rendering/scene/MainScene.tsx` est la scène d'un univers, chargée à la demande par `src/app/UniverseScene.tsx`, qui transmet la qualité graphique et signale l'état (préparation, prête, indisponible). La boucle de rendu est celle de React Three Fiber (`useFrame`), avec un pas de temps borné.
+
+## Banc d'essai graphique (étape 032)
+
+src/rendering/bench : textures (planetMaps, dans un Web Worker), scène commune, deux moteurs derrière la même interface (createBench). Le bruit déterministe vit dans src/simulation/procedural. Le banc sert à comparer les moteurs ; ce n'est pas le moteur planétaire.

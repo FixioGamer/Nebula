@@ -83,3 +83,10 @@ Conséquence : rendu physique, couleurs mesurées, pas d'effets ajoutés pour le
 ## Feuille de route à 400 étapes majeures
 
 Raison : cahier des charges V3. Conséquence : le code est conservé ; l'état de chaque étape est évalué sur le code ; l'ancien plan est archivé.
+
+## Banc d'essai avant le choix du moteur (étape 032)
+
+Comparés : WebGLRenderer avec shaders GLSL, et WebGPURenderer avec TSL (WebGPU, repli WebGL 2). Même scène, mêmes textures ; seul le shader d'atmosphère est écrit deux fois.
+Constat en atelier : images identiques en WebGL 2 ; WebGPU démarre sans erreur de shader, image non vérifiable sans carte graphique.
+Le moteur récent exige un fond de scène opaque pour afficher le halo.
+Décision : en attente des mesures sur la RTX 4060.

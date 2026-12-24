@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import { APP_CONFIG } from '../config/index.ts'
+import { BenchScreen } from './BenchScreen.tsx'
 import { Logo } from '../ui/Logo.tsx'
 import { SettingsWindow } from '../ui/SettingsWindow.tsx'
 import { LibraryScreen } from './LibraryScreen.tsx'
@@ -32,7 +33,7 @@ function App() {
   return (
     <>
       {/* On attend les réglages pour ne pas créer la galaxie deux fois. */}
-      {settings.ready && route.screen !== 'universe' && (
+      {settings.ready && route.screen !== 'universe' && route.screen !== 'bench' && (
         <IntroBackground onUpdate={update} onUnavailable={onUnavailable} />
       )}
       {settingsOpen && (
@@ -43,6 +44,9 @@ function App() {
           onQualityChange={settings.setQuality}
           onClose={() => setSettingsHash(null)}
         />
+      )}
+      {route.screen === 'bench' && settings.ready && (
+        <BenchScreen onBack={() => navigate({ screen: 'start' })} />
       )}
       {route.screen === 'library' && (
         <LibraryScreen
@@ -83,6 +87,13 @@ function App() {
               onClick={() => navigate({ screen: 'library' })}
             >
               Bibliothèque d’univers
+            </button>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => navigate({ screen: 'bench' })}
+            >
+              Banc d’essai graphique
             </button>
             <button type="button" className="secondary" onClick={openSettings}>
               Paramètres

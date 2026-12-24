@@ -5,15 +5,15 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-Reprise selon le cahier des charges V3 (400 étapes) : diagnostic livré (docs/DIAGNOSTIC.md), en attente de validation. Aucune étape en cours.
+032 — Choix du moteur de rendu : banc d'essai livré le 2026-12-24 ; la décision attend les mesures sur la machine cible.
 
 ## Avancement
 
-11 étapes terminées, 10 partielles, 379 à faire (détail dans MASTER_ROADMAP.md). Les anciens numéros (0001, 0201…) ne valent plus.
+11 étapes terminées, 11 partielles (dont 032), 378 à faire (détail dans MASTER_ROADMAP.md).
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 56 tests), relancé avec la compilation par GitHub à chaque envoi, sous Linux et Windows. `npm run test:e2e` rejoue dans Chrome la création, la réouverture et la suppression d’un univers ; GitHub le lance aussi et garde les traces sept jours en cas d’échec. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor. À l'ouverture d'un univers : scène 3D principale (fond étoilé, cercles de repère, objet témoin en rotation), sans contrôle de caméra pour l'instant.
+Projet qui démarre et se compile. Banc d’essai graphique (#/banc) : planète d’essai générée par graine (textures calculées en Web Worker), atmosphère Rayleigh et Mie, deux moteurs de rendu comparables. `npm run check` (types, lint, format, 56 tests), relancé avec la compilation par GitHub à chaque envoi, sous Linux et Windows. `npm run test:e2e` rejoue dans Chrome la création, la réouverture et la suppression d’un univers ; GitHub le lance aussi et garde les traces sept jours en cas d’échec. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor. À l'ouverture d'un univers : scène 3D principale (fond étoilé, cercles de repère, objet témoin en rotation), sans contrôle de caméra pour l'instant.
 
 ## Fonctionnalités incomplètes
 
@@ -51,4 +51,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune sans validation. Proposée : 032 (choix du moteur de rendu et banc d'essai).
+Terminer 032 avec les mesures du porteur du projet. Ensuite, après validation : 033 (pipeline HDR et tone mapping).

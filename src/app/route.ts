@@ -6,12 +6,14 @@ export type Route =
   | { readonly screen: 'start' }
   | { readonly screen: 'create' }
   | { readonly screen: 'library' }
+  | { readonly screen: 'bench' }
   | { readonly screen: 'universe'; readonly id: string }
 
 const UNIVERSE = '#/univers/'
 
 export function parseRoute(hash: string): Route {
   if (hash === '#/creer') return { screen: 'create' }
+  if (hash === '#/banc') return { screen: 'bench' }
   if (hash === '#/bibliotheque') return { screen: 'library' }
   if (hash.startsWith(UNIVERSE) && hash.length > UNIVERSE.length) {
     try {
@@ -31,6 +33,8 @@ export function formatRoute(route: Route): string {
       return '#/creer'
     case 'library':
       return '#/bibliotheque'
+    case 'bench':
+      return '#/banc'
     case 'universe':
       return UNIVERSE + encodeURIComponent(route.id)
   }
@@ -40,5 +44,6 @@ export const ROUTE_TITLES: Record<Route['screen'], string> = {
   start: 'NEBULA',
   create: 'Créer un univers · NEBULA',
   library: 'Bibliothèque · NEBULA',
+  bench: 'Banc d’essai · NEBULA',
   universe: 'Univers · NEBULA',
 }

@@ -388,3 +388,15 @@ main:focus {
 .time .actions {
   margin-top: var(--space-1);
 }
+
+/* Réglages du banc d'essai : un champ par ligne. */
+.readout label,
+.readout select,
+.readout input[type='range'] {
+  display: block;
+  width: 100%;
+}
+
+.readout select {
+  margin-bottom: var(--space-2);
+}
