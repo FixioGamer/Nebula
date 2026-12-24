@@ -14,3 +14,43 @@ export function parseUniverse(value: unknown): UniverseDefinition | null {
   if (typeof createdAt !== 'number' || !Number.isFinite(createdAt)) return null
   return { name, seed, createdAt }
 }
+
+export const NAME_MAX_LENGTH = 60
+export const SEED_MAX_LENGTH = 64
+
+export interface UniverseInput {
+  readonly name: string
+  readonly seed: string
+}
+
+export type UniverseErrors = Partial<Record<keyof UniverseInput, string>>
+
+export type UniverseCreation =
+  | { readonly ok: true; readonly universe: UniverseDefinition }
+  | { readonly ok: false; readonly errors: UniverseErrors }
+
+function checkText(value: string, max: number, missing: string) {
+  if (value === '') return missing
+  if (value.length > max) return `${max} caractères au maximum.`
+  return undefined
+}
+
+export function createUniverse(
+  input: UniverseInput,
+  createdAt: number,
+): UniverseCreation {
+  const name = input.name.trim()
+  const seed = input.seed.trim()
+  const nameError = checkText(name, NAME_MAX_LENGTH, 'Donnez un nom à cet univers.')
+  const seedError = checkText(seed, SEED_MAX_LENGTH, 'Indiquez une graine.')
+  if (nameError || seedError) {
+    return {
+      ok: false,
+      errors: {
+        ...(nameError && { name: nameError }),
+        ...(seedError && { seed: seedError }),
+      },
+    }
+  }
+  return { ok: true, universe: { name, seed, createdAt } }
+}

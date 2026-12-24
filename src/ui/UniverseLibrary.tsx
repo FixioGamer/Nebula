@@ -15,11 +15,12 @@ interface Props {
   readonly onDelete: (id: string) => void
   readonly onRetry: () => void
   readonly onBack: () => void
+  readonly onCreate: () => void
 }
 
 const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
 
-export function UniverseLibrary({ state, onDelete, onRetry, onBack }: Props) {
+export function UniverseLibrary({ state, onDelete, onRetry, onBack, onCreate }: Props) {
   const [confirming, setConfirming] = useState<string | null>(null)
 
   return (
@@ -43,9 +44,7 @@ export function UniverseLibrary({ state, onDelete, onRetry, onBack }: Props) {
       {state.status === 'ready' && (
         <>
           {state.universes.length === 0 && (
-            <p>
-              Aucun univers enregistré. La création d’univers n’est pas encore disponible.
-            </p>
+            <p>Aucun univers enregistré. Créez le premier.</p>
           )}
           <ul className="universes">
             {state.universes.map((universe) => (
@@ -98,9 +97,14 @@ export function UniverseLibrary({ state, onDelete, onRetry, onBack }: Props) {
         </>
       )}
 
-      <button type="button" className="secondary" onClick={onBack}>
-        Retour à l’accueil
-      </button>
+      <div className="actions">
+        <button type="button" onClick={onCreate}>
+          Créer un univers
+        </button>
+        <button type="button" className="secondary" onClick={onBack}>
+          Retour à l’accueil
+        </button>
+      </div>
     </main>
   )
 }

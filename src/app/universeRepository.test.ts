@@ -18,4 +18,13 @@ describe('dépôt des univers', () => {
     await repository.remove('universe:a')
     expect((await repository.list()).universes).toEqual([])
   })
+
+  it('relit un univers ajouté', async () => {
+    const storage = createSaveStorage(createMemoryBackend(), () => 1)
+    const repository = createUniverseRepository(storage)
+    await repository.add('x', { name: 'A', seed: 's', createdAt: 1 })
+    expect((await repository.list()).universes).toEqual([
+      { id: 'universe:x', name: 'A', seed: 's', createdAt: 1 },
+    ])
+  })
 })

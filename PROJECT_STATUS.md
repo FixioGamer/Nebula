@@ -4,23 +4,23 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-13 — Créer la bibliothèque d'univers : réalisée le 2026-12-24, en attente de validation.
+14 — Développer la création d'univers : réalisée le 2026-12-24, en attente de validation.
 
 ## Étapes terminées
 
-01 à 12 (validées).
+01 à 13 (validées).
 
 ## Étapes restantes
 
-14 à 100, après validation de la 13.
+15 à 100, après validation de la 14.
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 32 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Store des réglages et sauvegarde locale (testés, pas encore utilisés par l'écran). Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). Le niveau de qualité par défaut s'applique à ce décor.
+Projet qui démarre et se compile. `npm run check` (types, lint, format, 37 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Store des réglages et sauvegarde locale (testés, pas encore utilisés par l'écran). Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). Le niveau de qualité par défaut s'applique à ce décor.
 
 ## Fonctionnalités incomplètes
 
-Les modules de simulation ne contiennent aucun code. La sauvegarde fonctionne mais l'application ne l'appelle pas encore ; aucun univers ne peut encore être créé (étape 14). Aucun réglage de qualité à l'écran. L'écran de démarrage n'a pas encore de bouton d'entrée (rien à ouvrir avant l'étape 13). La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
+Les modules de simulation ne contiennent aucun code. La sauvegarde fonctionne mais l'application ne l'appelle pas encore ; un univers ne peut pas encore être ouvert et sa graine ne génère rien pour le moment (étape 32 et suivantes). Aucun réglage de qualité à l'écran. L'écran de démarrage n'a pas encore de bouton d'entrée (rien à ouvrir avant l'étape 13). La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
 
 ## Environnement constaté (atelier distant)
 
@@ -54,4 +54,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 13 n'est pas validée. Ensuite : 14.
+Aucune tant que l'étape 14 n'est pas validée. Ensuite : 15.

@@ -28,6 +28,10 @@ export function createUniverseRepository(storage: SaveStorage) {
       return { universes, unreadable: invalid }
     },
 
+    async add(key: string, universe: UniverseDefinition): Promise<void> {
+      await storage.save(PREFIX + key, universe)
+    },
+
     remove: (id: string) => storage.remove(id),
   }
 }

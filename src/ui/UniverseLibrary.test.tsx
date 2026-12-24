@@ -6,7 +6,12 @@ import { UniverseLibrary, type LibraryState } from './UniverseLibrary.tsx'
 afterEach(cleanup)
 
 function setup(state: LibraryState) {
-  const handlers = { onDelete: vi.fn(), onRetry: vi.fn(), onBack: vi.fn() }
+  const handlers = {
+    onDelete: vi.fn(),
+    onRetry: vi.fn(),
+    onBack: vi.fn(),
+    onCreate: vi.fn(),
+  }
   render(<UniverseLibrary state={state} {...handlers} />)
   return handlers
 }

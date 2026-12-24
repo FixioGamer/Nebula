@@ -1,6 +1,6 @@
 # Architecture
 
-## Organisation actuelle (étape 13)
+## Organisation actuelle (étape 14)
 
 - src/config : paramètres globaux, utilisables par toutes les couches, sans dépendance
 - src/logging : journal sans dépendance ; la sortie console est dans src/app/logging.ts
