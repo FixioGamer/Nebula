@@ -1,18 +1,19 @@
 # NEBULA — État du projet
 
-Référence : docs/CAHIER_DES_CHARGES.md
+Référence : docs/CAHIER_DES_CHARGES_V2.md, MASTER_ROADMAP.md, TECHNICAL_DEBT.md.
+L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-19 — Développer les contrôles temporels : réalisée le 2026-12-24, en attente de validation.
+0001 — Analyse initiale et feuille de route à 2 000 étapes : réalisée le 2026-12-24, en attente de validation.
 
 ## Étapes terminées
 
-01 à 18 (validées).
+0001 à 0010 et 0101 à 0108 (0001 refaite, à valider). 0109 (contrôles temporels) livrée, à valider.
 
 ## Étapes restantes
 
-20 à 100, après validation de la 19.
+Environ 1 981 sur 2 000.
 
 ## Fonctionnalités opérationnelles
 
@@ -20,7 +21,7 @@ Projet qui démarre et se compile. `npm run check` (types, lint, format, 56 test
 
 ## Fonctionnalités incomplètes
 
-L'horloge simulée n'agit encore sur aucun objet : la graine ne génère rien pour le moment (étape 32 et suivantes). Le temps n'avance que lorsque l'univers est ouvert ; le rattrapage du temps écoulé logiciel fermé (cahier des charges, 2.2) n'est pas fait, à décider avant l'étape 87. La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
+L'horloge simulée n'agit encore sur aucun objet : la graine ne génère rien pour le moment (phase 04). Le temps n'avance que lorsque l'univers est ouvert ; le rattrapage du temps écoulé logiciel fermé (cahier des charges, 2.2) n'est pas fait, à décider avant le bloc 1651-1660. La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
 
 ## Environnement constaté (atelier distant)
 
@@ -54,4 +55,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 19 n'est pas validée. Ensuite : 20.
+Aucune sans validation. Proposée : 0011 (intégration continue GitHub).

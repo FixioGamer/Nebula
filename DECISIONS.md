@@ -61,3 +61,8 @@ Conséquence : l'étape 33 ajoutera les événements sur cette base.
 
 Raison : à un milliard d'années par seconde, une nuit fermée fausserait tout univers ; la règle reste à choisir.
 Alternative : rattraper à une vitesse fixe et bornée (cahier des charges, 2.2).
+
+## Passage à 20 phases et 2 000 étapes
+
+Raison : demande du porteur du projet (cahier des charges V2).
+Conséquence : le code existant est conservé et renuméroté (0001-0010, 0101-0109). Les fiches sont détaillées bloc par bloc.

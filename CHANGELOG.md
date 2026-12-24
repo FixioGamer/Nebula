@@ -22,3 +22,4 @@
 - Étape 17 : navigation par adresses, titres d'onglet et focus par écran.
 - Étape 18 : inspecteur d'objets et fiche de l'univers.
 - Étape 19 : horloge simulée avec pause, vitesses et sauvegarde.
+- Étape 0001 : nouveau cahier des charges, MASTER_ROADMAP.md (20 phases, 2 000 étapes par blocs de 10), TECHNICAL_DEBT.md. Aucun code modifié.
