@@ -2,3 +2,5 @@ dist
 package-lock.json
 docs/CAHIER_DES_CHARGES.md
 docs/CAHIER_DES_CHARGES_V2.md
+test-results
+playwright-report

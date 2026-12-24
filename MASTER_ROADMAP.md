@@ -56,7 +56,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Flux Windows vert
 - Tests : Flux Windows
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : en cours (livrée, à valider)
+- Statut : terminée
 
 ### 0013 — Tests de bout en bout
 
@@ -67,7 +67,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Création, réouverture et suppression passent
 - Tests : Parcours E2E
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
+- Statut : en cours (livrée, à valider)
 
 ### 0014 — E2E dans l'intégration continue
 

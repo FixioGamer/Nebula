@@ -1,0 +1,57 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// Toute erreur dans la page fait échouer le test.
+let pageErrors: string[] = []
+
+test.beforeEach(({ page }) => {
+  pageErrors = []
+  page.on('pageerror', (error) => pageErrors.push(error.message))
+})
+
+test.afterEach(() => {
+  expect(pageErrors).toEqual([])
+})
+
+async function createUniverse(page: Page, name: string, seed: string) {
+  await page.goto('/#/creer')
+  await page.getByLabel('Nom').fill(name)
+  await page.getByLabel('Graine').fill(seed)
+  await page.getByRole('button', { name: 'Créer l’univers' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Bibliothèque d’univers' }),
+  ).toBeVisible()
+}
+
+test('un univers créé est retrouvé après rechargement et rouvert', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Créer un univers' }).click()
+  await page.getByLabel('Nom').fill('Andromède')
+  await page.getByLabel('Graine').fill('graine-e2e')
+  await page.getByRole('button', { name: 'Créer l’univers' }).click()
+  await expect(page.getByText('Graine graine-e2e')).toBeVisible()
+
+  await page.reload()
+  await page.getByRole('button', { name: 'Ouvrir Andromède' }).click()
+  await expect(page).toHaveURL(/#\/univers\//)
+  await expect(
+    page.getByRole('button', { name: 'Retour à la bibliothèque' }),
+  ).toBeVisible()
+  await expect(page.getByText('graine-e2e')).toBeVisible()
+})
+
+test('la suppression demande confirmation et reste après rechargement', async ({
+  page,
+}) => {
+  await createUniverse(page, 'Éphémère', '42')
+
+  await page.getByRole('button', { name: 'Supprimer Éphémère' }).click()
+  await page.getByRole('button', { name: 'Annuler' }).click()
+  await expect(page.getByRole('button', { name: 'Ouvrir Éphémère' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Supprimer Éphémère' }).click()
+  await page.getByRole('button', { name: 'Confirmer la suppression' }).click()
+  await expect(page.getByText('Aucun univers enregistré.')).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByText('Aucun univers enregistré.')).toBeVisible()
+})
