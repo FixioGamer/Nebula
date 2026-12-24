@@ -9,8 +9,12 @@ permissions:
 
 jobs:
   verifier:
-    name: Types, style, tests et compilation
-    runs-on: ubuntu-latest
+    name: Vérification (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
