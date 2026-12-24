@@ -13,7 +13,7 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étapes restantes
 
-1 980 sur 2 000 (0201 en attente de validation comprise).
+1 977 sur 2 000 (0201 en attente de validation comprise).
 
 ## Fonctionnalités opérationnelles
 
