@@ -59,12 +59,10 @@ test('la suppression demande confirmation et reste après rechargement', async (
   await expect(page.getByText('Aucun univers enregistré.')).toBeVisible()
 })
 
-test('le banc d’essai affiche la planète avec les deux moteurs', async ({ page }) => {
+test('le banc d’essai affiche la planète et change de rendu', async ({ page }) => {
   await page.goto('/#/banc')
   const measures = page.getByRole('region', { name: 'Mesures' })
-  await expect(measures.getByText('WebGL 2', { exact: true })).toBeVisible({
-    timeout: 45_000,
-  })
-  await page.getByRole('button', { name: 'Moteur récent' }).click()
-  await expect(measures.getByText(/WebGPU/)).toBeVisible({ timeout: 45_000 })
+  await expect(measures.getByText(/WebG/)).toBeVisible({ timeout: 45_000 })
+  await page.getByLabel('Rendu des couleurs').selectOption('agx')
+  await expect(page.getByLabel('Rendu des couleurs')).toHaveValue('agx')
 })

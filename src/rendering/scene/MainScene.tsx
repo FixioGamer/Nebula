@@ -1,8 +1,19 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useMemo, useRef, useSyncExternalStore } from 'react'
-import { AdditiveBlending, type Mesh, type ShaderMaterial } from 'three'
-import { GRAPHICS_PRESETS, type QualityLevel } from '../../config/index.ts'
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Line,
+  LineBasicMaterial,
+  type Mesh,
+} from 'three'
+import {
+  DEFAULT_TONE_MAPPING,
+  GRAPHICS_PRESETS,
+  type QualityLevel,
+} from '../../config/index.ts'
 import { generateBackdrop } from '../intro/galaxyData.ts'
+import { applyLook, createRenderer } from '../pipeline/renderer.ts'
 import { RING_RADII, ringPositions } from './layout.ts'
 
 /** Secondes pour un tour de l'objet témoin. */
@@ -15,71 +26,43 @@ const STAR_COUNTS: Record<QualityLevel, number> = {
   ultra: 12_000,
 }
 
-const starVertex = /* glsl */ `
-  attribute float aSize;
-  attribute vec3 aColor;
-  uniform float uPixelRatio;
-  varying vec3 vColor;
-
-  void main() {
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    // Les étoiles du fond gardent la même taille à toute distance.
-    gl_PointSize = max(aSize * 12.0 * uPixelRatio, 1.0);
-    vColor = aColor;
-  }
-`
-
-const starFragment = /* glsl */ `
-  varying vec3 vColor;
-
-  void main() {
-    float d = length(gl_PointCoord - 0.5) * 2.0;
-    if (d > 1.0) discard;
-    gl_FragColor = vec4(vColor, 1.0 - d);
-  }
-`
-
+/** Étoiles ponctuelles : leur éclat, parfois supérieur à 1, passe par la chaîne HDR. */
 function Starfield({ count }: { readonly count: number }) {
-  const cloud = useMemo(() => generateBackdrop(count, 11), [count])
-  const material = useRef<ShaderMaterial>(null)
-  const uniforms = useMemo(() => ({ uPixelRatio: { value: 1 } }), [])
-
-  useFrame(({ viewport }) => {
-    const ratio = material.current?.uniforms.uPixelRatio
-    if (ratio) ratio.value = viewport.dpr
-  })
+  const colors = useMemo(() => {
+    const cloud = generateBackdrop(count, 11)
+    // Beaucoup d'étoiles faibles, très peu de brillantes, comme dans le ciel réel.
+    const light = cloud.colors.map(
+      (value, i) => value * (cloud.sizes[Math.floor(i / 3)]! / 0.2) ** 2,
+    )
+    return { positions: cloud.positions, light }
+  }, [count])
 
   return (
     <points frustumCulled={false}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[cloud.positions, 3]} />
-        <bufferAttribute attach="attributes-aColor" args={[cloud.colors, 3]} />
-        <bufferAttribute attach="attributes-aSize" args={[cloud.sizes, 1]} />
+        <bufferAttribute attach="attributes-position" args={[colors.positions, 3]} />
+        <bufferAttribute attach="attributes-color" args={[colors.light, 3]} />
       </bufferGeometry>
-      <shaderMaterial
-        ref={material}
-        uniforms={uniforms}
-        vertexShader={starVertex}
-        fragmentShader={starFragment}
-        blending={AdditiveBlending}
-        transparent
-        depthWrite={false}
-      />
+      <pointsMaterial vertexColors size={1} sizeAttenuation={false} />
     </points>
   )
 }
 
 function Rings() {
-  const rings = useMemo(() => RING_RADII.map((radius) => ringPositions(radius)), [])
+  const rings = useMemo(
+    () =>
+      RING_RADII.map((radius) => {
+        const geometry = new BufferGeometry()
+        geometry.setAttribute('position', new BufferAttribute(ringPositions(radius), 3))
+        return new Line(
+          geometry,
+          new LineBasicMaterial({ color: '#6f7fc0', transparent: true, opacity: 0.4 }),
+        )
+      }),
+    [],
+  )
 
-  return rings.map((positions, index) => (
-    <lineLoop key={index}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-      </bufferGeometry>
-      <lineBasicMaterial color="#6f7fc0" transparent opacity={0.4} />
-    </lineLoop>
-  ))
+  return rings.map((ring) => <primitive key={ring.uuid} object={ring} />)
 }
 
 /** Objet témoin : il montre que la boucle de rendu et l'éclairage fonctionnent. */
@@ -145,7 +128,11 @@ export default function MainScene({ quality, onReady }: Props) {
       className="fade-in"
       camera={{ position: [0, 5.5, 13], fov: 45, near: 0.1, far: 500 }}
       dpr={[1, settings.maxPixelRatio]}
-      gl={{ antialias: settings.antialias }}
+      gl={({ canvas }) => createRenderer({ canvas, antialias: settings.antialias })}
+      // Appliqué après les réglages par défaut de React Three Fiber.
+      onCreated={({ gl }) =>
+        applyLook(gl, { toneMapping: DEFAULT_TONE_MAPPING, exposure: 1 })
+      }
       frameloop={moving ? 'always' : 'demand'}
     >
       <color attach="background" args={['#05071a']} />

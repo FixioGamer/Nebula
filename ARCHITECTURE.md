@@ -60,3 +60,7 @@ src/simulation/procedural/random.ts est la seule source de hasard de la généra
 ## Adresses cosmiques (étape 063)
 
 src/simulation/procedural/address.ts : galaxie, système, étoile ou planète, lune. randomAt(graine, adresse, aspect) donne le hasard d'un objet, sans générer ses voisins.
+
+## Chaîne de rendu (étape 033)
+
+createRenderer et applyLook (src/rendering/pipeline) sont utilisés par la scène d'univers (via React Three Fiber) et par le banc.

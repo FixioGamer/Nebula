@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Bench, EngineId } from '../rendering/bench/createBench.ts'
+import type { Bench } from '../rendering/bench/createBench.ts'
 import type { PlanetMaps } from '../rendering/bench/planetMaps.ts'
 import type { PlanetMessage, PlanetRequest } from '../rendering/bench/planetWorker.ts'
-import { GRAPHICS_PRESETS } from '../config/index.ts'
+import {
+  DEFAULT_TONE_MAPPING,
+  GRAPHICS_PRESETS,
+  type ToneMappingId,
+} from '../config/index.ts'
 import { useSettings } from '../state/index.ts'
 import { BenchPanel, type BenchReport } from '../ui/BenchPanel.tsx'
 import { createFrameMeter } from './frameMeter.ts'
@@ -11,7 +15,7 @@ import { graphicsCardName } from './webgl.ts'
 
 const log = logging.logger('banc')
 
-/** La même planète pour les deux moteurs. */
+/** Toujours la même planète, pour comparer les réglages. */
 const SEED = 'banc-d-essai'
 
 /** Calcule les textures dans un fil séparé pour garder l'écran réactif. */
@@ -49,19 +53,19 @@ export function BenchScreen({ onBack }: Props) {
   const quality = useSettings((state) => state.quality)
   const { maxPixelRatio } = GRAPHICS_PRESETS[quality]
   const { maps, progress, failed } = usePlanetMaps(quality === 'low' ? 1024 : 2048)
-  const [engine, setEngine] = useState<EngineId>('classic')
+  const [toneMapping, setToneMapping] = useState<ToneMappingId>(DEFAULT_TONE_MAPPING)
   const [steps, setSteps] = useState(32)
   const [exposure, setExposure] = useState(1)
   const [report, setReport] = useState<BenchReport>({ status: 'loading' })
   const container = useRef<HTMLDivElement>(null)
   const bench = useRef<Bench | null>(null)
-  const exposureRef = useRef(exposure)
+  const lookRef = useRef({ toneMapping, exposure })
   const [card] = useState(graphicsCardName)
 
   useEffect(() => {
-    exposureRef.current = exposure
-    bench.current?.setExposure(exposure)
-  }, [exposure])
+    lookRef.current = { toneMapping, exposure }
+    bench.current?.setLook(lookRef.current)
+  }, [toneMapping, exposure])
 
   useEffect(() => {
     const element = container.current
@@ -74,13 +78,12 @@ export function BenchScreen({ onBack }: Props) {
     import('../rendering/bench/createBench.ts')
       .then(({ createBench }) =>
         createBench({
-          engine,
           container: element,
           maps,
           steps,
           maxPixelRatio,
           moving: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-          exposure: exposureRef.current,
+          look: lookRef.current,
           onFrame(time) {
             const rate = meter(time)
             if (rate === null || !created) return
@@ -107,7 +110,7 @@ export function BenchScreen({ onBack }: Props) {
       created?.dispose()
       bench.current = null
     }
-  }, [maps, engine, steps, maxPixelRatio])
+  }, [maps, steps, maxPixelRatio])
 
   return (
     <>
@@ -116,10 +119,10 @@ export function BenchScreen({ onBack }: Props) {
         preparation={failed ? 'failed' : maps ? null : progress}
         report={report}
         card={card}
-        engine={engine}
+        toneMapping={toneMapping}
         steps={steps}
         exposure={exposure}
-        onEngine={setEngine}
+        onToneMapping={setToneMapping}
         onSteps={setSteps}
         onExposure={setExposure}
         onBack={onBack}

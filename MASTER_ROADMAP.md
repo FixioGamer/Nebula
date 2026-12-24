@@ -2,7 +2,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 14 terminées, 10 partielles, 416 à faire. L'ordre suit les dépendances, pas la numérotation.
+État mesuré sur le code : 14 terminées, 11 partielles, 415 à faire. L'ordre suit les dépendances, pas la numérotation.
 
 ## Phase 01 — Architecture et consolidation
 
@@ -55,7 +55,7 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 | ----- | ------------------------------------- | --------- |
 | 031   | Scène principale et boucle de rendu   | partielle |
 | 032   | Choix WebGL2 ou WebGPU                | terminée  |
-| 033   | Pipeline HDR linéaire et tone mapping | à faire   |
+| 033   | Pipeline HDR linéaire et tone mapping | partielle |
 | 034   | Exposition physique                   | à faire   |
 | 035   | Matériaux PBR                         | à faire   |
 | 036   | Organisation des shaders              | à faire   |

@@ -1,3 +1,5 @@
+import { TONE_MAPPINGS, type ToneMappingId } from '../config/index.ts'
+
 export type BenchReport =
   | { readonly status: 'loading' }
   | { readonly status: 'failed' }
@@ -8,29 +10,28 @@ export type BenchReport =
       readonly frameRate: number
     }
 
-type Engine = 'classic' | 'recent'
-
 interface Props {
   /** Avancement du calcul des textures, ou null une fois terminé. */
   readonly preparation: number | 'failed' | null
   readonly report: BenchReport
   readonly card: string
-  readonly engine: Engine
+  readonly toneMapping: ToneMappingId
   readonly steps: number
   readonly exposure: number
-  readonly onEngine: (engine: Engine) => void
+  readonly onToneMapping: (toneMapping: ToneMappingId) => void
   readonly onSteps: (steps: number) => void
   readonly onExposure: (exposure: number) => void
   readonly onBack: () => void
 }
 
-const ENGINES: readonly (readonly [Engine, string])[] = [
-  ['classic', 'Moteur actuel'],
-  ['recent', 'Moteur récent'],
-]
+const LABELS: Record<ToneMappingId, string> = {
+  agx: 'Doux (AgX)',
+  aces: 'Contrasté (ACES)',
+  neutral: 'Fidèle (neutre)',
+}
 
 export function BenchPanel(props: Props) {
-  const { preparation, report, card, engine, steps, exposure } = props
+  const { preparation, report, card, toneMapping, steps, exposure } = props
 
   return (
     <main className="hud">
@@ -38,17 +39,6 @@ export function BenchPanel(props: Props) {
         <button type="button" className="secondary" onClick={props.onBack}>
           Retour à l’accueil
         </button>
-        {ENGINES.map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            className={engine === id ? undefined : 'secondary'}
-            aria-pressed={engine === id}
-            onClick={() => props.onEngine(id)}
-          >
-            {label}
-          </button>
-        ))}
       </div>
 
       <div className="hud-bottom">
@@ -94,6 +84,21 @@ export function BenchPanel(props: Props) {
             <option value={16}>Rapide</option>
             <option value={32}>Fine</option>
             <option value={64}>Très fine</option>
+          </select>
+          <label htmlFor="tone">Rendu des couleurs</label>
+          <select
+            id="tone"
+            value={toneMapping}
+            onChange={(event) => {
+              const next = TONE_MAPPINGS.find((id) => id === event.target.value)
+              if (next) props.onToneMapping(next)
+            }}
+          >
+            {TONE_MAPPINGS.map((id) => (
+              <option key={id} value={id}>
+                {LABELS[id]}
+              </option>
+            ))}
           </select>
           <label htmlFor="exposure">Exposition</label>
           <input

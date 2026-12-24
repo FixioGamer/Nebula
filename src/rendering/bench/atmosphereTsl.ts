@@ -1,4 +1,11 @@
-import { BackSide, Vector3 } from 'three'
+import {
+  BackSide,
+  CustomBlending,
+  OneFactor,
+  SrcAlphaFactor,
+  Vector3,
+  ZeroFactor,
+} from 'three'
 import {
   cameraPosition,
   Discard,
@@ -20,9 +27,20 @@ import {
 } from 'three/tsl'
 import { NodeMaterial, type Node } from 'three/webgpu'
 import { ATMOSPHERE, SUN_DIRECTION, SUN_INTENSITY } from './atmosphereModel.ts'
-import { atmosphereBlending } from './atmosphereBlending.ts'
 
-/** Même calcul que la version GLSL, écrit avec les nœuds de three.js (TSL). */
+/** Lumière ajoutée + arrière-plan atténué par la transmission (canal alpha). */
+const atmosphereBlending = {
+  transparent: true,
+  depthTest: false,
+  depthWrite: false,
+  blending: CustomBlending,
+  blendSrc: OneFactor,
+  blendDst: SrcAlphaFactor,
+  blendSrcAlpha: ZeroFactor,
+  blendDstAlpha: OneFactor,
+} as const
+
+/** Ciel vu à travers l'atmosphère, écrit avec les nœuds de three.js (TSL). */
 export function createTslAtmosphere(steps: number) {
   const sun = vec3(new Vector3(...SUN_DIRECTION).normalize())
   const rayleigh = vec3(...ATMOSPHERE.rayleigh)

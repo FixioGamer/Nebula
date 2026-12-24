@@ -22,3 +22,10 @@ export const DEFAULT_QUALITY: QualityLevel = 'high'
 export function toQualityLevel(value: unknown): QualityLevel {
   return QUALITY_LEVELS.find((level) => level === value) ?? DEFAULT_QUALITY
 }
+
+/** Courbes qui ramènent la lumière calculée (HDR) aux couleurs de l'écran. */
+export const TONE_MAPPINGS = ['agx', 'aces', 'neutral'] as const
+
+export type ToneMappingId = (typeof TONE_MAPPINGS)[number]
+
+export const DEFAULT_TONE_MAPPING: ToneMappingId = 'aces'

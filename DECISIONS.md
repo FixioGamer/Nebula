@@ -109,3 +109,7 @@ Retour du porteur du projet : réalisme très insuffisant ; il veut atterrir et 
 ## Plan à 440 étapes, suivi dans l'ordre
 
 Demande du porteur du projet : suivre l'ordre des étapes et compléter les manques. Ajouts : rendu cinéma, monde sous-marin, matières et modèles, grands parcours. La priorité à l'atterrissage proposée auparavant est abandonnée.
+
+## Chaîne HDR et courbe de couleurs (étape 033)
+
+src/rendering/pipeline : moteur WebGPU, tampons 16 bits flottants, une seule courbe en sortie. ACES par défaut après comparaison des captures (AgX paraît voilé, le neutre plus sombre). La version GLSL du banc est retirée.
