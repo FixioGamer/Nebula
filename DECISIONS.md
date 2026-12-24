@@ -74,3 +74,8 @@ Raison : demande du porteur du projet ; les vérifications en place suffisent. 0
 ## Deux scènes séparées
 
 Le décor d'introduction n'est pas monté dans un univers : un seul contexte WebGL à la fois.
+
+## Direction artistique photoréaliste
+
+Raison : demande du porteur du projet (docs/EXIGENCES_VISUELLES.md).
+Conséquence : rendu physique, couleurs mesurées, pas d'effets ajoutés pour le spectacle. Les objets témoins et la galaxie en points sont provisoires. Le rendu final se juge sur la machine cible.

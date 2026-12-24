@@ -28,3 +28,4 @@
 - Étape 0013 : tests de bout en bout avec Playwright (`npm run test:e2e`), création, réouverture et suppression d'un univers.
 - Étape 0014 : GitHub lance les tests de bout en bout sous Linux et Windows, traces conservées en cas d'échec.
 - Étape 0201 : scène 3D principale à l'ouverture d'un univers (src/rendering/scene).
+- Exigences visuelles photoréalistes ajoutées (documents seulement).

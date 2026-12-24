@@ -1,6 +1,6 @@
 # NEBULA — État du projet
 
-Référence : docs/CAHIER_DES_CHARGES_V2.md, MASTER_ROADMAP.md, TECHNICAL_DEBT.md.
+Référence : docs/CAHIER_DES_CHARGES_V2.md, docs/EXIGENCES_VISUELLES.md, MASTER_ROADMAP.md, TECHNICAL_DEBT.md.
 L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle

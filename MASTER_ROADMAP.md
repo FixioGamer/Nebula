@@ -6,6 +6,10 @@ Les étapes sont planifiées par blocs de 10. La fiche complète d'un bloc (les 
 
 ★ : idée ajoutée, absente du cahier des charges. Statuts : à faire, en cours, bloquée, terminée.
 
+## Qualité visuelle (s'applique à toute étape graphique)
+
+Référence : docs/EXIGENCES_VISUELLES.md (photoréalisme, aucun style cartoon). Une étape graphique n'est « terminée » qu'après examen du rendu dans l'application, correction des défauts de réalisme, et vérification sur la machine cible pour l'aspect et la fluidité.
+
 ## Correspondance avec l'ancienne feuille de route
 
 Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'ancienne 20 (harmonisation et écrans) devient la 0110.
