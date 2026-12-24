@@ -15,3 +15,4 @@
 - Étape 11 : identité visuelle (couleurs, polices, logo, icône), test de contraste.
 - Étape 12 : écran de démarrage avec galaxie 3D animée.
 - Étape 12 (retours) : rotation plus visible, approche et oscillation de la caméra, barre de chargement réelle.
+- Étape 13 : bibliothèque d'univers (liste et suppression des sauvegardes).

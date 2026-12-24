@@ -1,0 +1,38 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { UniverseLibrary, type LibraryState } from './UniverseLibrary.tsx'
+
+afterEach(cleanup)
+
+function setup(state: LibraryState) {
+  const handlers = { onDelete: vi.fn(), onRetry: vi.fn(), onBack: vi.fn() }
+  render(<UniverseLibrary state={state} {...handlers} />)
+  return handlers
+}
+
+const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+
+describe('bibliothèque d’univers', () => {
+  const ready: LibraryState = {
+    status: 'ready',
+    universes: [{ id: 'universe:a', name: 'Alpha', seed: 's', createdAt: 0 }],
+    unreadable: 0,
+  }
+
+  it('demande confirmation avant de supprimer', () => {
+    const { onDelete } = setup(ready)
+    click('Supprimer Alpha')
+    click('Annuler')
+    expect(onDelete).not.toHaveBeenCalled()
+    click('Supprimer Alpha')
+    click('Confirmer la suppression')
+    expect(onDelete).toHaveBeenCalledWith('universe:a')
+  })
+
+  it('propose de réessayer après un échec', () => {
+    const { onRetry } = setup({ status: 'failed' })
+    click('Réessayer')
+    expect(onRetry).toHaveBeenCalled()
+  })
+})

@@ -131,3 +131,48 @@ main.start {
     opacity: 0;
   }
 }
+
+main.start > * {
+  pointer-events: auto;
+}
+
+button.secondary {
+  background: var(--color-panel);
+  color: var(--color-starlight);
+}
+
+button.danger {
+  background: var(--color-hydrogen);
+}
+
+.universes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(34rem, 100%);
+}
+
+.universes:empty {
+  display: none;
+}
+
+.universes li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.universes li > button.secondary {
+  border: 1px solid var(--color-line);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
