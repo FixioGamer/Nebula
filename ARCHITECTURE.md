@@ -1,6 +1,6 @@
 # Architecture
 
-## Organisation actuelle (étape 14)
+## Organisation actuelle (étape 15)
 
 - src/config : paramètres globaux, utilisables par toutes les couches, sans dépendance
 - src/logging : journal sans dépendance ; la sortie console est dans src/app/logging.ts
@@ -12,6 +12,8 @@
 - src/simulation : moteur en TypeScript pur, un dossier par domaine (voir leurs README)
 - src/simulation/universe : définition d'un univers
 - src/app/universeRepository.ts : univers dans les sauvegardes (clés `universe:`), reliés à l'écran par l'application
+- src/ui/Window.tsx et Panel.tsx : fenêtre modale et panneau repliable réutilisables
+- src/app/storage.ts : sauvegarde unique, partagée par les univers et les réglages (clé `settings`)
 - docs/ : cahier des charges
 
 ## Qualité

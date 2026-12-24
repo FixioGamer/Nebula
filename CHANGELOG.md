@@ -17,3 +17,4 @@
 - Étape 12 (retours) : rotation plus visible, approche et oscillation de la caméra, barre de chargement réelle.
 - Étape 13 : bibliothèque d'univers (liste et suppression des sauvegardes).
 - Étape 14 : création d'univers (nom et graine), enregistrée dans le navigateur.
+- Étape 15 : fenêtre et panneaux réutilisables, réglage de la qualité graphique enregistré.

@@ -209,3 +209,71 @@ button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
+
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-body);
+}
+
+.window {
+  box-sizing: border-box;
+  width: min(26rem, calc(100vw - 2rem));
+  padding: var(--space-2);
+  color: var(--color-starlight);
+  background: var(--color-night);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+}
+
+.window::backdrop {
+  background: rgb(11 16 38 / 60%);
+}
+
+.window header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.panel {
+  border-top: 1px solid var(--color-line);
+}
+
+.panel summary {
+  cursor: pointer;
+  padding: var(--space-1) 0;
+  font-weight: 600;
+}
+
+.panel-body {
+  padding-bottom: var(--space-2);
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+}
+
+input[type='radio'] {
+  width: auto;
+  accent-color: var(--color-oxygen);
+}

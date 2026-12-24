@@ -80,7 +80,12 @@ export function IntroBackground({ onUpdate, onUnavailable }: SceneryProps) {
     <div className="scenery" aria-hidden="true">
       <OptionalScenery onFailure={onUnavailable}>
         <Suspense fallback={null}>
-          <IntroGalaxy quality={quality} onProgress={onProgress} onReady={onReady} />
+          <IntroGalaxy
+            key={quality} // Certains réglages exigent un nouveau rendu 3D.
+            quality={quality}
+            onProgress={onProgress}
+            onReady={onReady}
+          />
         </Suspense>
       </OptionalScenery>
     </div>

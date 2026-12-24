@@ -1,15 +1,19 @@
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import { APP_CONFIG } from '../config/index.ts'
 import { Logo } from '../ui/Logo.tsx'
+import { SettingsWindow } from '../ui/SettingsWindow.tsx'
 import { LibraryScreen } from './LibraryScreen.tsx'
 import { CreateScreen } from './CreateScreen.tsx'
 import { IntroBackground } from './IntroBackground.tsx'
 import { INITIAL_LOADING, loadingReducer } from './loading.ts'
 import { LoadingBar } from './LoadingBar.tsx'
+import { useSavedSettings } from './useSavedSettings.ts'
 
 function App() {
   const [loading, update] = useReducer(loadingReducer, INITIAL_LOADING)
   const [screen, setScreen] = useState<'start' | 'library' | 'create'>('start')
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const settings = useSavedSettings()
   const [sceneryUnavailable, setSceneryUnavailable] = useState(false)
   const onUnavailable = useCallback(() => setSceneryUnavailable(true), [])
 
@@ -22,7 +26,19 @@ function App() {
 
   return (
     <>
-      <IntroBackground onUpdate={update} onUnavailable={onUnavailable} />
+      {/* On attend les réglages pour ne pas créer la galaxie deux fois. */}
+      {settings.ready && (
+        <IntroBackground onUpdate={update} onUnavailable={onUnavailable} />
+      )}
+      {settingsOpen && (
+        <SettingsWindow
+          quality={settings.quality}
+          version={APP_CONFIG.version}
+          saveFailed={settings.saveFailed}
+          onQualityChange={settings.setQuality}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
       {screen === 'library' && (
         <LibraryScreen
           onBack={() => setScreen('start')}
@@ -52,6 +68,13 @@ function App() {
               onClick={() => setScreen('library')}
             >
               Bibliothèque d’univers
+            </button>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => setSettingsOpen(true)}
+            >
+              Paramètres
             </button>
           </div>
           {!sceneryUnavailable && <LoadingBar state={loading} />}

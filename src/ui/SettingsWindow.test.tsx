@@ -1,0 +1,37 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { SettingsWindow } from './SettingsWindow.tsx'
+
+// jsdom n'implémente pas les fenêtres modales.
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false
+  }
+})
+
+afterEach(cleanup)
+
+describe('fenêtre des paramètres', () => {
+  it('change la qualité et se ferme', () => {
+    const onQualityChange = vi.fn()
+    const onClose = vi.fn()
+    render(
+      <SettingsWindow
+        quality="high"
+        version="1"
+        saveFailed={false}
+        onQualityChange={onQualityChange}
+        onClose={onClose}
+      />,
+    )
+    expect(screen.getByLabelText<HTMLInputElement>('Élevée').checked).toBe(true)
+    fireEvent.click(screen.getByLabelText('Faible'))
+    expect(onQualityChange).toHaveBeenCalledWith('low')
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
+    expect(onClose).toHaveBeenCalled()
+  })
+})
