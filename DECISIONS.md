@@ -105,3 +105,7 @@ Mesures sur la machine cible (RTX 4060, 1260 x 770, atmosphère très fine) : 18
 Choix : moteur récent. Raison : WebGPU ouvre les calculs sur la carte graphique (terrain, océan), avec repli WebGL 2.
 Conséquence : nouveaux shaders en TSL ; scènes GLSL existantes à migrer.
 Retour du porteur du projet : réalisme très insuffisant ; il veut atterrir et explorer.
+
+## Plan à 440 étapes, suivi dans l'ordre
+
+Demande du porteur du projet : suivre l'ordre des étapes et compléter les manques. Ajouts : rendu cinéma, monde sous-marin, matières et modèles, grands parcours. La priorité à l'atterrissage proposée auparavant est abandonnée.

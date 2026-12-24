@@ -9,7 +9,7 @@ Aucune en cours. 032 terminée (moteur récent choisi). 063 en attente de valida
 
 ## Avancement
 
-14 étapes terminées (063 à valider), 10 partielles, 376 à faire (détail dans MASTER_ROADMAP.md).
+14 étapes terminées (063 à valider), 10 partielles, 416 à faire (440 au total) (détail dans MASTER_ROADMAP.md).
 
 ## Fonctionnalités opérationnelles
 
@@ -51,4 +51,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune sans accord. Proposée : un premier atterrissage de bout en bout (terrain sphérique détaillé, descente, océan), en avançant la phase 20.
+033 (pipeline HDR et tone mapping), après accord. Ensuite dans l'ordre des numéros.

@@ -1,8 +1,8 @@
-# NEBULA — Feuille de route : 400 étapes, 40 phases
+# NEBULA — Feuille de route : 440 étapes, 44 phases
 
-Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives).
+Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 14 terminées, 10 partielles, 376 à faire. L'ordre suit les dépendances, pas la numérotation.
+État mesuré sur le code : 14 terminées, 10 partielles, 416 à faire. L'ordre suit les dépendances, pas la numérotation.
 
 ## Phase 01 — Architecture et consolidation
 
@@ -603,3 +603,63 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 | 398   | Documentation utilisateur | à faire |
 | 399   | Recette complète          | à faire |
 | 400   | Version 1.0               | à faire |
+
+## Phase 41 — Rendu cinéma
+
+| Étape | Titre                                      | État    |
+| ----- | ------------------------------------------ | ------- |
+| 401   | Lumière indirecte                          | à faire |
+| 402   | Ombres douces et de contact                | à faire |
+| 403   | Ombres du relief à grande distance         | à faire |
+| 404   | Anticrénelage temporel et mise à l'échelle | à faire |
+| 405   | Lumière volumétrique                       | à faire |
+| 406   | Adaptation de l'œil à la lumière           | à faire |
+| 407   | Calculs sur la carte graphique             | à faire |
+| 408   | Comparaison avec des photographies réelles | à faire |
+| 409   | Passe de qualité sur chaque milieu         | à faire |
+| 410   | Validation sur la machine cible            | à faire |
+
+## Phase 42 — Monde sous-marin
+
+| Étape | Titre                            | État    |
+| ----- | -------------------------------- | ------- |
+| 411   | Entrée et sortie de l'eau        | à faire |
+| 412   | Lumière et couleur en profondeur | à faire |
+| 413   | Caustiques                       | à faire |
+| 414   | Fonds marins                     | à faire |
+| 415   | Flore marine                     | à faire |
+| 416   | Faune des profondeurs            | à faire |
+| 417   | Courants et particules           | à faire |
+| 418   | Sources hydrothermales           | à faire |
+| 419   | Déplacement sous l'eau           | à faire |
+| 420   | Sons sous-marins                 | à faire |
+
+## Phase 43 — Matières et modèles visuels
+
+| Étape | Titre                        | État    |
+| ----- | ---------------------------- | ------- |
+| 421   | Sources libres et licences   | à faire |
+| 422   | Textures issues de la nature | à faire |
+| 423   | Roches en 3D                 | à faire |
+| 424   | Éléments végétaux            | à faire |
+| 425   | Squelettes des créatures     | à faire |
+| 426   | Animation des créatures      | à faire |
+| 427   | Éléments d'architecture      | à faire |
+| 428   | Variations sans répétition   | à faire |
+| 429   | Compression et chargement    | à faire |
+| 430   | Contrôle de la qualité       | à faire |
+
+## Phase 44 — Grands parcours
+
+| Étape | Titre                                           | État    |
+| ----- | ----------------------------------------------- | ------- |
+| 431   | Animation de la naissance de l'univers          | à faire |
+| 432   | Accélération de l'expansion                     | à faire |
+| 433   | Voir une planète refroidir et se transformer    | à faire |
+| 434   | Apparition de la vie                            | à faire |
+| 435   | Suivre une civilisation dans le temps           | à faire |
+| 436   | Cliquer sur un lieu et atterrir                 | à faire |
+| 437   | Trajet vers la planète habitable la plus proche | à faire |
+| 438   | Trajet vers un trou noir                        | à faire |
+| 439   | Visite guidée d'un univers aléatoire            | à faire |
+| 440   | Parcours complet de bout en bout                | à faire |
