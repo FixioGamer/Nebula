@@ -5,19 +5,19 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-0011 — Intégration continue GitHub : réalisée le 2026-12-24, en attente de validation.
+0012 — Vérification sous Windows : réalisée le 2026-12-24, en attente de validation.
 
 ## Étapes terminées
 
-0001 à 0010 et 0101 à 0109.
+0001 à 0011 et 0101 à 0109.
 
 ## Étapes restantes
 
-1 980 sur 2 000 (0011 en attente de validation comprise).
+1 980 sur 2 000 (0012 en attente de validation comprise).
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 56 tests), relancé avec la compilation par GitHub à chaque envoi. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
+Projet qui démarre et se compile. `npm run check` (types, lint, format, 56 tests), relancé avec la compilation par GitHub à chaque envoi, sous Linux et Windows. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
 
 ## Fonctionnalités incomplètes
 
@@ -43,7 +43,7 @@ zustand 5.1.1, vitest 5.1.2, eslint 10.17.0, prettier 3.10.3, idb 8.0.4.
 - @react-three/fiber exige React >= 19 < 19.4 : garder React en ~19.3.
 - Node.js 22.12 minimum (Vitest) ; jsdom limité à la 27 pour la même raison.
 - Performances et rendu final non mesurables dans l'atelier distant (pas de GPU).
-- Le projet n'a pas encore été vérifié par `npm run check` sous Windows.
+- `check` et `build` réussissent sur la machine Windows de GitHub, sans écart constaté ; pas encore lancés sur le PC cible.
 - Avertissement console « THREE.Clock deprecated » avec @react-three/fiber 9.8.2 et three 0.188 (sans effet sur le rendu testé).
 - globalErrors.ts n'a pas de test automatique.
 
@@ -55,4 +55,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que 0011 n'est pas validée. Ensuite : 0012 (vérification sous Windows).
+Aucune tant que 0012 n'est pas validée. Ensuite : 0013 (tests de bout en bout).

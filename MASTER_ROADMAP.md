@@ -45,7 +45,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Un commit cassé apparaît en échec
 - Tests : Exécution du flux
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : en cours (livrée, à valider)
+- Statut : terminée
 
 ### 0012 — Vérification sous Windows
 
@@ -56,7 +56,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Flux Windows vert
 - Tests : Flux Windows
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
+- Statut : en cours (livrée, à valider)
 
 ### 0013 — Tests de bout en bout
 
