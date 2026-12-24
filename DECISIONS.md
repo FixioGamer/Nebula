@@ -90,3 +90,7 @@ Comparés : WebGLRenderer avec shaders GLSL, et WebGPURenderer avec TSL (WebGPU,
 Constat en atelier : images identiques en WebGL 2 ; WebGPU démarre sans erreur de shader, image non vérifiable sans carte graphique.
 Le moteur récent exige un fond de scène opaque pour afficher le halo.
 Décision : en attente des mesures sur la RTX 4060.
+
+## Un seul générateur de hasard (étape 062)
+
+Mulberry32 avec graine texte réduite par FNV-1a, dans src/simulation/procedural. Toute modification de la suite produite change les mondes existants : RANDOM_VERSION doit alors augmenter. 062 avancée avant la fin de 032 car indépendante du moteur de rendu.

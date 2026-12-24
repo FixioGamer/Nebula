@@ -51,6 +51,16 @@ export default defineConfig([
     rules: { 'no-console': 'error' },
   },
   {
+    // Le rendu tire son hasard d'une graine, comme la simulation.
+    files: ['src/rendering/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        { object: 'Math', property: 'random', message: 'Utiliser une graine.' },
+      ],
+    },
+  },
+  {
     // Le moteur reste autonome et déterministe.
     files: ['src/simulation/**/*.ts'],
     ignores: ['**/*.test.ts'],

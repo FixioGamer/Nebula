@@ -52,3 +52,7 @@ state dépend seulement de config ; simulation et persistence ne l'importent pas
 ## Banc d'essai graphique (étape 032)
 
 src/rendering/bench : textures (planetMaps, dans un Web Worker), scène commune, deux moteurs derrière la même interface (createBench). Le bruit déterministe vit dans src/simulation/procedural. Le banc sert à comparer les moteurs ; ce n'est pas le moteur planétaire.
+
+## Hasard déterministe (étape 062)
+
+src/simulation/procedural/random.ts est la seule source de hasard de la génération (createRandom). Math.random est refusé par ESLint dans simulation et rendering.

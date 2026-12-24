@@ -1,15 +1,8 @@
+import { createRandom } from './random.ts'
+
 /** Bruit de gradient 3D déterministe : même graine, mêmes valeurs. */
 export function createNoise(seed: string) {
-  let state = 2166136261
-  for (let i = 0; i < seed.length; i++) {
-    state = Math.imul(state ^ seed.charCodeAt(i), 16777619)
-  }
-  const next = () => {
-    state = (state + 0x6d2b79f5) | 0
-    let t = Math.imul(state ^ (state >>> 15), 1 | state)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
+  const { next } = createRandom(seed)
 
   const table = new Uint8Array(512)
   for (let i = 0; i < 256; i++) table[i] = i

@@ -5,11 +5,12 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-032 — Choix du moteur de rendu : banc d'essai livré le 2026-12-24 ; la décision attend les mesures sur la machine cible.
+062 — Générateur déterministe commun : réalisée le 2026-12-24, en attente de validation.
+032 reste ouverte : la décision attend les mesures sur la machine cible.
 
 ## Avancement
 
-11 étapes terminées, 11 partielles (dont 032), 378 à faire (détail dans MASTER_ROADMAP.md).
+12 étapes terminées (062 à valider), 11 partielles, 377 à faire (détail dans MASTER_ROADMAP.md).
 
 ## Fonctionnalités opérationnelles
 
@@ -51,4 +52,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Terminer 032 avec les mesures du porteur du projet. Ensuite, après validation : 033 (pipeline HDR et tone mapping).
+Après validation : 063 (graines hiérarchiques). 032 se termine dès réception des mesures.
