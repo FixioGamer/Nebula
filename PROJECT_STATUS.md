@@ -20,7 +20,7 @@ Projet qui démarre et se compile. `npm run check` (types, lint, format, 39 test
 
 ## Fonctionnalités incomplètes
 
-Les modules de simulation ne contiennent aucun code. La sauvegarde fonctionne mais l'application ne l'appelle pas encore ; un univers ne peut pas encore être ouvert et sa graine ne génère rien pour le moment (étape 32 et suivantes). L'écran de démarrage n'a pas encore de bouton d'entrée (rien à ouvrir avant l'étape 13). La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
+Les moteurs de simulation ne sont pas écrits (seule la définition d'un univers existe). Un univers ne peut pas encore être ouvert et sa graine ne génère rien pour le moment (étape 32 et suivantes). La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
 
 ## Environnement constaté (atelier distant)
 
