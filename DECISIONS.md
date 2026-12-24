@@ -94,3 +94,7 @@ Décision : en attente des mesures sur la RTX 4060.
 ## Un seul générateur de hasard (étape 062)
 
 Mulberry32 avec graine texte réduite par FNV-1a, dans src/simulation/procedural. Toute modification de la suite produite change les mondes existants : RANDOM_VERSION doit alors augmenter. 062 avancée avant la fin de 032 car indépendante du moteur de rendu.
+
+## Graines hiérarchiques à 128 bits (étape 063)
+
+Les objets de l'univers tirent leur hasard de (graine, adresse, aspect) par cyrb128 puis SFC32. Raison : avec 32 bits, des mondes identiques apparaîtraient parmi quelques dizaines de milliers d'objets. Mulberry32 reste pour les textures et décors existants. Le format d'adresse fait partie de la graine : le modifier change les mondes (RANDOM_VERSION).

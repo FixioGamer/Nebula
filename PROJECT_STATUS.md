@@ -5,12 +5,12 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-062 — Générateur déterministe commun : réalisée le 2026-12-24, en attente de validation.
+063 — Graines hiérarchiques : réalisée le 2026-12-24, en attente de validation.
 032 reste ouverte : la décision attend les mesures sur la machine cible.
 
 ## Avancement
 
-12 étapes terminées (062 à valider), 11 partielles, 377 à faire (détail dans MASTER_ROADMAP.md).
+13 étapes terminées (063 à valider), 11 partielles, 376 à faire (détail dans MASTER_ROADMAP.md).
 
 ## Fonctionnalités opérationnelles
 
@@ -52,4 +52,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Après validation : 063 (graines hiérarchiques). 032 se termine dès réception des mesures.
+Après validation : 064 (distributions physiques). 032 se termine dès réception des mesures.

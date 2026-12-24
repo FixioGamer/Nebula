@@ -34,17 +34,8 @@ export interface RandomSource {
   readonly weighted: <T>(choices: readonly (readonly [T, number])[]) => T
 }
 
-/** Générateur Mulberry32. */
-export function createRandom(seed: number | string): RandomSource {
-  let state = typeof seed === 'string' ? hashSeed(seed) : seed >>> 0
-
-  const next = () => {
-    state = (state + 0x6d2b79f5) >>> 0
-    let t = state
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
+/** Ajoute les tirages usuels à une suite de nombres entre 0 et 1. */
+function withDraws(next: () => number): RandomSource {
   const range = (min: number, max: number) => min + next() * (max - min)
   const integer = (min: number, max: number) => min + Math.floor(next() * (max - min + 1))
   const gaussian = () =>
@@ -74,4 +65,57 @@ export function createRandom(seed: number | string): RandomSource {
   }
 
   return { next, range, integer, gaussian, pick, weighted }
+}
+
+/** Générateur Mulberry32, pour les textures et décors. */
+export function createRandom(seed: number | string): RandomSource {
+  let state = typeof seed === 'string' ? hashSeed(seed) : seed >>> 0
+
+  return withDraws(() => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let t = state
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  })
+}
+
+/** Quatre entiers de 32 bits tirés d'un texte (cyrb128). */
+export function hash128(text: string): [number, number, number, number] {
+  let h1 = 1779033703
+  let h2 = 3144134277
+  let h3 = 1013904242
+  let h4 = 2773480762
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i)
+    h1 = h2 ^ Math.imul(h1 ^ code, 597399067)
+    h2 = h3 ^ Math.imul(h2 ^ code, 2869860233)
+    h3 = h4 ^ Math.imul(h3 ^ code, 951274213)
+    h4 = h1 ^ Math.imul(h4 ^ code, 2716044179)
+  }
+  h1 = Math.imul(h3 ^ (h1 >>> 18), 597399067)
+  h2 = Math.imul(h4 ^ (h2 >>> 22), 2869860233)
+  h3 = Math.imul(h1 ^ (h3 >>> 17), 951274213)
+  h4 = Math.imul(h2 ^ (h4 >>> 19), 2716044179)
+  h1 ^= h2 ^ h3 ^ h4
+  return [h1 >>> 0, (h2 ^ h1) >>> 0, (h3 ^ h1) >>> 0, (h4 ^ h1) >>> 0]
+}
+
+/**
+ * Générateur SFC32 à état de 128 bits, pour les objets de l'univers : avec
+ * 32 bits, deux mondes finiraient par être identiques parmi des millions.
+ */
+export function createWideRandom(state: readonly [number, number, number, number]) {
+  let [a, b, c, d] = state
+  const step = () => {
+    const result = (((a + b) | 0) + d) | 0
+    d = (d + 1) | 0
+    a = b ^ (b >>> 9)
+    b = (c + (c << 3)) | 0
+    c = (((c << 21) | (c >>> 11)) + result) | 0
+    return (result >>> 0) / 4294967296
+  }
+  // Les premiers tirages ressemblent encore à la graine.
+  for (let i = 0; i < 12; i++) step()
+  return withDraws(step)
 }

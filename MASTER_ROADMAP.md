@@ -2,7 +2,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives).
 
-État mesuré sur le code : 12 terminées, 11 partielles, 377 à faire. L'ordre suit les dépendances, pas la numérotation.
+État mesuré sur le code : 13 terminées, 11 partielles, 376 à faire. L'ordre suit les dépendances, pas la numérotation.
 
 ## Phase 01 — Architecture et consolidation
 
@@ -100,7 +100,7 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 | ----- | ------------------------------ | --------- |
 | 061   | Graine enregistrée par univers | partielle |
 | 062   | Générateur déterministe commun | terminée  |
-| 063   | Seeds hiérarchiques            | à faire   |
+| 063   | Seeds hiérarchiques            | terminée  |
 | 064   | Distributions physiques        | à faire   |
 | 065   | Bruits CPU et GPU              | à faire   |
 | 066   | Génération à la demande        | à faire   |

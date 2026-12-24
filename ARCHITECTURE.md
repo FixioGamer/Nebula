@@ -56,3 +56,7 @@ src/rendering/bench : textures (planetMaps, dans un Web Worker), scène commune,
 ## Hasard déterministe (étape 062)
 
 src/simulation/procedural/random.ts est la seule source de hasard de la génération (createRandom). Math.random est refusé par ESLint dans simulation et rendering.
+
+## Adresses cosmiques (étape 063)
+
+src/simulation/procedural/address.ts : galaxie, système, étoile ou planète, lune. randomAt(graine, adresse, aspect) donne le hasard d'un objet, sans générer ses voisins.

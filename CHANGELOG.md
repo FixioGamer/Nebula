@@ -32,3 +32,4 @@
 - Reprise V3 : diagnostic et feuille de route à 400 étapes. Aucun code modifié.
 - Étape 032 : banc d'essai graphique (planète éclairée, atmosphère, deux moteurs).
 - Étape 062 : générateur déterministe commun (bornes, entiers, loi normale, choix pondérés) ; données générées inchangées.
+- Étape 063 : adresses cosmiques et graines hiérarchiques.
