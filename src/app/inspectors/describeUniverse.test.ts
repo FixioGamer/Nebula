@@ -6,6 +6,7 @@ describe('fiche d’un univers', () => {
     const inspection = describeUniverse(
       { id: 'universe:a', name: 'Alpha', seed: 'abc', createdAt: 0 },
       120_000,
+      '0 j 00:00:05',
     )
     expect(inspection.name).toBe('Alpha')
     const values = inspection.sections.flatMap((s) => s.properties.map((p) => p.value))

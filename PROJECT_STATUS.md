@@ -4,23 +4,23 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-18 — Créer les inspecteurs d'objets : réalisée le 2026-12-24, en attente de validation.
+19 — Développer les contrôles temporels : réalisée le 2026-12-24, en attente de validation.
 
 ## Étapes terminées
 
-01 à 17 (validées).
+01 à 18 (validées).
 
 ## Étapes restantes
 
-19 à 100, après validation de la 18.
+20 à 100, après validation de la 19.
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 47 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
+Projet qui démarre et se compile. `npm run check` (types, lint, format, 56 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
 
 ## Fonctionnalités incomplètes
 
-Les moteurs de simulation ne sont pas écrits (seule la définition d'un univers existe). Un univers ouvert n'a pas encore de contenu : sa graine ne génère rien pour le moment (étape 32 et suivantes). La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
+L'horloge simulée n'agit encore sur aucun objet : la graine ne génère rien pour le moment (étape 32 et suivantes). Le temps n'avance que lorsque l'univers est ouvert ; le rattrapage du temps écoulé logiciel fermé (cahier des charges, 2.2) n'est pas fait, à décider avant l'étape 87. La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
 
 ## Environnement constaté (atelier distant)
 
@@ -54,4 +54,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 18 n'est pas validée. Ensuite : 19.
+Aucune tant que l'étape 19 n'est pas validée. Ensuite : 20.

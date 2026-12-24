@@ -18,7 +18,11 @@ export function formatElapsed(milliseconds: number): string {
   return plural(Math.floor(hours / 24), 'jour')
 }
 
-export function describeUniverse(universe: StoredUniverse, now: number): Inspection {
+export function describeUniverse(
+  universe: StoredUniverse,
+  now: number,
+  simulatedTime: string,
+): Inspection {
   return {
     kind: 'Univers',
     name: universe.name,
@@ -38,7 +42,7 @@ export function describeUniverse(universe: StoredUniverse, now: number): Inspect
         title: 'Simulation',
         properties: [
           { label: 'Contenu', value: 'pas encore généré' },
-          { label: 'Temps simulé', value: 'pas encore disponible' },
+          { label: 'Temps simulé', value: simulatedTime },
         ],
       },
       {

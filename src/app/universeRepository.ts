@@ -1,4 +1,5 @@
 import type { SaveStorage } from '../persistence/index.ts'
+import { clockId } from './clockPersistence.ts'
 import { parseUniverse, type UniverseDefinition } from '../simulation/index.ts'
 
 const PREFIX = 'universe:'
@@ -32,7 +33,11 @@ export function createUniverseRepository(storage: SaveStorage) {
       await storage.save(PREFIX + key, universe)
     },
 
-    remove: (id: string) => storage.remove(id),
+    /** Supprime l'univers et son horloge. */
+    async remove(id: string): Promise<void> {
+      await storage.remove(id)
+      await storage.remove(clockId(id))
+    },
   }
 }
 

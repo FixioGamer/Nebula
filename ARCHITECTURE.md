@@ -1,6 +1,6 @@
 # Architecture
 
-## Organisation actuelle (étape 18)
+## Organisation actuelle (étape 19)
 
 - src/config : paramètres globaux, utilisables par toutes les couches, sans dépendance
 - src/logging : journal sans dépendance ; la sortie console est dans src/app/logging.ts
@@ -17,6 +17,7 @@
 - src/ui/Hud.tsx : informations par-dessus la vue ; la cadence est mesurée dans src/app/useFrameRate.ts
 - src/app/route.ts et useRoute.ts : un écran par adresse (`#/creer`, `#/bibliotheque`, `#/univers/<id>`)
 - src/ui/Inspector.tsx affiche une fiche (`Inspection`) ; chaque type d'objet la construit dans src/app/inspectors
+- src/simulation/time/clock.ts : horloge pure ; src/app/useClock.ts la fait avancer et l'enregistre (clé `clock:<id>`)
 - docs/ : cahier des charges
 
 ## Qualité
@@ -42,4 +43,4 @@ Dépendances autorisées :
 
 Vérifié par ESLint. tsconfig.simulation.json compile le moteur sans les API du navigateur.
 Les dépendances entre domaines de la simulation seront fixées avec leur code.
-state dépend seulement de config ; simulation et persistence ne l'importent pas. Aucun moteur n'est écrit.
+state dépend seulement de config ; simulation et persistence ne l'importent pas. Seule l'horloge est écrite.

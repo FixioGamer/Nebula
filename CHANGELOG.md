@@ -21,3 +21,4 @@
 - Étape 16 : ouverture d'un univers et HUD avec mesure de la fluidité.
 - Étape 17 : navigation par adresses, titres d'onglet et focus par écran.
 - Étape 18 : inspecteur d'objets et fiche de l'univers.
+- Étape 19 : horloge simulée avec pause, vitesses et sauvegarde.

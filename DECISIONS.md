@@ -51,3 +51,13 @@ Conséquence : décor autonome dans src/rendering/intro, avec son propre tirage 
 Raison : quatre écrans, aucun serveur ; Précédent et rechargement fonctionnent.
 Alternative : React Router, inutile à cette taille.
 Conséquence : à réévaluer si les écrans deviennent imbriqués.
+
+## Horloge anticipée à l'étape 19
+
+Raison : des contrôles temporels sans horloge auraient été factices ; validé par le porteur du projet.
+Conséquence : l'étape 33 ajoutera les événements sur cette base.
+
+## Pas de rattrapage du temps hors ligne pour l'instant
+
+Raison : à un milliard d'années par seconde, une nuit fermée fausserait tout univers ; la règle reste à choisir.
+Alternative : rattraper à une vitesse fixe et bornée (cahier des charges, 2.2).

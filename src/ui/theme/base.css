@@ -363,3 +363,28 @@ main:focus {
     overflow-y: auto;
   }
 }
+
+.hud-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.time {
+  padding: var(--space-2);
+  background: rgb(11 16 38 / 80%);
+  border-right: 2px solid var(--color-sulfur);
+}
+
+.time-value {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.time .actions {
+  margin-top: var(--space-1);
+}
