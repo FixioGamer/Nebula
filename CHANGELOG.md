@@ -26,3 +26,4 @@
 - Étape 0011 : GitHub vérifie types, style, tests et compilation à chaque envoi.
 - Étape 0012 : la vérification GitHub tourne aussi sous Windows, sans écart constaté.
 - Étape 0013 : tests de bout en bout avec Playwright (`npm run test:e2e`), création, réouverture et suppression d'un univers.
+- Étape 0014 : GitHub lance les tests de bout en bout sous Linux et Windows, traces conservées en cas d'échec.

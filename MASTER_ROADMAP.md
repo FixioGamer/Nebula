@@ -67,7 +67,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Création, réouverture et suppression passent
 - Tests : Parcours E2E
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : en cours (livrée, à valider)
+- Statut : terminée
 
 ### 0014 — E2E dans l'intégration continue
 
@@ -78,7 +78,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Flux vert, traces gardées en cas d'échec
 - Tests : Exécution du flux
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
+- Statut : en cours (livrée, à valider)
 
 ### 0015 — Couverture des tests
 
