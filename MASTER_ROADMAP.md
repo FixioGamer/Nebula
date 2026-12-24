@@ -1,569 +1,605 @@
-# NEBULA — Feuille de route maîtresse
-
-Référence : docs/CAHIER_DES_CHARGES_V2.md. 20 phases, 100 étapes chacune, 2 000 au total.
-
-Les étapes sont planifiées par blocs de 10. La fiche complète d'un bloc (les 10 champs de chaque étape) est rédigée juste avant de le commencer, d'après l'architecture réellement construite.
-
-★ : idée ajoutée, absente du cahier des charges. Statuts : à faire, en cours, bloquée, terminée.
-
-## Qualité visuelle (s'applique à toute étape graphique)
-
-Référence : docs/EXIGENCES_VISUELLES.md (photoréalisme, aucun style cartoon). Une étape graphique n'est « terminée » qu'après examen du rendu dans l'application, correction des défauts de réalisme, et vérification sur la machine cible pour l'aspect et la fluidité.
-
-## Correspondance avec l'ancienne feuille de route
-
-Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'ancienne 20 (harmonisation et écrans) devient la 0110.
-
-## Étapes déjà réalisées
-
-| ID   | Titre                                    | Statut   |
-| ---- | ---------------------------------------- | -------- |
-| 0001 | Analyse de l'environnement et du dossier | terminée |
-| 0002 | Initialisation Vite, React, TypeScript   | terminée |
-| 0003 | Dépendances 3D                           | terminée |
-| 0004 | TypeScript strict, ESLint, Prettier      | terminée |
-| 0005 | Architecture modulaire                   | terminée |
-| 0006 | Paramètres globaux                       | terminée |
-| 0007 | Journaux et erreurs                      | terminée |
-| 0008 | Stores Zustand                           | terminée |
-| 0009 | Sauvegarde locale                        | terminée |
-| 0010 | Tests et documentation initiale          | terminée |
-| 0101 | Identité visuelle                        | terminée |
-| 0102 | Écran de démarrage                       | terminée |
-| 0103 | Bibliothèque d'univers                   | terminée |
-| 0104 | Création d'univers                       | terminée |
-| 0105 | Panneaux et fenêtres                     | terminée |
-| 0106 | HUD scientifique                         | terminée |
-| 0107 | Navigation                               | terminée |
-| 0108 | Inspecteurs d'objets                     | terminée |
-| 0109 | Contrôles temporels                      | terminée |
-
-## Fiches du prochain bloc (0011 à 0020)
-
-### 0011 — Intégration continue GitHub
-
-- Objectif : Vérifier chaque envoi automatiquement
-- Travail : Flux GitHub Actions : installation, check, build
-- Dépendances : 0010
-- Résultat attendu : Statut vert ou rouge sur chaque commit
-- Validation : Un commit cassé apparaît en échec
-- Tests : Exécution du flux
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : terminée
-
-### 0012 — Vérification sous Windows
-
-- Objectif : Confirmer que le projet fonctionne sur la machine cible
-- Travail : Ajouter Windows au flux, documenter les écarts
-- Dépendances : 0011
-- Résultat attendu : check et build réussis sur Windows
-- Validation : Flux Windows vert
-- Tests : Flux Windows
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : terminée
-
-### 0013 — Tests de bout en bout
-
-- Objectif : Rejouer les parcours dans un vrai navigateur
-- Travail : Intégrer Playwright au projet
-- Dépendances : 0010
-- Résultat attendu : Commande npm run test:e2e
-- Validation : Création, réouverture et suppression passent
-- Tests : Parcours E2E
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : terminée
-
-### 0014 — E2E dans l'intégration continue
-
-- Objectif : Empêcher les régressions d'interface
-- Travail : Lancer les E2E dans le flux
-- Dépendances : 0011, 0013
-- Résultat attendu : Parcours vérifiés à chaque envoi
-- Validation : Flux vert, traces gardées en cas d'échec
-- Tests : Exécution du flux
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : terminée
-
-### 0015 — Couverture des tests
-
-- Objectif : Voir ce qui n'est pas testé
-- Travail : Rapport de couverture et seuils pour simulation et persistance
-- Dépendances : 0010
-- Résultat attendu : Rapport lisible
-- Validation : Seuils respectés
-- Tests : Couverture
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0016 — Tests des erreurs globales
-
-- Objectif : Combler le manque connu sur globalErrors.ts
-- Travail : Écrire les tests manquants
-- Dépendances : 0010
-- Résultat attendu : Module testé
-- Validation : Erreurs et promesses rejetées couvertes
-- Tests : Tests unitaires
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0017 — Détection des cycles de dépendances
-
-- Objectif : Garder les modules séparés
-- Travail : Règle automatique dans check
-- Dépendances : 0005
-- Résultat attendu : Cycle refusé
-- Validation : Un cycle d'essai fait échouer check
-- Tests : Essai volontaire
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0018 — Conventions et guide de contribution
-
-- Objectif : Fixer nommage, structure et commits
-- Travail : Rédiger CONTRIBUTING.md
-- Dépendances : 0005
-- Résultat attendu : Guide à jour
-- Validation : Conventions conformes au code
-- Tests : Relecture
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0019 — Informations de version dans l'application
-
-- Objectif : Savoir quelle version tourne
-- Travail : Injecter version et commit, les afficher dans Paramètres
-- Dépendances : 0006
-- Résultat attendu : Version visible
-- Validation : Correspond au commit construit
-- Tests : Test unitaire et navigateur
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0020 — Validation du bloc tests
-
-- Objectif : Clore le bloc
-- Travail : Clone neuf, suite complète, documents à jour
-- Dépendances : 0011-0019
-- Résultat attendu : Rapport de bloc
-- Validation : Tout est vert depuis un clone neuf
-- Tests : Suite complète
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-## Fiches du bloc 0201 à 0210
-
-### 0201 — Scène principale et boucle de rendu
-
-- Objectif : Poser le socle 3D d'un univers
-- Travail : Canvas dédié, réglages de qualité, éclairage, fond étoilé, repères, objet témoin
-- Dépendances : 0014
-- Résultat attendu : Une scène animée à l'ouverture d'un univers
-- Validation : Une image est dessinée, un seul canvas après des allers-retours
-- Tests : Unitaire (repères), E2E, captures
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : en cours (livrée, à valider)
-
-### 0202 — Cycle de vie du rendu
-
-- Objectif : Résister aux interruptions
-- Travail : Onglet caché, perte et retour du contexte WebGL
-- Dépendances : 0201
-- Résultat attendu : Le rendu reprend sans rechargement
-- Validation : Perte de contexte provoquée puis rétablie
-- Tests : E2E
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0203 — Couches de la scène
-
-- Objectif : Ordonner fond, objets et repères
-- Travail : Groupes et ordre de rendu explicites, repères masquables
-- Dépendances : 0201
-- Résultat attendu : Structure claire pour les moteurs
-- Validation : Masquer les repères ne change rien d'autre
-- Tests : Unitaire, captures
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0204 — Boucle de mise à jour
-
-- Objectif : Ordonner les calculs par image
-- Travail : Priorités et pas de temps borné
-- Dépendances : 0201
-- Résultat attendu : Un seul endroit règle les mises à jour
-- Validation : Ordre vérifié
-- Tests : Unitaire
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0205 — Ressources GPU
-
-- Objectif : Créer et libérer proprement
-- Travail : Registre des géométries, matériaux et textures
-- Dépendances : 0201
-- Résultat attendu : Aucune fuite
-- Validation : Compteurs stables après 20 allers-retours
-- Tests : E2E
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0206 — Redimensionnement et densité
-
-- Objectif : Rester net sur tout écran
-- Travail : Suivre la taille, la rotation et la densité de pixels
-- Dépendances : 0201
-- Résultat attendu : Image nette et bien cadrée
-- Validation : Tailles bureau et mobile
-- Tests : Captures
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0207 — Statistiques de rendu
-
-- Objectif : Mesurer avant d'optimiser
-- Travail : Appels de dessin, triangles, temps par image
-- Dépendances : 0204
-- Résultat attendu : Panneau de mesures réelles
-- Validation : Valeurs cohérentes avec la scène
-- Tests : Unitaire, E2E
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0208 — Horloge et scène
-
-- Objectif : Faire suivre le temps simulé
-- Travail : La scène lit l'horloge ; pause arrête le mouvement
-- Dépendances : 0204
-- Résultat attendu : Pause et vitesses visibles
-- Validation : Rien ne bouge en pause
-- Tests : E2E
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0209 — Mode de débogage visuel
-
-- Objectif : Voir axes et dimensions
-- Travail : Axes, grille et limites activables
-- Dépendances : 0203
-- Résultat attendu : Aide au développement
-- Validation : Désactivé par défaut
-- Tests : E2E
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-### 0210 — Validation du bloc scène
-
-- Objectif : Clore le bloc
-- Travail : Suite complète, documents à jour
-- Dépendances : 0201-0209
-- Résultat attendu : Rapport de bloc
-- Validation : Tout est vert
-- Tests : Suite complète
-- Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
-
-## Ordre suivi
-
-La numérotation reste fixe. Le porteur du projet a choisi de commencer le moteur 3D (0201) après la 0014. Les étapes 0015 à 0020 et 0110 restent à faire.
-
-## Les 20 phases
-
-## Phase 01 — Architecture et fondations (0001 à 0100)
-
-| Étapes    | Bloc                                                    | Statut   |
-| --------- | ------------------------------------------------------- | -------- |
-| 0001-0010 | Socle du projet (réalisé)                               | terminée |
-| 0011-0020 | Tests automatiques et intégration continue              | en cours |
-| 0021-0030 | Contrats entre moteurs et bus d'événements              | à faire  |
-| 0031-0040 | Unités, grandeurs physiques et précision numérique      | à faire  |
-| 0041-0050 | Erreurs, journaux et diagnostic                         | à faire  |
-| 0051-0060 | Sauvegardes : migrations et intégrité                   | à faire  |
-| 0061-0070 | Web Workers : protocole et file de tâches               | à faire  |
-| 0071-0080 | Mesure des performances et budgets                      | à faire  |
-| 0081-0090 | ★ Langues (français, anglais) et accessibilité de base  | à faire  |
-| 0091-0100 | ★ Version Windows installable et validation de la phase | à faire  |
-
-## Phase 02 — Interface et expérience utilisateur (0101 à 0200)
-
-| Étapes    | Bloc                                                                    | Statut   |
-| --------- | ----------------------------------------------------------------------- | -------- |
-| 0101-0110 | Identité, écrans, HUD et temps (0101-0109 réalisés, 0110 harmonisation) | en cours |
-| 0111-0120 | Responsive avancé et thèmes                                             | à faire  |
-| 0121-0130 | Composants d'interface réutilisables                                    | à faire  |
-| 0131-0140 | Bibliothèque : recherche, tri, renommage, vignettes                     | à faire  |
-| 0141-0150 | Création avancée : préréglages et paramètres                            | à faire  |
-| 0151-0160 | Inspecteurs complets et comparaison                                     | à faire  |
-| 0161-0170 | Commandes clavier, souris et ★ manette                                  | à faire  |
-| 0171-0180 | Paramètres complets (graphismes, son, commandes)                        | à faire  |
-| 0181-0190 | ★ Découverte guidée pour le premier lancement                           | à faire  |
-| 0191-0200 | Ergonomie, accessibilité et validation                                  | à faire  |
-
-## Phase 03 — Moteur graphique 3D (0201 à 0300)
-
-| Étapes    | Bloc                                               | Statut   |
-| --------- | -------------------------------------------------- | -------- |
-| 0201-0210 | Scène principale et boucle de rendu                | en cours |
-| 0211-0220 | Caméras et contrôles                               | à faire  |
-| 0221-0230 | Coordonnées hiérarchiques et grandes distances     | à faire  |
-| 0231-0240 | Éclairage, HDR et tone mapping                     | à faire  |
-| 0241-0250 | Matériaux PBR et shaders                           | à faire  |
-| 0251-0260 | Sélection et repères dans la scène                 | à faire  |
-| 0261-0270 | Chargement, libération et mémoire GPU              | à faire  |
-| 0271-0280 | Post-traitement (bloom, exposition, anticrénelage) | à faire  |
-| 0281-0290 | Qualité automatique selon le matériel              | à faire  |
-| 0291-0300 | Scène spatiale de démonstration et validation      | à faire  |
-
-## Phase 04 — Génération procédurale (0301 à 0400)
-
-| Étapes    | Bloc                                            | Statut  |
-| --------- | ----------------------------------------------- | ------- |
-| 0301-0310 | Seeds hiérarchiques                             | à faire |
-| 0311-0320 | Générateurs déterministes et distributions      | à faire |
-| 0321-0330 | Bruits (simplex, fractal, Worley) CPU et GPU    | à faire |
-| 0331-0340 | Hiérarchie univers, galaxie, système, astre     | à faire |
-| 0341-0350 | Paramètres et préréglages de génération         | à faire |
-| 0351-0360 | Génération à la demande                         | à faire |
-| 0361-0370 | Cache des données générées                      | à faire |
-| 0371-0380 | Noms procéduraux                                | à faire |
-| 0381-0390 | ★ Adresse cosmique : code pour partager un lieu | à faire |
-| 0391-0400 | Tests de reproductibilité et validation         | à faire |
-
-## Phase 05 — Cosmologie et naissance de l'univers (0401 à 0500)
-
-| Étapes    | Bloc                                            | Statut  |
-| --------- | ----------------------------------------------- | ------- |
-| 0401-0410 | Modèle cosmologique simplifié                   | à faire |
-| 0411-0420 | Temps cosmique et époques                       | à faire |
-| 0421-0430 | Expansion                                       | à faire |
-| 0431-0440 | Refroidissement et composition de la matière    | à faire |
-| 0441-0450 | Matière noire et fluctuations initiales         | à faire |
-| 0451-0460 | Formation des grandes structures                | à faire |
-| 0461-0470 | Premières étoiles                               | à faire |
-| 0471-0480 | Premières galaxies                              | à faire |
-| 0481-0490 | ★ Film interactif de la naissance à aujourd'hui | à faire |
-| 0491-0500 | Cohérence scientifique et validation            | à faire |
-
-## Phase 06 — Galaxies et structures cosmiques (0501 à 0600)
-
-| Étapes    | Bloc                                     | Statut  |
-| --------- | ---------------------------------------- | ------- |
-| 0501-0510 | Modèle de galaxie                        | à faire |
-| 0511-0520 | Galaxies spirales et barrées             | à faire |
-| 0521-0530 | Elliptiques et lenticulaires             | à faire |
-| 0531-0540 | Irrégulières                             | à faire |
-| 0541-0550 | Nébuleuses                               | à faire |
-| 0551-0560 | Amas d'étoiles                           | à faire |
-| 0561-0570 | Trous noirs et lentille gravitationnelle | à faire |
-| 0571-0580 | Amas, filaments et vides                 | à faire |
-| 0581-0590 | Collisions et évolution des galaxies     | à faire |
-| 0591-0600 | Rendu galactique, LOD et validation      | à faire |
-
-## Phase 07 — Étoiles et astrophysique (0601 à 0700)
-
-| Étapes    | Bloc                                          | Statut  |
-| --------- | --------------------------------------------- | ------- |
-| 0601-0610 | Masse, rayon, luminosité, température         | à faire |
-| 0611-0620 | Types spectraux et couleurs                   | à faire |
-| 0621-0630 | Âge et évolution                              | à faire |
-| 0631-0640 | Surfaces stellaires en shaders                | à faire |
-| 0641-0650 | Couronnes, éruptions et taches                | à faire |
-| 0651-0660 | Étoiles multiples                             | à faire |
-| 0661-0670 | Naines blanches, étoiles à neutrons, pulsars  | à faire |
-| 0671-0680 | Supernovas                                    | à faire |
-| 0681-0690 | ★ Diagramme de Hertzsprung-Russell interactif | à faire |
-| 0691-0700 | Validation astrophysique                      | à faire |
-
-## Phase 08 — Systèmes stellaires (0701 à 0800)
-
-| Étapes    | Bloc                                    | Statut  |
-| --------- | --------------------------------------- | ------- |
-| 0701-0710 | Disques protoplanétaires                | à faire |
-| 0711-0720 | Formation planétaire                    | à faire |
-| 0721-0730 | Orbites de Kepler                       | à faire |
-| 0731-0740 | Rotations et inclinaisons               | à faire |
-| 0741-0750 | Familles de planètes et zone habitable  | à faire |
-| 0751-0760 | Lunes                                   | à faire |
-| 0761-0770 | Anneaux                                 | à faire |
-| 0771-0780 | Astéroïdes                              | à faire |
-| 0781-0790 | Comètes                                 | à faire |
-| 0791-0800 | Vue système, trajectoires et validation | à faire |
-
-## Phase 09 — Planètes et géologie (0801 à 0900)
-
-| Étapes    | Bloc                                     | Statut  |
-| --------- | ---------------------------------------- | ------- |
-| 0801-0810 | Sphère planétaire et découpage en tuiles | à faire |
-| 0811-0820 | Relief fractal                           | à faire |
-| 0821-0830 | Continents et plaques simplifiées        | à faire |
-| 0831-0840 | Montagnes et vallées                     | à faire |
-| 0841-0850 | Canyons et érosion                       | à faire |
-| 0851-0860 | Cratères                                 | à faire |
-| 0861-0870 | Volcans et lave                          | à faire |
-| 0871-0880 | Composition et couches géologiques       | à faire |
-| 0881-0890 | Évolution géologique                     | à faire |
-| 0891-0900 | Calcul en Workers et validation          | à faire |
-
-## Phase 10 — Océans, atmosphères et climats (0901 à 1000)
-
-| Étapes    | Bloc                             | Statut  |
-| --------- | -------------------------------- | ------- |
-| 0901-0910 | Composition et pression          | à faire |
-| 0911-0920 | Diffusion de Rayleigh et Mie     | à faire |
-| 0921-0930 | Océans : surface et profondeur   | à faire |
-| 0931-0940 | Lacs et rivières                 | à faire |
-| 0941-0950 | Nuages                           | à faire |
-| 0951-0960 | Vents et circulation             | à faire |
-| 0961-0970 | Températures et saisons          | à faire |
-| 0971-0980 | Précipitations et météo          | à faire |
-| 0981-0990 | ★ Aurores, orages et éclairs     | à faire |
-| 0991-1000 | Cycles climatiques et validation | à faire |
-
-## Phase 11 — Biomes et écosystèmes (1001 à 1100)
-
-| Étapes    | Bloc                                    | Statut  |
-| --------- | --------------------------------------- | ------- |
-| 1001-1010 | Classification des biomes               | à faire |
-| 1011-1020 | Déserts                                 | à faire |
-| 1021-1030 | Forêts et jungles                       | à faire |
-| 1031-1040 | Toundras et régions glacées             | à faire |
-| 1041-1050 | Végétation procédurale                  | à faire |
-| 1051-1060 | Placement et instancing                 | à faire |
-| 1061-1070 | Biodiversité procédurale                | à faire |
-| 1071-1080 | ★ Faune simple et créatures             | à faire |
-| 1081-1090 | Interactions écologiques                | à faire |
-| 1091-1100 | Évolution des écosystèmes et validation | à faire |
-
-## Phase 12 — Rendu planétaire haute fidélité (1101 à 1200)
-
-| Étapes    | Bloc                                | Statut  |
-| --------- | ----------------------------------- | ------- |
-| 1101-1110 | Matériaux de terrain PBR            | à faire |
-| 1111-1120 | Textures procédurales               | à faire |
-| 1121-1130 | Détail proche du sol                | à faire |
-| 1131-1140 | Rendu de la végétation              | à faire |
-| 1141-1150 | Rendu de l'eau                      | à faire |
-| 1151-1160 | Nuages volumétriques                | à faire |
-| 1161-1170 | Ombres à grande échelle             | à faire |
-| 1171-1180 | Ciel et perspective atmosphérique   | à faire |
-| 1181-1190 | ★ Mode photo                        | à faire |
-| 1191-1200 | Performances et validation visuelle | à faire |
-
-## Phase 13 — Civilisations et constructions (1201 à 1300)
-
-| Étapes    | Bloc                                      | Statut  |
-| --------- | ----------------------------------------- | ------- |
-| 1201-1210 | Conditions d'apparition                   | à faire |
-| 1211-1220 | Niveaux technologiques et cultures        | à faire |
-| 1221-1230 | Emplacements et implantations             | à faire |
-| 1231-1240 | Bâtiments modulaires                      | à faire |
-| 1241-1250 | Villages                                  | à faire |
-| 1251-1260 | Villes et mégapoles                       | à faire |
-| 1261-1270 | Routes et infrastructures                 | à faire |
-| 1271-1280 | Bases et colonies spatiales               | à faire |
-| 1281-1290 | Ruines et ★ récits archéologiques         | à faire |
-| 1291-1300 | Lumières de nuit, évolution et validation | à faire |
-
-## Phase 14 — Exploration spatiale (1301 à 1400)
-
-| Étapes    | Bloc                                  | Statut  |
-| --------- | ------------------------------------- | ------- |
-| 1301-1310 | ★ Zoom continu du cosmos jusqu'au sol | à faire |
-| 1311-1320 | Déplacement libre                     | à faire |
-| 1321-1330 | Vol assisté vers une cible            | à faire |
-| 1331-1340 | Sélection et ciblage                  | à faire |
-| 1341-1350 | Carte galactique                      | à faire |
-| 1351-1360 | Carte du système                      | à faire |
-| 1361-1370 | Favoris et lieux nommés               | à faire |
-| 1371-1380 | Recherche d'astres par critères       | à faire |
-| 1381-1390 | ★ Visite automatique cinématique      | à faire |
-| 1391-1400 | Transitions et validation             | à faire |
-
-## Phase 15 — Exploration planétaire (1401 à 1500)
-
-| Étapes    | Bloc                                          | Statut  |
-| --------- | --------------------------------------------- | ------- |
-| 1401-1410 | Approche et orbite                            | à faire |
-| 1411-1420 | Entrée atmosphérique                          | à faire |
-| 1421-1430 | Atterrissage                                  | à faire |
-| 1431-1440 | Caméra première personne                      | à faire |
-| 1441-1450 | Déplacement et saut                           | à faire |
-| 1451-1460 | Gravité locale                                | à faire |
-| 1461-1470 | Collisions avec le terrain sphérique          | à faire |
-| 1471-1480 | ★ Véhicule de surface et vol à basse altitude | à faire |
-| 1481-1490 | Intérieurs et objets à examiner               | à faire |
-| 1491-1500 | Confort, commandes et validation              | à faire |
-
-## Phase 16 — Physique et systèmes environnementaux (1501 à 1600)
-
-| Étapes    | Bloc                               | Statut  |
-| --------- | ---------------------------------- | ------- |
-| 1501-1510 | Intégrateurs et pas de temps       | à faire |
-| 1511-1520 | Gravité et mécanique orbitale      | à faire |
-| 1521-1530 | Marées et résonances               | à faire |
-| 1531-1540 | Collisions et impacts              | à faire |
-| 1541-1550 | Effets des impacts sur le terrain  | à faire |
-| 1551-1560 | Fluides simplifiés                 | à faire |
-| 1561-1570 | Couplage climat, océans, biomes    | à faire |
-| 1571-1580 | Particules (neige, sable, cendres) | à faire |
-| 1581-1590 | Catastrophes naturelles            | à faire |
-| 1591-1600 | Cohérence et validation            | à faire |
-
-## Phase 17 — Temps et évolution universelle (1601 à 1700)
-
-| Étapes    | Bloc                                         | Statut  |
-| --------- | -------------------------------------------- | ------- |
-| 1601-1610 | Moteur de temps universel                    | à faire |
-| 1611-1620 | Événements planifiés                         | à faire |
-| 1621-1630 | Évolution stellaire dans le temps            | à faire |
-| 1631-1640 | Évolution planétaire et environnementale     | à faire |
-| 1641-1650 | Évolution des civilisations                  | à faire |
-| 1651-1660 | Rattrapage du temps hors ligne               | à faire |
-| 1661-1670 | Historique et états enregistrés              | à faire |
-| 1671-1680 | Retour à une époque précédente               | à faire |
-| 1681-1690 | ★ Frise chronologique illustrée              | à faire |
-| 1691-1700 | Stabilité aux grandes vitesses et validation | à faire |
-
-## Phase 18 — Simulations et persistance (1701 à 1800)
-
-| Étapes    | Bloc                                           | Statut  |
-| --------- | ---------------------------------------------- | ------- |
-| 1701-1710 | Moteur d'événements et dépendances             | à faire |
-| 1711-1720 | Calculs adaptatifs                             | à faire |
-| 1721-1730 | Sauvegarde des modifications seulement         | à faire |
-| 1731-1740 | Sauvegarde automatique et restauration         | à faire |
-| 1741-1750 | Export et import d'univers                     | à faire |
-| 1751-1760 | Gestion des versions et réparation             | à faire |
-| 1761-1770 | Journal d'histoire de l'univers                | à faire |
-| 1771-1780 | ★ Alertes de découvertes et d'événements rares | à faire |
-| 1781-1790 | Préparation d'un serveur (interfaces)          | à faire |
-| 1791-1800 | Synchronisation optionnelle et validation      | à faire |
-
-## Phase 19 — Optimisation et fiabilité (1801 à 1900)
-
-| Étapes    | Bloc                               | Statut  |
-| --------- | ---------------------------------- | ------- |
-| 1801-1810 | Profilage CPU et GPU               | à faire |
-| 1811-1820 | LOD généralisé                     | à faire |
-| 1821-1830 | Streaming                          | à faire |
-| 1831-1840 | Workers et parallélisme            | à faire |
-| 1841-1850 | Budgets mémoire et cache           | à faire |
-| 1851-1860 | Étude WebGPU                       | à faire |
-| 1861-1870 | Compatibilité matérielle           | à faire |
-| 1871-1880 | Tests de charge et de longue durée | à faire |
-| 1881-1890 | Récupération après erreur          | à faire |
-| 1891-1900 | Audit final des performances       | à faire |
-
-## Phase 20 — Finalisation et fonctionnalités avancées (1901 à 2000)
-
-| Étapes    | Bloc                                      | Statut  |
-| --------- | ----------------------------------------- | ------- |
-| 1901-1910 | Scanner scientifique                      | à faire |
-| 1911-1920 | Analyse atmosphérique                     | à faire |
-| 1921-1930 | Estimation de l'habitabilité              | à faire |
-| 1931-1940 | ★ Carnet d'explorateur et encyclopédie    | à faire |
-| 1941-1950 | ★ Ambiance sonore et musique procédurales | à faire |
-| 1951-1960 | ★ Comparateur avec le système solaire     | à faire |
-| 1961-1970 | Démonstration complète                    | à faire |
-| 1971-1980 | Documentation utilisateur                 | à faire |
-| 1981-1990 | Recette finale                            | à faire |
-| 1991-2000 | Version 1.0                               | à faire |
+# NEBULA — Feuille de route : 400 étapes, 40 phases
+
+Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives).
+
+État mesuré sur le code : 11 terminées, 10 partielles, 379 à faire. L'ordre suit les dépendances, pas la numérotation.
+
+## Phase 01 — Architecture et consolidation
+
+| Étape | Titre                                    | État      |
+| ----- | ---------------------------------------- | --------- |
+| 001   | Socle React, TypeScript et Vite          | terminée  |
+| 002   | Couches et règles de dépendances         | terminée  |
+| 003   | Outils de qualité et vérification GitHub | terminée  |
+| 004   | Tests unitaires et navigateur            | partielle |
+| 005   | Journal et gestion des erreurs           | partielle |
+| 006   | Contrats entre moteurs                   | à faire   |
+| 007   | Unités et grandeurs physiques            | à faire   |
+| 008   | Calculs en Web Workers                   | à faire   |
+| 009   | Configuration et préréglages             | partielle |
+| 010   | Architecture consolidée pour les moteurs | à faire   |
+
+## Phase 02 — Application et expérience utilisateur
+
+| Étape | Titre                                 | État      |
+| ----- | ------------------------------------- | --------- |
+| 011   | Écran de démarrage et chargement réel | terminée  |
+| 012   | Navigation par adresses               | terminée  |
+| 013   | Création d'univers                    | terminée  |
+| 014   | Bibliothèque d'univers                | terminée  |
+| 015   | Fenêtre des paramètres                | terminée  |
+| 016   | HUD et inspecteur                     | partielle |
+| 017   | Adaptation aux écrans                 | partielle |
+| 018   | Recherche, vignettes et renommage     | à faire   |
+| 019   | Accessibilité et commandes            | à faire   |
+| 020   | Expérience de première visite         | à faire   |
+
+## Phase 03 — Direction artistique photoréaliste
+
+| Étape | Titre                                       | État      |
+| ----- | ------------------------------------------- | --------- |
+| 021   | Identité de l'interface                     | terminée  |
+| 022   | Exigences visuelles écrites                 | partielle |
+| 023   | Références astronomiques et photographiques | à faire   |
+| 024   | Charte de lumière, couleur et exposition    | à faire   |
+| 025   | Bibliothèque de textures libres et sources  | à faire   |
+| 026   | Interface discrète devant l'image           | à faire   |
+| 027   | Bancs de comparaison visuelle               | à faire   |
+| 028   | Budgets de qualité par préréglage           | à faire   |
+| 029   | Mode photo                                  | à faire   |
+| 030   | Revue artistique                            | à faire   |
+
+## Phase 04 — Moteur graphique 3D
+
+| Étape | Titre                                 | État      |
+| ----- | ------------------------------------- | --------- |
+| 031   | Scène principale et boucle de rendu   | partielle |
+| 032   | Choix WebGL2 ou WebGPU                | à faire   |
+| 033   | Pipeline HDR linéaire et tone mapping | à faire   |
+| 034   | Exposition physique                   | à faire   |
+| 035   | Matériaux PBR                         | à faire   |
+| 036   | Organisation des shaders              | à faire   |
+| 037   | Ombres                                | à faire   |
+| 038   | Post-traitement mesuré                | à faire   |
+| 039   | Ressources GPU et cycle de vie        | à faire   |
+| 040   | Qualité adaptée au matériel           | partielle |
+
+## Phase 05 — Caméras, échelles et navigation
+
+| Étape | Titre                      | État    |
+| ----- | -------------------------- | ------- |
+| 041   | Caméra orbitale            | à faire |
+| 042   | Zoom continu               | à faire |
+| 043   | Vol libre                  | à faire |
+| 044   | Approche d'une cible       | à faire |
+| 045   | Inertie et confort         | à faire |
+| 046   | Champ de vision naturel    | à faire |
+| 047   | Sélection d'objets         | à faire |
+| 048   | Changement d'échelle       | à faire |
+| 049   | Clavier, souris et manette | à faire |
+| 050   | Repères de distance        | à faire |
+
+## Phase 06 — Coordonnées et distances extrêmes
+
+| Étape | Titre                      | État    |
+| ----- | -------------------------- | ------- |
+| 051   | Unités astronomiques       | à faire |
+| 052   | Coordonnées hiérarchiques  | à faire |
+| 053   | Origine flottante          | à faire |
+| 054   | Profondeur logarithmique   | à faire |
+| 055   | Repères locaux             | à faire |
+| 056   | Précision dans les shaders | à faire |
+| 057   | Secteurs de l'espace       | à faire |
+| 058   | Transitions de repère      | à faire |
+| 059   | Orientation des corps      | à faire |
+| 060   | Validation de la précision | à faire |
+
+## Phase 07 — Génération procédurale et seeds
+
+| Étape | Titre                          | État      |
+| ----- | ------------------------------ | --------- |
+| 061   | Graine enregistrée par univers | partielle |
+| 062   | Générateur déterministe commun | à faire   |
+| 063   | Seeds hiérarchiques            | à faire   |
+| 064   | Distributions physiques        | à faire   |
+| 065   | Bruits CPU et GPU              | à faire   |
+| 066   | Génération à la demande        | à faire   |
+| 067   | Cache                          | à faire   |
+| 068   | Versions des algorithmes       | à faire   |
+| 069   | Noms procéduraux               | à faire   |
+| 070   | Reproductibilité prouvée       | à faire   |
+
+## Phase 08 — Naissance de l'univers
+
+| Étape | Titre                         | État    |
+| ----- | ----------------------------- | ------- |
+| 071   | Modèle cosmologique simplifié | à faire |
+| 072   | Paramètres initiaux           | à faire |
+| 073   | Plasma primordial             | à faire |
+| 074   | Nucléosynthèse                | à faire |
+| 075   | Recombinaison et fond diffus  | à faire |
+| 076   | Âges sombres                  | à faire |
+| 077   | Fluctuations de matière       | à faire |
+| 078   | Statut scientifique affiché   | à faire |
+| 079   | Visualisation des époques     | à faire |
+| 080   | Récit interactif              | à faire |
+
+## Phase 09 — Expansion et grandes structures
+
+| Étape | Titre                       | État    |
+| ----- | --------------------------- | ------- |
+| 081   | Facteur d'échelle           | à faire |
+| 082   | Refroidissement             | à faire |
+| 083   | Matière noire               | à faire |
+| 084   | Effondrement gravitationnel | à faire |
+| 085   | Halos                       | à faire |
+| 086   | Croissance des structures   | à faire |
+| 087   | Premières étoiles           | à faire |
+| 088   | Premières galaxies          | à faire |
+| 089   | Accélération cosmique       | à faire |
+| 090   | Cohérence des époques       | à faire |
+
+## Phase 10 — Réseau cosmique
+
+| Étape | Titre                       | État    |
+| ----- | --------------------------- | ------- |
+| 091   | Filaments                   | à faire |
+| 092   | Vides                       | à faire |
+| 093   | Nœuds et amas               | à faire |
+| 094   | Groupes de galaxies         | à faire |
+| 095   | Milieu intergalactique      | à faire |
+| 096   | Distribution 3D             | à faire |
+| 097   | Rendu à grande échelle      | à faire |
+| 098   | Niveaux de détail cosmiques | à faire |
+| 099   | Navigation dans le réseau   | à faire |
+| 100   | Cohérence statistique       | à faire |
+
+## Phase 11 — Galaxies
+
+| Étape | Titre                              | État      |
+| ----- | ---------------------------------- | --------- |
+| 101   | Modèle de galaxie                  | à faire   |
+| 102   | Spirales et barrées                | à faire   |
+| 103   | Elliptiques                        | à faire   |
+| 104   | Lenticulaires                      | à faire   |
+| 105   | Irrégulières                       | à faire   |
+| 106   | Rendu d'une galaxie (décor actuel) | partielle |
+| 107   | Poussières et absorption           | à faire   |
+| 108   | Populations stellaires             | à faire   |
+| 109   | Collisions                         | à faire   |
+| 110   | Transition galaxie vers étoiles    | à faire   |
+
+## Phase 12 — Nébuleuses et milieu interstellaire
+
+| Étape | Titre                      | État    |
+| ----- | -------------------------- | ------- |
+| 111   | Nuages moléculaires        | à faire |
+| 112   | Nébuleuses en émission     | à faire |
+| 113   | Nébuleuses par réflexion   | à faire |
+| 114   | Nébuleuses obscures        | à faire |
+| 115   | Rendu volumétrique         | à faire |
+| 116   | Régions de formation       | à faire |
+| 117   | Restes de supernova        | à faire |
+| 118   | Nébuleuses planétaires     | à faire |
+| 119   | Extinction de la lumière   | à faire |
+| 120   | Performances volumétriques | à faire |
+
+## Phase 13 — Étoiles et rendu stellaire
+
+| Étape | Titre                                     | État    |
+| ----- | ----------------------------------------- | ------- |
+| 121   | Masse, rayon, luminosité                  | à faire |
+| 122   | Température et couleur du corps noir      | à faire |
+| 123   | Types spectraux                           | à faire |
+| 124   | Surface et granulation                    | à faire |
+| 125   | Assombrissement au bord                   | à faire |
+| 126   | Taches                                    | à faire |
+| 127   | Couronne et protubérances                 | à faire |
+| 128   | Éclat à grande distance                   | à faire |
+| 129   | Ciel étoilé fondé sur le catalogue généré | à faire |
+| 130   | Fiche stellaire                           | à faire |
+
+## Phase 14 — Vie et mort des étoiles
+
+| Étape | Titre                    | État    |
+| ----- | ------------------------ | ------- |
+| 131   | Protoétoiles             | à faire |
+| 132   | Séquence principale      | à faire |
+| 133   | Géantes                  | à faire |
+| 134   | Supergéantes             | à faire |
+| 135   | Naines blanches          | à faire |
+| 136   | Supernovas               | à faire |
+| 137   | Nébuleuses résiduelles   | à faire |
+| 138   | Évolution selon la masse | à faire |
+| 139   | Diagramme HR             | à faire |
+| 140   | Événements datés         | à faire |
+
+## Phase 15 — Objets compacts
+
+| Étape | Titre                     | État    |
+| ----- | ------------------------- | ------- |
+| 141   | Étoiles à neutrons        | à faire |
+| 142   | Pulsars                   | à faire |
+| 143   | Trous noirs stellaires    | à faire |
+| 144   | Trous noirs supermassifs  | à faire |
+| 145   | Lentille gravitationnelle | à faire |
+| 146   | Disques d'accrétion       | à faire |
+| 147   | Jets                      | à faire |
+| 148   | Binaires compactes        | à faire |
+| 149   | Échelles et dangers       | à faire |
+| 150   | Statut scientifique       | à faire |
+
+## Phase 16 — Systèmes stellaires
+
+| Étape | Titre                     | État    |
+| ----- | ------------------------- | ------- |
+| 151   | Étoile et cortège         | à faire |
+| 152   | Binaires                  | à faire |
+| 153   | Systèmes multiples        | à faire |
+| 154   | Architecture des planètes | à faire |
+| 155   | Zone habitable            | à faire |
+| 156   | Lunes                     | à faire |
+| 157   | Anneaux                   | à faire |
+| 158   | Astéroïdes                | à faire |
+| 159   | Comètes                   | à faire |
+| 160   | Vue du système            | à faire |
+
+## Phase 17 — Mécanique orbitale
+
+| Étape | Titre                       | État    |
+| ----- | --------------------------- | ------- |
+| 161   | Orbites de Kepler           | à faire |
+| 162   | Excentricité et inclinaison | à faire |
+| 163   | Périodes                    | à faire |
+| 164   | Rotation                    | à faire |
+| 165   | Jours et saisons            | à faire |
+| 166   | Éclipses                    | à faire |
+| 167   | Marées                      | à faire |
+| 168   | Résonances                  | à faire |
+| 169   | Stabilité                   | à faire |
+| 170   | Trajectoires affichées      | à faire |
+
+## Phase 18 — Formation des planètes
+
+| Étape | Titre                  | État    |
+| ----- | ---------------------- | ------- |
+| 171   | Disque protoplanétaire | à faire |
+| 172   | Accrétion              | à faire |
+| 173   | Migration              | à faire |
+| 174   | Différenciation        | à faire |
+| 175   | Refroidissement        | à faire |
+| 176   | Impacts géants         | à faire |
+| 177   | Perte d'atmosphère     | à faire |
+| 178   | Formation des lunes    | à faire |
+| 179   | Âge des surfaces       | à faire |
+| 180   | Histoire planétaire    | à faire |
+
+## Phase 19 — Caractéristiques planétaires
+
+| Étape | Titre                     | État    |
+| ----- | ------------------------- | ------- |
+| 181   | Masse et rayon            | à faire |
+| 182   | Densité et gravité        | à faire |
+| 183   | Composition               | à faire |
+| 184   | Structure interne         | à faire |
+| 185   | Température d'équilibre   | à faire |
+| 186   | Champ magnétique          | à faire |
+| 187   | Albédo                    | à faire |
+| 188   | Classes de mondes         | à faire |
+| 189   | Cohérence entre grandeurs | à faire |
+| 190   | Fiche planétaire          | à faire |
+
+## Phase 20 — Terrains sphériques
+
+| Étape | Titre                       | État    |
+| ----- | --------------------------- | ------- |
+| 191   | Sphère en tuiles            | à faire |
+| 192   | Arbre quaternaire           | à faire |
+| 193   | Relief à plusieurs échelles | à faire |
+| 194   | Génération en Workers       | à faire |
+| 195   | Raccords sans fissures      | à faire |
+| 196   | Normales                    | à faire |
+| 197   | Altitude et bassins         | à faire |
+| 198   | Matières selon le terrain   | à faire |
+| 199   | Cache de tuiles             | à faire |
+| 200   | Planète vue d'orbite        | à faire |
+
+## Phase 21 — Géologie et érosion
+
+| Étape | Titre               | État    |
+| ----- | ------------------- | ------- |
+| 201   | Montagnes           | à faire |
+| 202   | Vallées             | à faire |
+| 203   | Canyons             | à faire |
+| 204   | Plaines             | à faire |
+| 205   | Falaises            | à faire |
+| 206   | Cratères            | à faire |
+| 207   | Érosion par l'eau   | à faire |
+| 208   | Érosion par le vent | à faire |
+| 209   | Glaciers            | à faire |
+| 210   | Strates visibles    | à faire |
+
+## Phase 22 — Tectonique et volcans
+
+| Étape | Titre                | État    |
+| ----- | -------------------- | ------- |
+| 211   | Plaques              | à faire |
+| 212   | Frontières           | à faire |
+| 213   | Dorsales et fosses   | à faire |
+| 214   | Chaînes de collision | à faire |
+| 215   | Volcans              | à faire |
+| 216   | Coulées de lave      | à faire |
+| 217   | Failles              | à faire |
+| 218   | Points chauds        | à faire |
+| 219   | Cryovolcanisme       | à faire |
+| 220   | Évolution géologique | à faire |
+
+## Phase 23 — Hydrologie
+
+| Étape | Titre                   | État    |
+| ----- | ----------------------- | ------- |
+| 221   | Niveau des mers         | à faire |
+| 222   | Océans et profondeur    | à faire |
+| 223   | Vagues                  | à faire |
+| 224   | Réflexion et réfraction | à faire |
+| 225   | Côtes                   | à faire |
+| 226   | Écume                   | à faire |
+| 227   | Rivières                | à faire |
+| 228   | Lacs                    | à faire |
+| 229   | Glaces                  | à faire |
+| 230   | Cycle de l'eau          | à faire |
+
+## Phase 24 — Atmosphères
+
+| Étape | Titre                     | État    |
+| ----- | ------------------------- | ------- |
+| 231   | Composition               | à faire |
+| 232   | Pression                  | à faire |
+| 233   | Profil de température     | à faire |
+| 234   | Densité selon l'altitude  | à faire |
+| 235   | Échappement               | à faire |
+| 236   | Effet de serre            | à faire |
+| 237   | Aérosols                  | à faire |
+| 238   | Atmosphères exotiques     | à faire |
+| 239   | Cohérence avec la planète | à faire |
+| 240   | Fiche atmosphérique       | à faire |
+
+## Phase 25 — Météorologie
+
+| Étape | Titre                    | État    |
+| ----- | ------------------------ | ------- |
+| 241   | Circulation              | à faire |
+| 242   | Vents                    | à faire |
+| 243   | Humidité                 | à faire |
+| 244   | Précipitations           | à faire |
+| 245   | Tempêtes                 | à faire |
+| 246   | Orages                   | à faire |
+| 247   | Neige                    | à faire |
+| 248   | Saisons                  | à faire |
+| 249   | Climats régionaux        | à faire |
+| 250   | Évolution du temps local | à faire |
+
+## Phase 26 — Ciels et nuages
+
+| Étape | Titre                     | État    |
+| ----- | ------------------------- | ------- |
+| 251   | Diffusion Rayleigh        | à faire |
+| 252   | Diffusion Mie             | à faire |
+| 253   | Perspective atmosphérique | à faire |
+| 254   | Couchers de soleil        | à faire |
+| 255   | Nuages en couches         | à faire |
+| 256   | Nuages volumétriques      | à faire |
+| 257   | Ombres des nuages         | à faire |
+| 258   | Nuit et étoiles           | à faire |
+| 259   | Aurores                   | à faire |
+| 260   | Halos et arcs             | à faire |
+
+## Phase 27 — Matériaux PBR des surfaces
+
+| Étape | Titre               | État    |
+| ----- | ------------------- | ------- |
+| 261   | Roches              | à faire |
+| 262   | Sable               | à faire |
+| 263   | Sols                | à faire |
+| 264   | Glace               | à faire |
+| 265   | Neige               | à faire |
+| 266   | Métaux              | à faire |
+| 267   | Eau                 | à faire |
+| 268   | Mélange de matières | à faire |
+| 269   | Micro-reliefs       | à faire |
+| 270   | Anti-répétition     | à faire |
+
+## Phase 28 — Végétation
+
+| Étape | Titre                | État    |
+| ----- | -------------------- | ------- |
+| 271   | Arbres               | à faire |
+| 272   | Feuillages           | à faire |
+| 273   | Herbes               | à faire |
+| 274   | Plantes basses       | à faire |
+| 275   | Placement écologique | à faire |
+| 276   | Instancing           | à faire |
+| 277   | Niveaux de détail    | à faire |
+| 278   | Vent                 | à faire |
+| 279   | Ombres végétales     | à faire |
+| 280   | Forêts crédibles     | à faire |
+
+## Phase 29 — Biomes et écosystèmes
+
+| Étape | Titre                     | État    |
+| ----- | ------------------------- | ------- |
+| 281   | Classification climatique | à faire |
+| 282   | Déserts                   | à faire |
+| 283   | Forêts tempérées          | à faire |
+| 284   | Jungles                   | à faire |
+| 285   | Toundras                  | à faire |
+| 286   | Zones humides             | à faire |
+| 287   | Milieux marins            | à faire |
+| 288   | Transitions               | à faire |
+| 289   | Interactions              | à faire |
+| 290   | Biodiversité              | à faire |
+
+## Phase 30 — Faune
+
+| Étape | Titre                | État    |
+| ----- | -------------------- | ------- |
+| 291   | Plans corporels      | à faire |
+| 292   | Adaptation au milieu | à faire |
+| 293   | Apparence            | à faire |
+| 294   | Locomotion           | à faire |
+| 295   | Comportements        | à faire |
+| 296   | Groupes              | à faire |
+| 297   | Cycle jour et nuit   | à faire |
+| 298   | Faune aquatique      | à faire |
+| 299   | Faune volante        | à faire |
+| 300   | Cohérence écologique | à faire |
+
+## Phase 31 — Détails et LOD
+
+| Étape | Titre                  | État    |
+| ----- | ---------------------- | ------- |
+| 301   | Priorité par distance  | à faire |
+| 302   | Streaming              | à faire |
+| 303   | Transitions invisibles | à faire |
+| 304   | Détails au sol         | à faire |
+| 305   | Rochers et débris      | à faire |
+| 306   | Impostors              | à faire |
+| 307   | Budgets mémoire        | à faire |
+| 308   | Préchargement          | à faire |
+| 309   | Profilage GPU          | à faire |
+| 310   | Fluidité sur la cible  | à faire |
+
+## Phase 32 — Espace, atmosphère, surface
+
+| Étape | Titre                    | État    |
+| ----- | ------------------------ | ------- |
+| 311   | Approche orbitale        | à faire |
+| 312   | Entrée atmosphérique     | à faire |
+| 313   | Effets de rentrée        | à faire |
+| 314   | Descente                 | à faire |
+| 315   | Atterrissage             | à faire |
+| 316   | Décollage                | à faire |
+| 317   | Continuité des échelles  | à faire |
+| 318   | Continuité de la lumière | à faire |
+| 319   | Sans écran de chargement | à faire |
+| 320   | Parcours complet         | à faire |
+
+## Phase 33 — Exploration à la première personne
+
+| Étape | Titre                    | État    |
+| ----- | ------------------------ | ------- |
+| 321   | Caméra à hauteur d'homme | à faire |
+| 322   | Marche                   | à faire |
+| 323   | Course et saut           | à faire |
+| 324   | Nage                     | à faire |
+| 325   | Véhicule                 | à faire |
+| 326   | Survol                   | à faire |
+| 327   | Interaction              | à faire |
+| 328   | Sons de déplacement      | à faire |
+| 329   | Confort                  | à faire |
+| 330   | Commandes configurables  | à faire |
+
+## Phase 34 — Gravité et physique locale
+
+| Étape | Titre                      | État    |
+| ----- | -------------------------- | ------- |
+| 331   | Gravité vers le centre     | à faire |
+| 332   | Orientation sur la sphère  | à faire |
+| 333   | Collisions avec le terrain | à faire |
+| 334   | Collisions avec les objets | à faire |
+| 335   | Frottement et pente        | à faire |
+| 336   | Gravité variable           | à faire |
+| 337   | Flottabilité               | à faire |
+| 338   | Particules                 | à faire |
+| 339   | Vent ressenti              | à faire |
+| 340   | Stabilité physique         | à faire |
+
+## Phase 35 — Scanner scientifique
+
+| Étape | Titre                  | État    |
+| ----- | ---------------------- | ------- |
+| 341   | Cible et portée        | à faire |
+| 342   | Atmosphère             | à faire |
+| 343   | Gravité                | à faire |
+| 344   | Eau                    | à faire |
+| 345   | Température            | à faire |
+| 346   | Géologie et ressources | à faire |
+| 347   | Habitabilité estimée   | à faire |
+| 348   | Incertitude affichée   | à faire |
+| 349   | Comparaison            | à faire |
+| 350   | Carnet de découvertes  | à faire |
+
+## Phase 36 — Colonies et infrastructures
+
+| Étape | Titre                | État    |
+| ----- | -------------------- | ------- |
+| 351   | Choix des sites      | à faire |
+| 352   | Bases                | à faire |
+| 353   | Modules              | à faire |
+| 354   | Énergie              | à faire |
+| 355   | Routes               | à faire |
+| 356   | Ports spatiaux       | à faire |
+| 357   | Intérieurs           | à faire |
+| 358   | Matériaux construits | à faire |
+| 359   | Éclairage nocturne   | à faire |
+| 360   | Ruines               | à faire |
+
+## Phase 37 — Villes et civilisations
+
+| Étape | Titre                  | État    |
+| ----- | ---------------------- | ------- |
+| 361   | Villages               | à faire |
+| 362   | Villes                 | à faire |
+| 363   | Mégapoles              | à faire |
+| 364   | Urbanisme              | à faire |
+| 365   | Styles d'architecture  | à faire |
+| 366   | Adaptation au climat   | à faire |
+| 367   | Populations            | à faire |
+| 368   | Histoire               | à faire |
+| 369   | Évolution              | à faire |
+| 370   | Lumières vues d'orbite | à faire |
+
+## Phase 38 — Temps et événements
+
+| Étape | Titre                                  | État     |
+| ----- | -------------------------------------- | -------- |
+| 371   | Horloge par univers, pause et vitesses | terminée |
+| 372   | Temps indépendant des écrans           | à faire  |
+| 373   | Événements planifiés                   | à faire  |
+| 374   | Effets sur les objets                  | à faire  |
+| 375   | Évolution adaptative                   | à faire  |
+| 376   | Rattrapage du temps hors ligne         | à faire  |
+| 377   | Historique                             | à faire  |
+| 378   | États enregistrés                      | à faire  |
+| 379   | Retour en arrière                      | à faire  |
+| 380   | Frise chronologique                    | à faire  |
+
+## Phase 39 — Sauvegarde, performances, serveur
+
+| Étape | Titre                            | État     |
+| ----- | -------------------------------- | -------- |
+| 381   | Sauvegarde locale versionnée     | terminée |
+| 382   | Migrations                       | à faire  |
+| 383   | Sauvegarde des changements seuls | à faire  |
+| 384   | Export et import                 | à faire  |
+| 385   | Web Workers                      | à faire  |
+| 386   | Gestion mémoire                  | à faire  |
+| 387   | Tests de longue durée            | à faire  |
+| 388   | Version Windows installable      | à faire  |
+| 389   | Interfaces pour un serveur       | à faire  |
+| 390   | Simulation serveur éventuelle    | à faire  |
+
+## Phase 40 — Intégration, immersion, finition
+
+| Étape | Titre                     | État    |
+| ----- | ------------------------- | ------- |
+| 391   | Cohérence d'ensemble      | à faire |
+| 392   | Ambiance sonore           | à faire |
+| 393   | Musique                   | à faire |
+| 394   | Interactions              | à faire |
+| 395   | Visite cinématique        | à faire |
+| 396   | Optimisation finale       | à faire |
+| 397   | Compatibilité             | à faire |
+| 398   | Documentation utilisateur | à faire |
+| 399   | Recette complète          | à faire |
+| 400   | Version 1.0               | à faire |

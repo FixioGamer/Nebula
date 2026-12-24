@@ -1,19 +1,15 @@
 # NEBULA — État du projet
 
-Référence : docs/CAHIER_DES_CHARGES_V2.md, docs/EXIGENCES_VISUELLES.md, MASTER_ROADMAP.md, TECHNICAL_DEBT.md.
+Référence : docs/CAHIER_DES_CHARGES_V3.md, docs/EXIGENCES_VISUELLES.md, MASTER_ROADMAP.md, TECHNICAL_DEBT.md.
 L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-0201 — Scène principale et boucle de rendu : réalisée le 2026-12-24, en attente de validation.
+Reprise selon le cahier des charges V3 (400 étapes) : diagnostic livré (docs/DIAGNOSTIC.md), en attente de validation. Aucune étape en cours.
 
-## Étapes terminées
+## Avancement
 
-0001 à 0014 et 0101 à 0109. En attente : 0015 à 0020 et 0110.
-
-## Étapes restantes
-
-1 977 sur 2 000 (0201 en attente de validation comprise).
+11 étapes terminées, 10 partielles, 379 à faire (détail dans MASTER_ROADMAP.md). Les anciens numéros (0001, 0201…) ne valent plus.
 
 ## Fonctionnalités opérationnelles
 
@@ -21,7 +17,7 @@ Projet qui démarre et se compile. `npm run check` (types, lint, format, 56 test
 
 ## Fonctionnalités incomplètes
 
-L'horloge simulée n'agit encore sur aucun objet : la graine ne génère rien pour le moment (phase 04). Le temps n'avance que lorsque l'univers est ouvert ; le rattrapage du temps écoulé logiciel fermé (cahier des charges, 2.2) n'est pas fait, à décider avant le bloc 1651-1660. La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
+L'horloge simulée n'agit encore sur aucun objet : la graine ne génère rien pour le moment (phase 07). Le temps n'avance que lorsque l'univers est ouvert ; le rattrapage du temps écoulé logiciel fermé (cahier des charges, 2.2) n'est pas fait, à décider avant la phase 38. La fluidité n'est pas mesurée sur la machine cible. Le module 3D pèse environ 930 Ko (chargé à part).
 
 ## Environnement constaté (atelier distant)
 
@@ -55,4 +51,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que 0201 n'est pas validée. Ensuite : 0202 (cycle de vie du rendu).
+Aucune sans validation. Proposée : 032 (choix du moteur de rendu et banc d'essai).

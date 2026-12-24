@@ -79,3 +79,7 @@ Le décor d'introduction n'est pas monté dans un univers : un seul contexte Web
 
 Raison : demande du porteur du projet (docs/EXIGENCES_VISUELLES.md).
 Conséquence : rendu physique, couleurs mesurées, pas d'effets ajoutés pour le spectacle. Les objets témoins et la galaxie en points sont provisoires. Le rendu final se juge sur la machine cible.
+
+## Feuille de route à 400 étapes majeures
+
+Raison : cahier des charges V3. Conséquence : le code est conservé ; l'état de chaque étape est évalué sur le code ; l'ancien plan est archivé.
