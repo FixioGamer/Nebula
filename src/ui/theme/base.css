@@ -315,3 +315,7 @@ main.hud > * {
 .readout dd {
   margin: 0;
 }
+
+main:focus {
+  outline: none;
+}

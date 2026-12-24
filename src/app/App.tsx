@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import { APP_CONFIG } from '../config/index.ts'
-import type { UniverseDefinition } from '../simulation/index.ts'
 import { Logo } from '../ui/Logo.tsx'
 import { SettingsWindow } from '../ui/SettingsWindow.tsx'
 import { LibraryScreen } from './LibraryScreen.tsx'
@@ -8,16 +7,17 @@ import { CreateScreen } from './CreateScreen.tsx'
 import { IntroBackground } from './IntroBackground.tsx'
 import { INITIAL_LOADING, loadingReducer } from './loading.ts'
 import { LoadingBar } from './LoadingBar.tsx'
-import { UniverseScreen } from './UniverseScreen.tsx'
+import { UniverseRoute } from './UniverseRoute.tsx'
+import { navigate, useRoute } from './useRoute.ts'
 import { useSavedSettings } from './useSavedSettings.ts'
 
 function App() {
   const [loading, update] = useReducer(loadingReducer, INITIAL_LOADING)
-  const [screen, setScreen] = useState<'start' | 'library' | 'create' | 'universe'>(
-    'start',
-  )
-  const [opened, setOpened] = useState<UniverseDefinition | null>(null)
-  const [settingsOpen, setSettingsOpen] = useState(false)
+  const { route, hash } = useRoute()
+  // La fenêtre se ferme d'elle-même si l'on change d'écran avec Précédent.
+  const [settingsHash, setSettingsHash] = useState<string | null>(null)
+  const settingsOpen = settingsHash === hash
+  const openSettings = () => setSettingsHash(hash)
   const settings = useSavedSettings()
   const [sceneryUnavailable, setSceneryUnavailable] = useState(false)
   const onUnavailable = useCallback(() => setSceneryUnavailable(true), [])
@@ -41,33 +41,32 @@ function App() {
           version={APP_CONFIG.version}
           saveFailed={settings.saveFailed}
           onQualityChange={settings.setQuality}
-          onClose={() => setSettingsOpen(false)}
+          onClose={() => setSettingsHash(null)}
         />
       )}
-      {screen === 'library' && (
+      {route.screen === 'library' && (
         <LibraryScreen
-          onBack={() => setScreen('start')}
-          onCreate={() => setScreen('create')}
-          onOpen={(universe) => {
-            setOpened(universe)
-            setScreen('universe')
-          }}
+          onBack={() => navigate({ screen: 'start' })}
+          onCreate={() => navigate({ screen: 'create' })}
+          onOpen={(id) => navigate({ screen: 'universe', id })}
         />
       )}
-      {screen === 'create' && (
+      {route.screen === 'create' && (
         <CreateScreen
-          onCreated={() => setScreen('library')}
-          onCancel={() => setScreen('library')}
+          // Précédent ne doit pas rouvrir le formulaire déjà envoyé.
+          onCreated={() => navigate({ screen: 'library' }, { replace: true })}
+          onCancel={() => navigate({ screen: 'library' })}
         />
       )}
-      {screen === 'universe' && opened && (
-        <UniverseScreen
-          universe={opened}
-          onOpenSettings={() => setSettingsOpen(true)}
-          onBack={() => setScreen('library')}
+      {route.screen === 'universe' && (
+        <UniverseRoute
+          key={route.id}
+          id={route.id}
+          onOpenSettings={openSettings}
+          onBack={() => navigate({ screen: 'library' })}
         />
       )}
-      {screen === 'start' && (
+      {route.screen === 'start' && (
         <main className="start">
           <h1 className="wordmark">
             <Logo />
@@ -75,21 +74,17 @@ function App() {
           </h1>
           <p>Générateur d’univers et exploration planétaire.</p>
           <div className="actions">
-            <button type="button" onClick={() => setScreen('create')}>
+            <button type="button" onClick={() => navigate({ screen: 'create' })}>
               Créer un univers
             </button>
             <button
               type="button"
               className="secondary"
-              onClick={() => setScreen('library')}
+              onClick={() => navigate({ screen: 'library' })}
             >
               Bibliothèque d’univers
             </button>
-            <button
-              type="button"
-              className="secondary"
-              onClick={() => setSettingsOpen(true)}
-            >
+            <button type="button" className="secondary" onClick={openSettings}>
               Paramètres
             </button>
           </div>

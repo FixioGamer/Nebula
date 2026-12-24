@@ -39,7 +39,7 @@ describe('bibliothèque d’univers', () => {
   it('ouvre l’univers choisi', () => {
     const { onOpen } = setup(ready)
     click('Ouvrir Alpha')
-    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ name: 'Alpha' }))
+    expect(onOpen).toHaveBeenCalledWith('universe:a')
   })
 
   it('propose de réessayer après un échec', () => {

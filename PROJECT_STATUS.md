@@ -4,19 +4,19 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-16 — Développer le HUD scientifique : réalisée le 2026-12-24, en attente de validation.
+17 — Mettre en place la navigation : réalisée le 2026-12-24, en attente de validation.
 
 ## Étapes terminées
 
-01 à 15 (validées).
+01 à 16 (validées).
 
 ## Étapes restantes
 
-17 à 100, après validation de la 16.
+18 à 100, après validation de la 17.
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 42 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
+Projet qui démarre et se compile. `npm run check` (types, lint, format, 44 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
 
 ## Fonctionnalités incomplètes
 
@@ -54,4 +54,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 16 n'est pas validée. Ensuite : 17.
+Aucune tant que l'étape 17 n'est pas validée. Ensuite : 18.

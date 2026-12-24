@@ -19,3 +19,4 @@
 - Étape 14 : création d'univers (nom et graine), enregistrée dans le navigateur.
 - Étape 15 : fenêtre et panneaux réutilisables, réglage de la qualité graphique enregistré.
 - Étape 16 : ouverture d'un univers et HUD avec mesure de la fluidité.
+- Étape 17 : navigation par adresses, titres d'onglet et focus par écran.

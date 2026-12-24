@@ -1,11 +1,10 @@
-import type { UniverseDefinition } from '../simulation/index.ts'
 import { UniverseLibrary } from '../ui/UniverseLibrary.tsx'
 import { useUniverseLibrary } from './useUniverseLibrary.ts'
 
 interface Props {
   readonly onBack: () => void
   readonly onCreate: () => void
-  readonly onOpen: (universe: UniverseDefinition) => void
+  readonly onOpen: (id: string) => void
 }
 
 export function LibraryScreen({ onBack, onCreate, onOpen }: Props) {

@@ -45,3 +45,9 @@ Conséquence : une version de sauvegarde inconnue est refusée ; les migrations 
 Raison : demande pour l'écran de démarrage, avant l'initialisation de la scène 3D (étape 21).
 Alternative : une photo ; aucune photo de la Voie lactée vue de l'extérieur n'existe.
 Conséquence : décor autonome dans src/rendering/intro, avec son propre tirage à graine. La scène principale reste à construire aux étapes 21 et suivantes.
+
+## Navigation par le « # » de l'adresse
+
+Raison : quatre écrans, aucun serveur ; Précédent et rechargement fonctionnent.
+Alternative : React Router, inutile à cette taille.
+Conséquence : à réévaluer si les écrans deviennent imbriqués.

@@ -16,7 +16,7 @@ interface Props {
   readonly onRetry: () => void
   readonly onBack: () => void
   readonly onCreate: () => void
-  readonly onOpen: (universe: UniverseDefinition) => void
+  readonly onOpen: (id: string) => void
 }
 
 const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
@@ -89,7 +89,7 @@ export function UniverseLibrary({
                     <button
                       type="button"
                       aria-label={`Ouvrir ${universe.name}`}
-                      onClick={() => onOpen(universe)}
+                      onClick={() => onOpen(universe.id)}
                     >
                       Ouvrir
                     </button>

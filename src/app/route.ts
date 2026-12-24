@@ -1,0 +1,44 @@
+/*
+ * Chaque écran a son adresse après le « # » : le bouton Précédent et le
+ * rechargement fonctionnent sans serveur.
+ */
+export type Route =
+  | { readonly screen: 'start' }
+  | { readonly screen: 'create' }
+  | { readonly screen: 'library' }
+  | { readonly screen: 'universe'; readonly id: string }
+
+const UNIVERSE = '#/univers/'
+
+export function parseRoute(hash: string): Route {
+  if (hash === '#/creer') return { screen: 'create' }
+  if (hash === '#/bibliotheque') return { screen: 'library' }
+  if (hash.startsWith(UNIVERSE) && hash.length > UNIVERSE.length) {
+    try {
+      return { screen: 'universe', id: decodeURIComponent(hash.slice(UNIVERSE.length)) }
+    } catch {
+      return { screen: 'start' } // Adresse mal formée.
+    }
+  }
+  return { screen: 'start' }
+}
+
+export function formatRoute(route: Route): string {
+  switch (route.screen) {
+    case 'start':
+      return '#/'
+    case 'create':
+      return '#/creer'
+    case 'library':
+      return '#/bibliotheque'
+    case 'universe':
+      return UNIVERSE + encodeURIComponent(route.id)
+  }
+}
+
+export const ROUTE_TITLES: Record<Route['screen'], string> = {
+  start: 'NEBULA',
+  create: 'Créer un univers · NEBULA',
+  library: 'Bibliothèque · NEBULA',
+  universe: 'Univers · NEBULA',
+}
