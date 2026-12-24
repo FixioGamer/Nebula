@@ -23,3 +23,6 @@
 - Étape 18 : inspecteur d'objets et fiche de l'univers.
 - Étape 19 : horloge simulée avec pause, vitesses et sauvegarde.
 - Étape 0001 : nouveau cahier des charges, MASTER_ROADMAP.md (20 phases, 2 000 étapes par blocs de 10), TECHNICAL_DEBT.md. Aucun code modifié.
+- Étape 0011 : GitHub vérifie types, style, tests et compilation à chaque envoi.
+- Étape 0012 : la vérification GitHub tourne aussi sous Windows, sans écart constaté.
+- Étape 0013 : tests de bout en bout avec Playwright (`npm run test:e2e`), création, réouverture et suppression d'un univers.

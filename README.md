@@ -22,3 +22,9 @@ Vérifie les types, le code, le format et lance les tests.
 ## Récupérer les mises à jour (GitHub Desktop)
 
 Cliquer sur « Fetch origin » puis « Pull origin », et relancer `npm install` avant `npm run dev`.
+
+## Tests dans le navigateur
+
+`npm run test:e2e` compile le projet puis rejoue les parcours dans Google Chrome, sans toucher à vos univers enregistrés.
+Sans Chrome, sous PowerShell : `$env:E2E_BROWSER='msedge'; npm run test:e2e`.
+Après une mise à jour, lancez d'abord `npm install`.

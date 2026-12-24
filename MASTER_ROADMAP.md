@@ -12,27 +12,27 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 
 ## Étapes déjà réalisées
 
-| ID   | Titre                                    | Statut                                |
-| ---- | ---------------------------------------- | ------------------------------------- |
-| 0001 | Analyse de l'environnement et du dossier | en cours (analyse refaite, à valider) |
-| 0002 | Initialisation Vite, React, TypeScript   | terminée                              |
-| 0003 | Dépendances 3D                           | terminée                              |
-| 0004 | TypeScript strict, ESLint, Prettier      | terminée                              |
-| 0005 | Architecture modulaire                   | terminée                              |
-| 0006 | Paramètres globaux                       | terminée                              |
-| 0007 | Journaux et erreurs                      | terminée                              |
-| 0008 | Stores Zustand                           | terminée                              |
-| 0009 | Sauvegarde locale                        | terminée                              |
-| 0010 | Tests et documentation initiale          | terminée                              |
-| 0101 | Identité visuelle                        | terminée                              |
-| 0102 | Écran de démarrage                       | terminée                              |
-| 0103 | Bibliothèque d'univers                   | terminée                              |
-| 0104 | Création d'univers                       | terminée                              |
-| 0105 | Panneaux et fenêtres                     | terminée                              |
-| 0106 | HUD scientifique                         | terminée                              |
-| 0107 | Navigation                               | terminée                              |
-| 0108 | Inspecteurs d'objets                     | terminée                              |
-| 0109 | Contrôles temporels                      | en cours (livrée, à valider)          |
+| ID   | Titre                                    | Statut   |
+| ---- | ---------------------------------------- | -------- |
+| 0001 | Analyse de l'environnement et du dossier | terminée |
+| 0002 | Initialisation Vite, React, TypeScript   | terminée |
+| 0003 | Dépendances 3D                           | terminée |
+| 0004 | TypeScript strict, ESLint, Prettier      | terminée |
+| 0005 | Architecture modulaire                   | terminée |
+| 0006 | Paramètres globaux                       | terminée |
+| 0007 | Journaux et erreurs                      | terminée |
+| 0008 | Stores Zustand                           | terminée |
+| 0009 | Sauvegarde locale                        | terminée |
+| 0010 | Tests et documentation initiale          | terminée |
+| 0101 | Identité visuelle                        | terminée |
+| 0102 | Écran de démarrage                       | terminée |
+| 0103 | Bibliothèque d'univers                   | terminée |
+| 0104 | Création d'univers                       | terminée |
+| 0105 | Panneaux et fenêtres                     | terminée |
+| 0106 | HUD scientifique                         | terminée |
+| 0107 | Navigation                               | terminée |
+| 0108 | Inspecteurs d'objets                     | terminée |
+| 0109 | Contrôles temporels                      | terminée |
 
 ## Fiches du prochain bloc (0011 à 0020)
 
@@ -45,7 +45,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Un commit cassé apparaît en échec
 - Tests : Exécution du flux
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
+- Statut : terminée
 
 ### 0012 — Vérification sous Windows
 
@@ -56,7 +56,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Flux Windows vert
 - Tests : Flux Windows
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
+- Statut : terminée
 
 ### 0013 — Tests de bout en bout
 
@@ -67,7 +67,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Création, réouverture et suppression passent
 - Tests : Parcours E2E
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : à faire
+- Statut : en cours (livrée, à valider)
 
 ### 0014 — E2E dans l'intégration continue
 
@@ -154,18 +154,18 @@ La numérotation reste fixe, mais l'ordre suit les dépendances : 0011 à 0020, 
 
 ## Phase 01 — Architecture et fondations (0001 à 0100)
 
-| Étapes    | Bloc                                                    | Statut                    |
-| --------- | ------------------------------------------------------- | ------------------------- |
-| 0001-0010 | Socle du projet (réalisé)                               | en cours (0001 à valider) |
-| 0011-0020 | Tests automatiques et intégration continue              | à faire                   |
-| 0021-0030 | Contrats entre moteurs et bus d'événements              | à faire                   |
-| 0031-0040 | Unités, grandeurs physiques et précision numérique      | à faire                   |
-| 0041-0050 | Erreurs, journaux et diagnostic                         | à faire                   |
-| 0051-0060 | Sauvegardes : migrations et intégrité                   | à faire                   |
-| 0061-0070 | Web Workers : protocole et file de tâches               | à faire                   |
-| 0071-0080 | Mesure des performances et budgets                      | à faire                   |
-| 0081-0090 | ★ Langues (français, anglais) et accessibilité de base  | à faire                   |
-| 0091-0100 | ★ Version Windows installable et validation de la phase | à faire                   |
+| Étapes    | Bloc                                                    | Statut   |
+| --------- | ------------------------------------------------------- | -------- |
+| 0001-0010 | Socle du projet (réalisé)                               | terminée |
+| 0011-0020 | Tests automatiques et intégration continue              | en cours |
+| 0021-0030 | Contrats entre moteurs et bus d'événements              | à faire  |
+| 0031-0040 | Unités, grandeurs physiques et précision numérique      | à faire  |
+| 0041-0050 | Erreurs, journaux et diagnostic                         | à faire  |
+| 0051-0060 | Sauvegardes : migrations et intégrité                   | à faire  |
+| 0061-0070 | Web Workers : protocole et file de tâches               | à faire  |
+| 0071-0080 | Mesure des performances et budgets                      | à faire  |
+| 0081-0090 | ★ Langues (français, anglais) et accessibilité de base  | à faire  |
+| 0091-0100 | ★ Version Windows installable et validation de la phase | à faire  |
 
 ## Phase 02 — Interface et expérience utilisateur (0101 à 0200)
 
