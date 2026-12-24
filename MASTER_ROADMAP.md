@@ -78,7 +78,7 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Validation : Flux vert, traces gardées en cas d'échec
 - Tests : Exécution du flux
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
-- Statut : en cours (livrée, à valider)
+- Statut : terminée
 
 ### 0015 — Couverture des tests
 
@@ -146,9 +146,121 @@ Anciennes étapes 01 à 10 = 0001 à 0010. Anciennes 11 à 19 = 0101 à 0109. L'
 - Documentation : CHANGELOG.md, PROJECT_STATUS.md
 - Statut : à faire
 
-## Ordre conseillé
+## Fiches du bloc 0201 à 0210
 
-La numérotation reste fixe, mais l'ordre suit les dépendances : 0011 à 0020, puis 0110 (harmonisation), puis la phase 03 (0201). Les autres blocs de fondations sont faits quand un moteur en a besoin.
+### 0201 — Scène principale et boucle de rendu
+
+- Objectif : Poser le socle 3D d'un univers
+- Travail : Canvas dédié, réglages de qualité, éclairage, fond étoilé, repères, objet témoin
+- Dépendances : 0014
+- Résultat attendu : Une scène animée à l'ouverture d'un univers
+- Validation : Une image est dessinée, un seul canvas après des allers-retours
+- Tests : Unitaire (repères), E2E, captures
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : en cours (livrée, à valider)
+
+### 0202 — Cycle de vie du rendu
+
+- Objectif : Résister aux interruptions
+- Travail : Onglet caché, perte et retour du contexte WebGL
+- Dépendances : 0201
+- Résultat attendu : Le rendu reprend sans rechargement
+- Validation : Perte de contexte provoquée puis rétablie
+- Tests : E2E
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+### 0203 — Couches de la scène
+
+- Objectif : Ordonner fond, objets et repères
+- Travail : Groupes et ordre de rendu explicites, repères masquables
+- Dépendances : 0201
+- Résultat attendu : Structure claire pour les moteurs
+- Validation : Masquer les repères ne change rien d'autre
+- Tests : Unitaire, captures
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+### 0204 — Boucle de mise à jour
+
+- Objectif : Ordonner les calculs par image
+- Travail : Priorités et pas de temps borné
+- Dépendances : 0201
+- Résultat attendu : Un seul endroit règle les mises à jour
+- Validation : Ordre vérifié
+- Tests : Unitaire
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+### 0205 — Ressources GPU
+
+- Objectif : Créer et libérer proprement
+- Travail : Registre des géométries, matériaux et textures
+- Dépendances : 0201
+- Résultat attendu : Aucune fuite
+- Validation : Compteurs stables après 20 allers-retours
+- Tests : E2E
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+### 0206 — Redimensionnement et densité
+
+- Objectif : Rester net sur tout écran
+- Travail : Suivre la taille, la rotation et la densité de pixels
+- Dépendances : 0201
+- Résultat attendu : Image nette et bien cadrée
+- Validation : Tailles bureau et mobile
+- Tests : Captures
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+### 0207 — Statistiques de rendu
+
+- Objectif : Mesurer avant d'optimiser
+- Travail : Appels de dessin, triangles, temps par image
+- Dépendances : 0204
+- Résultat attendu : Panneau de mesures réelles
+- Validation : Valeurs cohérentes avec la scène
+- Tests : Unitaire, E2E
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+### 0208 — Horloge et scène
+
+- Objectif : Faire suivre le temps simulé
+- Travail : La scène lit l'horloge ; pause arrête le mouvement
+- Dépendances : 0204
+- Résultat attendu : Pause et vitesses visibles
+- Validation : Rien ne bouge en pause
+- Tests : E2E
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+### 0209 — Mode de débogage visuel
+
+- Objectif : Voir axes et dimensions
+- Travail : Axes, grille et limites activables
+- Dépendances : 0203
+- Résultat attendu : Aide au développement
+- Validation : Désactivé par défaut
+- Tests : E2E
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+### 0210 — Validation du bloc scène
+
+- Objectif : Clore le bloc
+- Travail : Suite complète, documents à jour
+- Dépendances : 0201-0209
+- Résultat attendu : Rapport de bloc
+- Validation : Tout est vert
+- Tests : Suite complète
+- Documentation : CHANGELOG.md, PROJECT_STATUS.md
+- Statut : à faire
+
+## Ordre suivi
+
+La numérotation reste fixe. Le porteur du projet a choisi de commencer le moteur 3D (0201) après la 0014. Les étapes 0015 à 0020 et 0110 restent à faire.
 
 ## Les 20 phases
 
@@ -184,18 +296,18 @@ La numérotation reste fixe, mais l'ordre suit les dépendances : 0011 à 0020, 
 
 ## Phase 03 — Moteur graphique 3D (0201 à 0300)
 
-| Étapes    | Bloc                                               | Statut  |
-| --------- | -------------------------------------------------- | ------- |
-| 0201-0210 | Scène principale et boucle de rendu                | à faire |
-| 0211-0220 | Caméras et contrôles                               | à faire |
-| 0221-0230 | Coordonnées hiérarchiques et grandes distances     | à faire |
-| 0231-0240 | Éclairage, HDR et tone mapping                     | à faire |
-| 0241-0250 | Matériaux PBR et shaders                           | à faire |
-| 0251-0260 | Sélection et repères dans la scène                 | à faire |
-| 0261-0270 | Chargement, libération et mémoire GPU              | à faire |
-| 0271-0280 | Post-traitement (bloom, exposition, anticrénelage) | à faire |
-| 0281-0290 | Qualité automatique selon le matériel              | à faire |
-| 0291-0300 | Scène spatiale de démonstration et validation      | à faire |
+| Étapes    | Bloc                                               | Statut   |
+| --------- | -------------------------------------------------- | -------- |
+| 0201-0210 | Scène principale et boucle de rendu                | en cours |
+| 0211-0220 | Caméras et contrôles                               | à faire  |
+| 0221-0230 | Coordonnées hiérarchiques et grandes distances     | à faire  |
+| 0231-0240 | Éclairage, HDR et tone mapping                     | à faire  |
+| 0241-0250 | Matériaux PBR et shaders                           | à faire  |
+| 0251-0260 | Sélection et repères dans la scène                 | à faire  |
+| 0261-0270 | Chargement, libération et mémoire GPU              | à faire  |
+| 0271-0280 | Post-traitement (bloom, exposition, anticrénelage) | à faire  |
+| 0281-0290 | Qualité automatique selon le matériel              | à faire  |
+| 0291-0300 | Scène spatiale de démonstration et validation      | à faire  |
 
 ## Phase 04 — Génération procédurale (0301 à 0400)
 

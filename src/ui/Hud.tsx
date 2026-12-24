@@ -5,6 +5,7 @@ import { Inspector, type Inspection } from './Inspector.tsx'
 interface Props {
   readonly universe: UniverseDefinition
   readonly frameRate: number | null
+  readonly sceneStatus: 'loading' | 'ready' | 'unavailable'
   readonly inspection: Inspection
   readonly onOpenSettings: () => void
   readonly onBack: () => void
@@ -17,10 +18,18 @@ const dateFormat = new Intl.DateTimeFormat('fr-FR', {
   timeStyle: 'short',
 })
 
+const SCENE_NOTES = {
+  loading: 'Préparation de la scène 3D…',
+  ready:
+    'Scène de travail : l’objet central est un témoin, l’univers n’est pas encore généré.',
+  unavailable: 'La 3D est indisponible sur ce navigateur.',
+}
+
 /** Informations affichées par-dessus la vue. Uniquement des données réelles. */
 export function Hud({
   universe,
   frameRate,
+  sceneStatus,
   inspection,
   onOpenSettings,
   onBack,
@@ -67,9 +76,7 @@ export function Hud({
               <dt>Images par seconde</dt>
               <dd>{frameRate ?? 'mesure en cours'}</dd>
             </dl>
-            <p className="muted">
-              Cet univers n’est pas encore généré : la galaxie affichée est un décor.
-            </p>
+            <p className="muted">{SCENE_NOTES[sceneStatus]}</p>
           </section>
         )}
         {children}

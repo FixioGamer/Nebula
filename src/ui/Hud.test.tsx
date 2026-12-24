@@ -10,6 +10,7 @@ describe('HUD', () => {
     const onBack = vi.fn()
     render(
       <Hud
+        sceneStatus="ready"
         universe={{ name: 'Alpha', seed: 'abc', createdAt: 0 }}
         frameRate={60}
         inspection={{ kind: 'Univers', name: 'Fiche Alpha', sections: [] }}

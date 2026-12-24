@@ -44,3 +44,7 @@ Dépendances autorisées :
 Vérifié par ESLint. tsconfig.simulation.json compile le moteur sans les API du navigateur.
 Les dépendances entre domaines de la simulation seront fixées avec leur code.
 state dépend seulement de config ; simulation et persistence ne l'importent pas. Seule l'horloge est écrite.
+
+## Scène principale (0201)
+
+`src/rendering/scene/MainScene.tsx` est la scène d'un univers, chargée à la demande par `src/app/UniverseScene.tsx`, qui transmet la qualité graphique et signale l'état (préparation, prête, indisponible). La boucle de rendu est celle de React Three Fiber (`useFrame`), avec un pas de temps borné.

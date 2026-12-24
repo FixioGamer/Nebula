@@ -37,6 +37,9 @@ test('un univers créé est retrouvé après rechargement et rouvert', async ({ 
     page.getByRole('button', { name: 'Retour à la bibliothèque' }),
   ).toBeVisible()
   await expect(page.getByText('graine-e2e')).toBeVisible()
+  // La scène principale a réellement dessiné une image.
+  await expect(page.getByText('Scène de travail', { exact: false })).toBeVisible()
+  await expect(page.locator('canvas')).toHaveCount(1)
 })
 
 test('la suppression demande confirmation et reste après rechargement', async ({

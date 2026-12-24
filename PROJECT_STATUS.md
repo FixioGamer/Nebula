@@ -5,19 +5,19 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-0014 — Tests de bout en bout dans la vérification GitHub : réalisée le 2026-12-24, en attente de validation.
+0201 — Scène principale et boucle de rendu : réalisée le 2026-12-24, en attente de validation.
 
 ## Étapes terminées
 
-0001 à 0013 et 0101 à 0109.
+0001 à 0014 et 0101 à 0109. En attente : 0015 à 0020 et 0110.
 
 ## Étapes restantes
 
-1 980 sur 2 000 (0014 en attente de validation comprise).
+1 980 sur 2 000 (0201 en attente de validation comprise).
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 56 tests), relancé avec la compilation par GitHub à chaque envoi, sous Linux et Windows. `npm run test:e2e` rejoue dans Chrome la création, la réouverture et la suppression d’un univers ; GitHub le lance aussi et garde les traces sept jours en cas d’échec. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
+Projet qui démarre et se compile. `npm run check` (types, lint, format, 56 tests), relancé avec la compilation par GitHub à chaque envoi, sous Linux et Windows. `npm run test:e2e` rejoue dans Chrome la création, la réouverture et la suppression d’un univers ; GitHub le lance aussi et garde les traces sept jours en cas d’échec. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor. À l'ouverture d'un univers : scène 3D principale (fond étoilé, cercles de repère, objet témoin en rotation), sans contrôle de caméra pour l'instant.
 
 ## Fonctionnalités incomplètes
 
@@ -55,4 +55,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que 0014 n'est pas validée. Ensuite : 0015 (couverture des tests).
+Aucune tant que 0201 n'est pas validée. Ensuite : 0202 (cycle de vie du rendu).

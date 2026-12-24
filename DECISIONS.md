@@ -66,3 +66,11 @@ Alternative : rattraper à une vitesse fixe et bornée (cahier des charges, 2.2)
 
 Raison : demande du porteur du projet (cahier des charges V2).
 Conséquence : le code existant est conservé et renuméroté (0001-0010, 0101-0109). Les fiches sont détaillées bloc par bloc.
+
+## Moteur 3D commencé avant la fin des fondations
+
+Raison : demande du porteur du projet ; les vérifications en place suffisent. 0015 à 0020 et 0110 sont reportées.
+
+## Deux scènes séparées
+
+Le décor d'introduction n'est pas monté dans un univers : un seul contexte WebGL à la fois.

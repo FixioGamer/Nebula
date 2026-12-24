@@ -6,6 +6,7 @@ import { describeUniverse } from './inspectors/describeUniverse.ts'
 import type { StoredUniverse } from './universeRepository.ts'
 import { useClock } from './useClock.ts'
 import { useFrameRate } from './useFrameRate.ts'
+import { UniverseScene, type SceneStatus } from './UniverseScene.tsx'
 
 interface Props {
   readonly universe: StoredUniverse
@@ -16,23 +17,29 @@ interface Props {
 export function UniverseScreen(props: Props) {
   const [openedAt] = useState(() => Date.now())
   const time = useClock(props.universe.id)
+  const [scene, setScene] = useState<SceneStatus>(() => 'loading')
+  const frameRate = useFrameRate()
 
   return (
-    <Hud
-      {...props}
-      frameRate={useFrameRate()}
-      inspection={describeUniverse(
-        props.universe,
-        openedAt,
-        formatSimulatedTime(time.clock),
-      )}
-    >
-      <TimeControls
-        clock={time.clock}
-        problem={time.problem}
-        onTogglePause={time.togglePause}
-        onChangeSpeed={time.changeSpeed}
-      />
-    </Hud>
+    <>
+      <UniverseScene onStatus={setScene} />
+      <Hud
+        {...props}
+        sceneStatus={scene}
+        frameRate={frameRate}
+        inspection={describeUniverse(
+          props.universe,
+          openedAt,
+          formatSimulatedTime(time.clock),
+        )}
+      >
+        <TimeControls
+          clock={time.clock}
+          problem={time.problem}
+          onTogglePause={time.togglePause}
+          onChangeSpeed={time.changeSpeed}
+        />
+      </Hud>
+    </>
   )
 }

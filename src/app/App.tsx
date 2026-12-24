@@ -32,7 +32,7 @@ function App() {
   return (
     <>
       {/* On attend les réglages pour ne pas créer la galaxie deux fois. */}
-      {settings.ready && (
+      {settings.ready && route.screen !== 'universe' && (
         <IntroBackground onUpdate={update} onUnavailable={onUnavailable} />
       )}
       {settingsOpen && (
