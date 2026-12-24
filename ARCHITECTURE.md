@@ -1,6 +1,6 @@
 # Architecture
 
-## Organisation actuelle (étape 17)
+## Organisation actuelle (étape 18)
 
 - src/config : paramètres globaux, utilisables par toutes les couches, sans dépendance
 - src/logging : journal sans dépendance ; la sortie console est dans src/app/logging.ts
@@ -16,6 +16,7 @@
 - src/app/storage.ts : sauvegarde unique, partagée par les univers et les réglages (clé `settings`)
 - src/ui/Hud.tsx : informations par-dessus la vue ; la cadence est mesurée dans src/app/useFrameRate.ts
 - src/app/route.ts et useRoute.ts : un écran par adresse (`#/creer`, `#/bibliotheque`, `#/univers/<id>`)
+- src/ui/Inspector.tsx affiche une fiche (`Inspection`) ; chaque type d'objet la construit dans src/app/inspectors
 - docs/ : cahier des charges
 
 ## Qualité

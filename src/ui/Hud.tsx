@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import type { UniverseDefinition } from '../simulation/index.ts'
+import { Inspector, type Inspection } from './Inspector.tsx'
 
 interface Props {
   readonly universe: UniverseDefinition
   readonly frameRate: number | null
+  readonly inspection: Inspection
   readonly onOpenSettings: () => void
   readonly onBack: () => void
 }
@@ -14,14 +16,23 @@ const dateFormat = new Intl.DateTimeFormat('fr-FR', {
 })
 
 /** Informations affichées par-dessus la vue. Uniquement des données réelles. */
-export function Hud({ universe, frameRate, onOpenSettings, onBack }: Props) {
+export function Hud({ universe, frameRate, inspection, onOpenSettings, onBack }: Props) {
   const [visible, setVisible] = useState(true)
+  const [inspecting, setInspecting] = useState(false)
 
   return (
     <main className="hud">
       <div className="actions">
         <button type="button" className="secondary" onClick={onBack}>
           Retour à la bibliothèque
+        </button>
+        <button
+          type="button"
+          className="secondary"
+          aria-expanded={inspecting}
+          onClick={() => setInspecting(!inspecting)}
+        >
+          Inspecter
         </button>
         <button type="button" className="secondary" onClick={onOpenSettings}>
           Paramètres
@@ -30,6 +41,10 @@ export function Hud({ universe, frameRate, onOpenSettings, onBack }: Props) {
           {visible ? 'Masquer les informations' : 'Afficher les informations'}
         </button>
       </div>
+
+      {inspecting && (
+        <Inspector inspection={inspection} onClose={() => setInspecting(false)} />
+      )}
 
       {visible && (
         <section className="readout" aria-label="Informations">

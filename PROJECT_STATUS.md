@@ -4,19 +4,19 @@ Référence : docs/CAHIER_DES_CHARGES.md
 
 ## Étape actuelle
 
-17 — Mettre en place la navigation : réalisée le 2026-12-24, en attente de validation.
+18 — Créer les inspecteurs d'objets : réalisée le 2026-12-24, en attente de validation.
 
 ## Étapes terminées
 
-01 à 16 (validées).
+01 à 17 (validées).
 
 ## Étapes restantes
 
-18 à 100, après validation de la 17.
+19 à 100, après validation de la 18.
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. `npm run check` (types, lint, format, 44 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
+Projet qui démarre et se compile. `npm run check` (types, lint, format, 47 tests). Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique de la galaxie, enregistrée. Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor.
 
 ## Fonctionnalités incomplètes
 
@@ -54,4 +54,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Aucune tant que l'étape 17 n'est pas validée. Ensuite : 18.
+Aucune tant que l'étape 18 n'est pas validée. Ensuite : 19.

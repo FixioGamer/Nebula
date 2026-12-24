@@ -1,13 +1,22 @@
-import type { UniverseDefinition } from '../simulation/index.ts'
+import { useState } from 'react'
 import { Hud } from '../ui/Hud.tsx'
+import { describeUniverse } from './inspectors/describeUniverse.ts'
+import type { StoredUniverse } from './universeRepository.ts'
 import { useFrameRate } from './useFrameRate.ts'
 
 interface Props {
-  readonly universe: UniverseDefinition
+  readonly universe: StoredUniverse
   readonly onOpenSettings: () => void
   readonly onBack: () => void
 }
 
 export function UniverseScreen(props: Props) {
-  return <Hud {...props} frameRate={useFrameRate()} />
+  const [openedAt] = useState(() => Date.now())
+  return (
+    <Hud
+      {...props}
+      frameRate={useFrameRate()}
+      inspection={describeUniverse(props.universe, openedAt)}
+    />
+  )
 }

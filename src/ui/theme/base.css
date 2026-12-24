@@ -319,3 +319,47 @@ main.hud > * {
 main:focus {
   outline: none;
 }
+
+.inspector {
+  box-sizing: border-box;
+  width: min(22rem, 100%);
+  padding: var(--space-2);
+  background: rgb(11 16 38 / 90%);
+  border: 1px solid var(--color-line);
+  overflow-wrap: anywhere;
+}
+
+.inspector header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.inspector header button {
+  flex-shrink: 0;
+}
+
+.inspector dl {
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+.inspector dt {
+  color: var(--color-haze);
+}
+
+.inspector dd {
+  margin: 0 0 var(--space-1);
+}
+
+@media (min-width: 48rem) {
+  .inspector {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    max-height: calc(100% - 2 * var(--space-2));
+    overflow-y: auto;
+  }
+}

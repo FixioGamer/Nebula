@@ -12,6 +12,7 @@ describe('HUD', () => {
       <Hud
         universe={{ name: 'Alpha', seed: 'abc', createdAt: 0 }}
         frameRate={60}
+        inspection={{ kind: 'Univers', name: 'Fiche Alpha', sections: [] }}
         onOpenSettings={() => {}}
         onBack={onBack}
       />,
@@ -19,6 +20,10 @@ describe('HUD', () => {
     for (const text of ['Alpha', 'abc', '60']) {
       expect(screen.getByText(text)).toBeDefined()
     }
+    fireEvent.click(screen.getByRole('button', { name: 'Inspecter' }))
+    expect(screen.getByText('Fiche Alpha')).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer la fiche' }))
+    expect(screen.queryByText('Fiche Alpha')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Masquer les informations' }))
     expect(screen.queryByText('abc')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Retour à la bibliothèque' }))
