@@ -33,3 +33,4 @@
 - Étape 032 : banc d'essai graphique (planète éclairée, atmosphère, deux moteurs).
 - Étape 062 : générateur déterministe commun (bornes, entiers, loi normale, choix pondérés) ; données générées inchangées.
 - Étape 063 : adresses cosmiques et graines hiérarchiques.
+- Étape 032 terminée : moteur récent (WebGPU) retenu après mesures sur la machine cible.

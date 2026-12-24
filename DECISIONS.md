@@ -98,3 +98,10 @@ Mulberry32 avec graine texte réduite par FNV-1a, dans src/simulation/procedural
 ## Graines hiérarchiques à 128 bits (étape 063)
 
 Les objets de l'univers tirent leur hasard de (graine, adresse, aspect) par cyrb128 puis SFC32. Raison : avec 32 bits, des mondes identiques apparaîtraient parmi quelques dizaines de milliers d'objets. Mulberry32 reste pour les textures et décors existants. Le format d'adresse fait partie de la graine : le modifier change les mondes (RANDOM_VERSION).
+
+## Moteur de rendu : WebGPURenderer et TSL (fin de l'étape 032)
+
+Mesures sur la machine cible (RTX 4060, 1260 x 770, atmosphère très fine) : 180 images par seconde avec les deux moteurs, images équivalentes ; la limite semble être celle de l'écran, les vitesses ne sont donc pas départagées.
+Choix : moteur récent. Raison : WebGPU ouvre les calculs sur la carte graphique (terrain, océan), avec repli WebGL 2.
+Conséquence : nouveaux shaders en TSL ; scènes GLSL existantes à migrer.
+Retour du porteur du projet : réalisme très insuffisant ; il veut atterrir et explorer.

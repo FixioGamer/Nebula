@@ -2,7 +2,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives).
 
-État mesuré sur le code : 13 terminées, 11 partielles, 376 à faire. L'ordre suit les dépendances, pas la numérotation.
+État mesuré sur le code : 14 terminées, 10 partielles, 376 à faire. L'ordre suit les dépendances, pas la numérotation.
 
 ## Phase 01 — Architecture et consolidation
 
@@ -54,7 +54,7 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 | Étape | Titre                                 | État      |
 | ----- | ------------------------------------- | --------- |
 | 031   | Scène principale et boucle de rendu   | partielle |
-| 032   | Choix WebGL2 ou WebGPU                | partielle |
+| 032   | Choix WebGL2 ou WebGPU                | terminée  |
 | 033   | Pipeline HDR linéaire et tone mapping | à faire   |
 | 034   | Exposition physique                   | à faire   |
 | 035   | Matériaux PBR                         | à faire   |
@@ -516,18 +516,18 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 
 ## Phase 35 — Scanner scientifique
 
-| Étape | Titre                  | État    |
-| ----- | ---------------------- | ------- |
-| 341   | Cible et portée        | à faire |
-| 342   | Atmosphère             | à faire |
-| 343   | Gravité                | à faire |
-| 344   | Eau                    | à faire |
-| 345   | Température            | à faire |
-| 346   | Géologie et ressources | à faire |
-| 347   | Habitabilité estimée   | à faire |
-| 348   | Incertitude affichée   | à faire |
-| 349   | Comparaison            | à faire |
-| 350   | Carnet de découvertes  | à faire |
+| Étape | Titre                                                                   | État    |
+| ----- | ----------------------------------------------------------------------- | ------- |
+| 341   | Cible et portée                                                         | à faire |
+| 342   | Atmosphère                                                              | à faire |
+| 343   | Gravité                                                                 | à faire |
+| 344   | Eau                                                                     | à faire |
+| 345   | Température                                                             | à faire |
+| 346   | Géologie et ressources                                                  | à faire |
+| 347   | Habitabilité estimée et trajet vers la planète habitable la plus proche | à faire |
+| 348   | Incertitude affichée                                                    | à faire |
+| 349   | Comparaison                                                             | à faire |
+| 350   | Carnet de découvertes                                                   | à faire |
 
 ## Phase 36 — Colonies et infrastructures
 

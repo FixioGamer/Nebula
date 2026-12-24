@@ -5,12 +5,11 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-063 — Graines hiérarchiques : réalisée le 2026-12-24, en attente de validation.
-032 reste ouverte : la décision attend les mesures sur la machine cible.
+Aucune en cours. 032 terminée (moteur récent choisi). 063 en attente de validation.
 
 ## Avancement
 
-13 étapes terminées (063 à valider), 11 partielles, 376 à faire (détail dans MASTER_ROADMAP.md).
+14 étapes terminées (063 à valider), 10 partielles, 376 à faire (détail dans MASTER_ROADMAP.md).
 
 ## Fonctionnalités opérationnelles
 
@@ -52,4 +51,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Après validation : 064 (distributions physiques). 032 se termine dès réception des mesures.
+Aucune sans accord. Proposée : un premier atterrissage de bout en bout (terrain sphérique détaillé, descente, océan), en avançant la phase 20.
