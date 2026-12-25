@@ -129,3 +129,7 @@ Tout nouveau shader est en TSL, dans src/rendering/shaders (imposé par ESLint).
 ## Ombres de la planète (étape 037)
 
 Pas de carte d'ombres : depuis chaque point, le shader avance vers le soleil dans une carte du relief (24 pas) et lit la couverture nuageuse traversée. Hauteurs très exagérées (relief jusqu'à 0,016 rayon, nuages à 0,006) pour être visibles de l'orbite. Ne vaut que pour une planète éclairée par un seul soleil ; les objets proches du sol auront besoin de cartes d'ombres.
+
+## Post-traitement (étape 038)
+
+Un seul effet : l'éclat (BloomNode de three.js), appliqué aux valeurs HDR avant exposition et courbe de couleurs, seuil 1,3 pour que seuls le Soleil et les points très vifs débordent. Le coût se lit avec GPUTimer ; les images par seconde sont plafonnées par l'écran. Le disque du Soleil a sa taille apparente vue de la Terre (rayon 0,0047 rad) mais sa luminance (60) est très inférieure à la réalité, et l'atmosphère ne le rougit pas (transmission en niveaux de gris).

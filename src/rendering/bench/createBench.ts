@@ -1,6 +1,7 @@
 import { Vector2 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { adaptStops, stopsToExposure } from '../pipeline/exposure.ts'
+import { createGpuTime } from '../pipeline/gpuTime.ts'
 import { createLightMeter } from '../pipeline/lightMeter.ts'
 import {
   applyLook,
@@ -8,6 +9,7 @@ import {
   createRenderer,
   type CameraLook,
 } from '../pipeline/renderer.ts'
+import { createBloom } from '../shaders/bloom.ts'
 import { createAtmosphereMaterial } from '../shaders/atmosphere.ts'
 import type { PlanetMaps } from './planetMaps.ts'
 import { createPlanetScene } from './planetScene.ts'
@@ -30,6 +32,9 @@ export interface Bench {
   readonly stops: number
   setLook(look: CameraLook): void
   setShadows(enabled: boolean): void
+  setBloom(enabled: boolean): void
+  /** Temps de dessin par la carte graphique, en millisecondes. */
+  readonly gpuTime: number | null
   dispose(): void
 }
 
@@ -39,7 +44,10 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   let adapted = 0
   let stops = 0
   const meter = createLightMeter(renderer)
+  const gpu = createGpuTime(renderer)
+  let bloomEnabled = true
   const planet = createPlanetScene(options.maps, createAtmosphereMaterial(options.steps))
+  const bloom = createBloom(renderer, planet.scene, planet.camera)
   const canvas = renderer.domElement
   const { container } = options
   canvas.className = 'fade-in'
@@ -82,7 +90,10 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       toneMapping: look.toneMapping,
       exposure: stopsToExposure(stops),
     })
-    renderer.render(planet.scene, planet.camera)
+    gpu.measure(() => {
+      if (bloomEnabled) bloom.render()
+      else renderer.render(planet.scene, planet.camera)
+    })
     options.onFrame(time)
   })
 
@@ -96,10 +107,15 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     },
     setLook: (next) => (look = next),
     setShadows: (enabled) => planet.setShadows(enabled),
+    setBloom: (enabled) => (bloomEnabled = enabled),
+    get gpuTime() {
+      return gpu.milliseconds
+    },
     dispose() {
       cancelAnimationFrame(frame)
       controls.dispose()
       meter.dispose()
+      bloom.dispose()
       planet.dispose()
       void renderer.dispose()
       canvas.remove()

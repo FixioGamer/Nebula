@@ -10,6 +10,8 @@ export type BenchReport =
       readonly frameRate: number
       /** Exposition appliquée, en crans. */
       readonly stops: number
+      /** Millisecondes de carte graphique par image, ou null. */
+      readonly gpuTime: number | null
     }
 
 interface Props {
@@ -21,6 +23,8 @@ interface Props {
   readonly steps: number
   readonly shadows: boolean
   readonly onShadows: (shadows: boolean) => void
+  readonly bloom: boolean
+  readonly onBloom: (bloom: boolean) => void
   readonly automatic: boolean
   readonly compensation: number
   readonly onToneMapping: (toneMapping: ToneMappingId) => void
@@ -29,6 +33,8 @@ interface Props {
   readonly onCompensation: (compensation: number) => void
   readonly onBack: () => void
 }
+
+const msFormat = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 })
 
 const stopsFormat = new Intl.NumberFormat('fr-FR', {
   maximumFractionDigits: 1,
@@ -71,6 +77,12 @@ export function BenchPanel(props: Props) {
             <dl>
               <dt>Images par seconde</dt>
               <dd>{report.frameRate}</dd>
+              <dt>Temps carte graphique</dt>
+              <dd>
+                {report.gpuTime === null
+                  ? 'non mesurable ici'
+                  : `${msFormat.format(report.gpuTime)} ms par image`}
+              </dd>
               <dt>Exposition</dt>
               <dd>{stopsFormat.format(report.stops)} cran</dd>
               <dt>Technique</dt>
@@ -120,6 +132,14 @@ export function BenchPanel(props: Props) {
               onChange={(event) => props.onShadows(event.target.checked)}
             />
             Ombres
+          </label>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={props.bloom}
+              onChange={(event) => props.onBloom(event.target.checked)}
+            />
+            Éclat lumineux
           </label>
           <label className="check">
             <input

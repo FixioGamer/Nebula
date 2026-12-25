@@ -57,6 +57,8 @@ export function BenchScreen({ onBack }: Props) {
   const [steps, setSteps] = useState(32)
   const [shadows, setShadows] = useState(true)
   const shadowsRef = useRef(shadows)
+  const [bloom, setBloom] = useState(true)
+  const bloomRef = useRef(bloom)
   const [automatic, setAutomatic] = useState(true)
   const [compensation, setCompensation] = useState(0)
   const [report, setReport] = useState<BenchReport>({ status: 'loading' })
@@ -74,6 +76,11 @@ export function BenchScreen({ onBack }: Props) {
     shadowsRef.current = shadows
     bench.current?.setShadows(shadows)
   }, [shadows])
+
+  useEffect(() => {
+    bloomRef.current = bloom
+    bench.current?.setBloom(bloom)
+  }, [bloom])
 
   useEffect(() => {
     const element = container.current
@@ -101,6 +108,7 @@ export function BenchScreen({ onBack }: Props) {
               resolution: created.resolution,
               frameRate: rate,
               stops: created.stops,
+              gpuTime: created.gpuTime,
             })
           },
         }),
@@ -109,6 +117,7 @@ export function BenchScreen({ onBack }: Props) {
         if (cancelled) return value.dispose()
         created = bench.current = value
         value.setShadows(shadowsRef.current)
+        value.setBloom(bloomRef.current)
       })
       .catch((error: unknown) => {
         log.error('Moteur de rendu non démarré', error)
@@ -133,6 +142,8 @@ export function BenchScreen({ onBack }: Props) {
         steps={steps}
         shadows={shadows}
         onShadows={setShadows}
+        bloom={bloom}
+        onBloom={setBloom}
         automatic={automatic}
         compensation={compensation}
         onToneMapping={setToneMapping}

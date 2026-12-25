@@ -7,6 +7,7 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   Mesh,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   ObjectSpaceNormalMap,
   PerspectiveCamera,
@@ -59,6 +60,24 @@ function stars() {
   )
 }
 
+/** Demi-diamètre apparent du Soleil vu de la Terre, en radians. */
+const SUN_ANGULAR_RADIUS = 0.00465
+/** Bien plus lumineux que tout le reste : c'est lui qui provoque l'éclat. */
+const SUN_DISK_LUMINANCE = 60
+const SUN_DISTANCE = 100
+
+/** Le Soleil visible dans le ciel ; la planète le cache quand il passe derrière. */
+function sunDisk() {
+  const disk = new Mesh(
+    new SphereGeometry(SUN_DISTANCE * SUN_ANGULAR_RADIUS, 32, 16),
+    new MeshBasicMaterial({
+      color: new Color(1, 0.96, 0.92).multiplyScalar(SUN_DISK_LUMINANCE),
+    }),
+  )
+  disk.position.set(...SUN_DIRECTION).setLength(SUN_DISTANCE)
+  return disk
+}
+
 /** Très exagéré, comme le relief, pour que les ombres se voient de l'orbite. */
 const CLOUD_RADIUS = 1.006
 
@@ -72,7 +91,7 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
 
   const sun = new DirectionalLight(0xffffff, SUN_INTENSITY)
   sun.position.set(...SUN_DIRECTION)
-  scene.add(sun, stars())
+  scene.add(sun, stars(), sunDisk())
 
   const textures = {
     map: texture(maps, maps.color, true),
