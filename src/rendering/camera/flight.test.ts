@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { flightDirection, flyStep, type Vec3 } from './flight.ts'
+import { easeVelocity, flightDirection, flyStep, type Vec3 } from './flight.ts'
 import type { ZoomRange } from './zoom.ts'
 
 const range: ZoomRange = { surfaceRadius: 1, minAltitude: 0.1, maxAltitude: 20 }
@@ -30,5 +30,17 @@ describe('vol libre', () => {
       position = flyStep(position, [0, 0, 1], 0.5, true, range)
     }
     expect(Math.hypot(...position)).toBeCloseTo(21, 6)
+  })
+})
+
+describe('inertie', () => {
+  it('démarre et s’arrête en douceur, sans dépendre du nombre d’images', () => {
+    let velocity: Vec3 = [0, 0, 0]
+    for (let i = 0; i < 18; i++) velocity = easeVelocity(velocity, [0, 0, -1], 1 / 180)
+    expect(velocity[2]).toBeCloseTo(easeVelocity([0, 0, 0], [0, 0, -1], 0.1)[2], 9)
+    expect(velocity[2]).toBeLessThan(0)
+    expect(velocity[2]).toBeGreaterThan(-1)
+    // Relâché : on ralentit puis on s'immobilise vraiment.
+    expect(easeVelocity(velocity, [0, 0, 0], 2)).toEqual([0, 0, 0])
   })
 })

@@ -23,6 +23,7 @@ interface Props {
 /** Charge la scène principale à la demande et rend compte de son état. */
 export function UniverseScene({ onStatus, recenter, flying, approach }: Props) {
   const quality = useSettings((state) => state.quality)
+  const sensitivity = useSettings((state) => state.sensitivity)
   const [available] = useState(() => {
     const supported = supportsWebGl()
     if (!supported) log.warn('WebGL 2 indisponible : scène désactivée.')
@@ -59,6 +60,7 @@ export function UniverseScene({ onStatus, recenter, flying, approach }: Props) {
             recenter={recenter}
             flying={flying}
             approach={approach}
+            sensitivity={sensitivity}
           />
         </Suspense>
       </OptionalScenery>

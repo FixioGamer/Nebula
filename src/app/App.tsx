@@ -42,6 +42,8 @@ function App() {
           version={APP_CONFIG.version}
           saveFailed={settings.saveFailed}
           onQualityChange={settings.setQuality}
+          sensitivity={settings.sensitivity}
+          onSensitivityChange={settings.setSensitivity}
           onClose={() => setSettingsHash(null)}
         />
       )}

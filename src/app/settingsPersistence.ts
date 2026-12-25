@@ -1,13 +1,22 @@
 import type { SaveStorage } from '../persistence/index.ts'
-import { toQualityLevel, type QualityLevel } from '../config/index.ts'
+import { toQualityLevel, toSensitivity, type QualityLevel } from '../config/index.ts'
 
 const ID = 'settings'
 
-export async function loadQuality(storage: SaveStorage): Promise<QualityLevel> {
-  const data = (await storage.load(ID))?.data as { quality?: unknown } | undefined
-  return toQualityLevel(data?.quality)
+export interface SavedSettings {
+  readonly quality: QualityLevel
+  readonly sensitivity: number
 }
 
-export async function saveQuality(storage: SaveStorage, quality: QualityLevel) {
-  await storage.save(ID, { quality })
+export async function loadSettings(storage: SaveStorage): Promise<SavedSettings> {
+  const data = (await storage.load(ID))?.data as
+    { quality?: unknown; sensitivity?: unknown } | undefined
+  return {
+    quality: toQualityLevel(data?.quality),
+    sensitivity: toSensitivity(data?.sensitivity),
+  }
+}
+
+export async function saveSettings(storage: SaveStorage, settings: SavedSettings) {
+  await storage.save(ID, { ...settings })
 }

@@ -12,9 +12,10 @@ interface Props {
   readonly recenter: number
   /** Chaque nouvelle valeur lance un voyage vers l'objet. */
   readonly approach: number
+  readonly sensitivity: number
 }
 
-export function OrbitCamera({ smooth, flying, recenter, approach }: Props) {
+export function OrbitCamera({ smooth, flying, recenter, approach, sensitivity }: Props) {
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
@@ -45,6 +46,10 @@ export function OrbitCamera({ smooth, flying, recenter, approach }: Props) {
   useEffect(() => {
     if (approach > 0) rig.current?.approach()
   }, [approach])
+
+  useEffect(() => {
+    rig.current?.setSensitivity(sensitivity)
+  }, [sensitivity, camera, canvas, smooth])
 
   // Le pas est borné : pas de saut au retour d'un onglet caché.
   useFrame((_, delta) => rig.current?.update(Math.min(delta, 0.1)))

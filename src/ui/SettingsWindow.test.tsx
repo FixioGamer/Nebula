@@ -21,6 +21,8 @@ describe('fenêtre des paramètres', () => {
     const onClose = vi.fn()
     render(
       <SettingsWindow
+        sensitivity={1}
+        onSensitivityChange={() => undefined}
         quality="high"
         version="1"
         saveFailed={false}

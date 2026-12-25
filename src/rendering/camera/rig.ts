@@ -9,11 +9,19 @@ import {
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createContinuousZoom } from './continuousZoom.ts'
-import { flightDirection, flyStep, isFlightKey } from './flight.ts'
+import {
+  easeVelocity,
+  flightDirection,
+  flyStep,
+  isFlightKey,
+  type Vec3,
+} from './flight.ts'
 import { orbitFromKey, zoomFromKey } from './orbit.ts'
 import { hitSphere, planTravel } from './travel.ts'
 import type { ZoomRange } from './zoom.ts'
 
+/** Part de l'élan d'orbite absorbée par seconde. */
+const ORBIT_BRAKE = 5
 /** Radians par point de souris, en vol. */
 const LOOK = 0.0035
 const PITCH_LIMIT = Math.PI / 2 - 0.02
@@ -37,6 +45,7 @@ export function createCameraRig(
   options: Options,
 ) {
   let flying = false
+  let sensitivity = 1
   const onChange = () => options.onChange?.()
 
   const orbit = new OrbitControls(camera, element)
@@ -46,6 +55,7 @@ export function createCameraRig(
   orbit.addEventListener('change', onChange)
   const zoom = createContinuousZoom(camera, orbit, element, {
     ...options,
+    sensitivity: () => sensitivity,
     active: () => !flying && !travel,
   })
 
@@ -57,6 +67,8 @@ export function createCameraRig(
 
   const pressed = new Set<string>()
   let boost = false
+  /** Vitesse de vol, dans le repère de la caméra. */
+  let velocity: Vec3 = [0, 0, 0]
   const look = new Euler(0, 0, 0, 'YXZ')
   const offset = new Vector3()
   const spherical = new Spherical()
@@ -146,6 +158,7 @@ export function createCameraRig(
     stopTravel()
     flying = next
     pressed.clear()
+    velocity = [0, 0, 0]
     orbit.enabled = !flying
     if (flying) {
       look.setFromQuaternion(camera.quaternion)
@@ -191,6 +204,7 @@ export function createCameraRig(
   // Une touche relâchée hors de la fenêtre ne serait jamais signalée.
   const release = () => {
     pressed.clear()
+    velocity = [0, 0, 0]
     boost = false
   }
 
@@ -202,8 +216,8 @@ export function createCameraRig(
   }
   const onPointerMove = (event: PointerEvent) => {
     if (!flying || drag?.id !== event.pointerId) return
-    look.y += (event.clientX - drag.x) * LOOK
-    look.x += (event.clientY - drag.y) * LOOK
+    look.y += (event.clientX - drag.x) * LOOK * sensitivity
+    look.x += (event.clientY - drag.y) * LOOK * sensitivity
     look.x = Math.min(PITCH_LIMIT, Math.max(-PITCH_LIMIT, look.x))
     drag = { id: drag.id, x: event.clientX, y: event.clientY }
     camera.quaternion.setFromEuler(look)
@@ -225,6 +239,10 @@ export function createCameraRig(
 
   return {
     setFlying,
+    setSensitivity(value: number) {
+      sensitivity = value
+      zoom.sync()
+    },
     /** Voyage vers ce qui se trouve sous la caméra, à la hauteur d'observation. */
     approach() {
       travelTo(camera.position.clone(), ARRIVAL * options.surfaceRadius)
@@ -240,12 +258,16 @@ export function createCameraRig(
       }
       if (!flying) {
         zoom.update(seconds)
-        if (options.smooth) orbit.update()
+        if (!options.smooth) return
+        // Même inertie à 60 ou 180 images par seconde.
+        orbit.dampingFactor = 1 - Math.exp(-ORBIT_BRAKE * seconds)
+        orbit.update()
         return
       }
-      const direction = flightDirection(pressed)
-      if (!direction) return
-      offset.set(...direction).applyQuaternion(camera.quaternion)
+      const wanted = flightDirection(pressed) ?? [0, 0, 0]
+      velocity = options.smooth ? easeVelocity(velocity, wanted, seconds) : wanted
+      if (Math.hypot(...velocity) === 0) return
+      offset.set(...velocity).applyQuaternion(camera.quaternion)
       const next = flyStep(
         camera.position.toArray(),
         offset.toArray(),

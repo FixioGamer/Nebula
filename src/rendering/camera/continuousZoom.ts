@@ -15,6 +15,8 @@ interface Options extends ZoomRange {
   readonly onChange?: () => void
   /** Faux quand un autre mode pilote la caméra. */
   readonly active: () => boolean
+  /** Multiplie la vitesse de rotation à la souris. */
+  readonly sensitivity: () => number
 }
 
 /**
@@ -41,7 +43,8 @@ export function createContinuousZoom(
     camera.near = Math.min(initialNear, altitude * 0.3)
     camera.updateProjectionMatrix()
     // Près de la surface, le même geste doit parcourir moins de terrain.
-    controls.rotateSpeed = Math.min(1, altitude / (options.surfaceRadius * 2))
+    controls.rotateSpeed =
+      Math.min(1, altitude / (options.surfaceRadius * 2)) * options.sensitivity()
   }
 
   const zoomBy = (factor: number) => {

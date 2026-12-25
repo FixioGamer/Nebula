@@ -120,6 +120,7 @@ interface Props {
   readonly recenter: number
   readonly flying: boolean
   readonly approach: number
+  readonly sensitivity: number
 }
 
 /** La scène 3D d'un univers : le socle du moteur graphique. */
@@ -130,6 +131,7 @@ export default function MainScene({
   recenter,
   flying,
   approach,
+  sensitivity,
 }: Props) {
   const moving = !useSyncExternalStore(
     subscribeMotion,
@@ -167,6 +169,7 @@ export default function MainScene({
         flying={flying}
         recenter={recenter}
         approach={approach}
+        sensitivity={sensitivity}
       />
       <FirstFrame onReady={onReady} />
     </Canvas>

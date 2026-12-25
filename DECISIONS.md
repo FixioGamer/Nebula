@@ -159,3 +159,7 @@ Orbite et vol libre sont réunis dans src/rendering/camera/rig.ts, partagé par 
 ## Approche d'une cible (étape 044)
 
 Trajet en angles autour de l'objet (jamais à travers), hauteur interpolée en proportion, 1 à 4 secondes, arrivée immédiate si le système demande moins d'animations. Tout geste l'interrompt. La visée est calculée sur une sphère, sans tenir compte du relief. La planète d'essai continue de tourner pendant et après le trajet. La validation de 043 est le « Continue » du porteur du projet.
+
+## Inertie et confort (étape 045)
+
+L'élan de l'orbite dépend désormais du temps et non du nombre d'images : à 180 images par seconde il s'arrêtait trois fois plus vite qu'à 60. Le vol accélère et freine progressivement. Aucune inertie si le système demande moins d'animations. La sensibilité (40 à 200 %) s'applique à la souris, pas au clavier. Le ressenti n'a pas pu être jugé dans l'atelier, sans carte graphique. La validation de 044 est le « Continue » du porteur du projet.

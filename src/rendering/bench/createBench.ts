@@ -38,6 +38,7 @@ export interface Bench {
   setShadows(enabled: boolean): void
   setBloom(enabled: boolean): void
   setFlying(flying: boolean): void
+  setSensitivity(sensitivity: number): void
   /** Voyage jusqu'au-dessus de la région vue. */
   approach(): void
   setAdaptive(enabled: boolean): void
@@ -134,6 +135,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     setShadows: (enabled) => planet.setShadows(enabled),
     setBloom: (enabled) => (bloomEnabled = enabled),
     setFlying: (flying) => rig.setFlying(flying),
+    setSensitivity: (sensitivity) => rig.setSensitivity(sensitivity),
     approach: () => rig.approach(),
     setAdaptive(enabled) {
       adaptive = enabled

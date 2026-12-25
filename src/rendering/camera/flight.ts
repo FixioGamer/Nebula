@@ -12,6 +12,10 @@ export type Vec3 = readonly [number, number, number]
 const SPEED = 0.8
 const BOOST = 4
 
+/** Vivacité du départ et de l'arrêt (plus grand : plus sec). */
+const ACCELERATE = 6
+const BRAKE = 9
+
 /** Axes de la caméra : droite, haut, arrière (comme three.js). */
 const KEYS: Readonly<Record<string, Vec3>> = {
   KeyW: [0, 0, -1],
@@ -45,7 +49,7 @@ export function flightDirection(pressed: Iterable<string>): Vec3 | null {
 }
 
 /**
- * Nouvelle position après `seconds`, direction donnée dans le repère du monde.
+ * Nouvelle position après `seconds`, vitesse donnée dans le repère du monde.
  * On ne traverse pas l'objet à l'origine (on glisse dessus) et on ne s'éloigne
  * pas au-delà de la limite.
  */
@@ -69,4 +73,19 @@ export function flyStep(
   if (distance === 0) return position
   const scale = kept / distance
   return [x * scale, y * scale, z * scale]
+}
+
+/**
+ * Vitesse rapprochée de celle voulue après `seconds`. Les vitesses sont des
+ * fractions de la vitesse maximale ; presque nulle devient exactement nulle.
+ */
+export function easeVelocity(current: Vec3, wanted: Vec3, seconds: number): Vec3 {
+  const rate = Math.hypot(...wanted) > 0 ? ACCELERATE : BRAKE
+  const kept = Math.exp(-rate * seconds)
+  const next: Vec3 = [
+    wanted[0] + (current[0] - wanted[0]) * kept,
+    wanted[1] + (current[1] - wanted[1]) * kept,
+    wanted[2] + (current[2] - wanted[2]) * kept,
+  ]
+  return Math.hypot(...wanted) === 0 && Math.hypot(...next) < 0.01 ? [0, 0, 0] : next
 }
