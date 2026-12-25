@@ -60,9 +60,18 @@ test('la suppression demande confirmation et reste après rechargement', async (
 })
 
 test('le banc d’essai affiche la planète et change de rendu', async ({ page }) => {
+  // Un shader qui ne compile pas se signale par une erreur dans la console.
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
   await page.goto('/#/banc')
   const measures = page.getByRole('region', { name: 'Mesures' })
   await expect(measures.getByText(/WebG/)).toBeVisible({ timeout: 45_000 })
   await page.getByLabel('Rendu des couleurs').selectOption('agx')
   await expect(page.getByLabel('Rendu des couleurs')).toHaveValue('agx')
+  // Laisser le temps de dessiner quelques images avec tous les matériaux.
+  await page.waitForTimeout(3000)
+  expect(errors).toEqual([])
 })

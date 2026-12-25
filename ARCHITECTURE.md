@@ -68,3 +68,7 @@ createRenderer et applyLook (src/rendering/pipeline) sont utilisés par la scèn
 ## Exposition
 
 `rendering/pipeline/exposure.ts` calcule l'exposition (fonctions pures, testées) ; `lightMeter.ts` relit une petite image HDR de la scène. Le rendu vers une cible ne reçoit ni courbe ni exposition : la mesure reste linéaire.
+
+## Shaders
+
+`rendering/shaders/` : voir son README.md.

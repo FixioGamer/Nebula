@@ -8,7 +8,7 @@ import {
   createRenderer,
   type CameraLook,
 } from '../pipeline/renderer.ts'
-import { createTslAtmosphere } from './atmosphereTsl.ts'
+import { createAtmosphereMaterial } from '../shaders/atmosphere.ts'
 import type { PlanetMaps } from './planetMaps.ts'
 import { createPlanetScene } from './planetScene.ts'
 
@@ -38,7 +38,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   let adapted = 0
   let stops = 0
   const meter = createLightMeter(renderer)
-  const planet = createPlanetScene(options.maps, createTslAtmosphere(options.steps))
+  const planet = createPlanetScene(options.maps, createAtmosphereMaterial(options.steps))
   const canvas = renderer.domElement
   const { container } = options
   canvas.className = 'fade-in'

@@ -20,7 +20,7 @@ import {
   type Material,
 } from 'three'
 import { createNoise } from '../../simulation/index.ts'
-import { ATMOSPHERE, SUN_DIRECTION, SUN_INTENSITY } from './atmosphereModel.ts'
+import { ATMOSPHERE, SUN_DIRECTION, SUN_INTENSITY } from '../shaders/atmosphereModel.ts'
 import type { PlanetMaps } from './planetMaps.ts'
 
 function texture(maps: PlanetMaps, data: Uint8Array<ArrayBuffer>, srgb = false) {

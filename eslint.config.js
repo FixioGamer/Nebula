@@ -61,6 +61,21 @@ export default defineConfig([
     },
   },
   {
+    // Les shaders TSL sont regroupés dans rendering/shaders.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/rendering/shaders/**', 'src/simulation/**'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'three/tsl', message: 'Écrire le shader dans rendering/shaders.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Le moteur reste autonome et déterministe.
     files: ['src/simulation/**/*.ts'],
     ignores: ['**/*.test.ts'],

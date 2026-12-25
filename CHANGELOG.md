@@ -38,3 +38,4 @@
 - Étape 033 : chaîne de rendu HDR commune, choix de la courbe de couleurs, scène d'univers passée au moteur récent.
 - Étape 034 : exposition automatique du banc d'essai, avec correction manuelle.
 - Étape 035 : matières de la planète d'essai (réflectance, rugosité, micro-relief).
+- Étape 036 : shaders regroupés dans src/rendering/shaders, règle ESLint, test des erreurs de compilation.

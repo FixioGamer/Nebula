@@ -5,11 +5,11 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-035 — Matériaux PBR : livrée le 2026-12-25, à vérifier sur la machine cible.
+036 — Organisation des shaders : terminée le 2026-12-25 (rangement, image inchangée).
 
 ## Avancement
 
-16 étapes terminées, 11 partielles (dont 035), 413 à faire, sur 440 (détail dans MASTER_ROADMAP.md).
+18 étapes terminées, 10 partielles, 412 à faire, sur 440 (détail dans MASTER_ROADMAP.md).
 
 ## Fonctionnalités opérationnelles
 
@@ -51,4 +51,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Après vérification et validation de 035 : 036 (organisation des shaders). Ordre des numéros.
+Après validation de 036 : 037 (ombres). Ordre des numéros.

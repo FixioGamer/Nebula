@@ -121,3 +121,7 @@ La lumière est mesurée cinq fois par seconde sur une image HDR de 64 x 36 pixe
 ## Matières de la surface (étape 035)
 
 src/rendering/bench/planetMaterials.ts : la réflectance de face vient de l'indice de réfraction (eau 1,333, soit 2 % ; roche 1,5, soit 4 %), portée par une texture de couleur spéculaire sur un matériau physique. La rugosité et le micro-relief sont des réglages à l'œil, pas des mesures. La rugosité de l'eau varie avec un bruit qui imite le vent.
+
+## Organisation des shaders (étape 036)
+
+Tout nouveau shader est en TSL, dans src/rendering/shaders (imposé par ESLint). Le test de bout en bout du banc échoue sur toute erreur de la console : vérifié avec un shader volontairement cassé, en WebGL 2 seulement (l'atelier et GitHub n'ont pas WebGPU). La validation de 035 est le « Continue » du porteur du projet, sans capture depuis sa machine.

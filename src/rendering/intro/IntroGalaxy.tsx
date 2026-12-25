@@ -14,6 +14,7 @@ import {
   type GalaxyData,
   type PointCloud,
 } from './galaxyData.ts'
+import { galaxyFragmentShader, galaxyVertexShader } from '../shaders/galaxyGlsl.ts'
 
 const STAR_COUNTS: Record<QualityLevel, number> = {
   low: 30_000,
@@ -27,35 +28,6 @@ const TURN_DURATION = 100
 
 /** Position moyenne de la caméra, et durée de son approche à l'ouverture. */
 const CAMERA = { distance: 11.2, elevation: 0.7, arrival: 3 }
-
-const vertexShader = /* glsl */ `
-  attribute float aSize;
-  attribute vec3 aColor;
-  uniform float uScale;
-  varying vec3 vColor;
-
-  void main() {
-    vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_Position = projectionMatrix * viewPosition;
-    float size = aSize * uScale / -viewPosition.z;
-    gl_PointSize = max(size, 1.0);
-    // Sous un pixel, on baisse l'éclat pour éviter le scintillement.
-    vColor = aColor * min(size, 1.0);
-  }
-`
-
-const fragmentShader = /* glsl */ `
-  uniform float uOpacity;
-  uniform float uSoftness;
-  varying vec3 vColor;
-
-  void main() {
-    float d = length(gl_PointCoord - 0.5) * 2.0;
-    if (d > 1.0) discard;
-    float alpha = pow(1.0 - d, uSoftness) * uOpacity;
-    gl_FragColor = vec4(vColor, alpha);
-  }
-`
 
 interface CloudProps {
   readonly cloud: PointCloud
@@ -100,8 +72,8 @@ function Cloud({
       <shaderMaterial
         ref={material}
         uniforms={uniforms}
-        vertexShader={vertexShader}
-        fragmentShader={fragmentShader}
+        vertexShader={galaxyVertexShader}
+        fragmentShader={galaxyFragmentShader}
         blending={blending}
         transparent
         depthTest={false}
