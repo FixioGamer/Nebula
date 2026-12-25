@@ -1,5 +1,6 @@
 import { Vector2 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { createContinuousZoom } from '../camera/continuousZoom.ts'
 import { adaptStops, stopsToExposure } from '../pipeline/exposure.ts'
 import { createGpuTime } from '../pipeline/gpuTime.ts'
 import { createLightMeter } from '../pipeline/lightMeter.ts'
@@ -65,8 +66,13 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   const controls = new OrbitControls(planet.camera, canvas)
   controls.enablePan = false
   controls.enableDamping = true
-  controls.minDistance = 1.15
-  controls.maxDistance = 8
+  // Plus près, les textures deviennent floues : le relief détaillé viendra ensuite.
+  const zoom = createContinuousZoom(planet.camera, controls, canvas, {
+    surfaceRadius: 1,
+    minAltitude: 0.15,
+    maxAltitude: 30,
+    smooth: options.moving,
+  })
 
   const size = new Vector2()
   let disposed = false
@@ -90,7 +96,8 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     const elapsed = previous === null ? 0 : (time - previous) / 1000
     previous = time
     // La rotation ralentit près du sol pour rester maîtrisable.
-    controls.rotateSpeed = Math.min(1, (planet.camera.position.length() - 1) / 2)
+    // Borné : une image lente ne doit pas figer l'approche.
+    zoom.update(Math.min(elapsed, 0.5))
     controls.update()
     if (look.automatic) {
       meter.update(planet.scene, planet.camera, time)
@@ -149,6 +156,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       if (disposed) return
       disposed = true
       cancelAnimationFrame(frame)
+      zoom.dispose()
       controls.dispose()
       meter.dispose()
       bloom.dispose()

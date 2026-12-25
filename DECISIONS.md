@@ -145,3 +145,9 @@ La qualité choisie fixe les réglages de départ (textures, atmosphère, ombres
 ## Caméra orbitale (étape 041)
 
 OrbitControls de three.js pour la souris et le tactile ; clavier écrit à part (flèches, + et −), actif seulement quand aucun contrôle n'a le focus. Distance limitée de 2,5 à 40, pas de déplacement latéral. Zoom continu, vol libre et approche d'une cible relèvent des étapes 042 à 044. La validation de 040 est le « Continue » du porteur du projet, sans capture depuis sa machine.
+
+## Zoom continu (étape 042)
+
+Le zoom agit sur l'altitude, en proportion, avec un glissement ; la vitesse de rotation à la souris et le plan proche suivent l'altitude. Il remplace le zoom d'OrbitControls (molette, pincement réécrit, non essayé sur écran tactile). Approche limitée à 0,15 rayon au-dessus de la planète d'essai : plus près, les textures de 2048 points sont floues. Recul limité pour rester à l'intérieur de la sphère d'étoiles.
+
+Capture du porteur du projet le 2026-12-25 (RTX 4060, WebGPU) : 178 images par seconde, 2,48 ms par image, ombres et éclat actifs. Elle confirme l'exécution WebGPU ; l'aspect de chaque effet séparément n'a pas été comparé.

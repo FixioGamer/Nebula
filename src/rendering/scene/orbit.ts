@@ -11,18 +11,24 @@ export interface Orbit {
   readonly theta: number
 }
 
-export const MIN_DISTANCE = 2.5
-export const MAX_DISTANCE = 40
+/** Zoom autour de l'objet témoin, de tout près à très loin. */
+export const UNIVERSE_ZOOM = { surfaceRadius: 1.1, minAltitude: 0.15, maxAltitude: 40 }
 
 const TURN = Math.PI / 36
-const ZOOM = 1.12
+const ZOOM = 1.25
 /** On s'arrête juste avant les pôles, où la vue basculerait. */
 const POLE = 0.05
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value))
 
-/** Position après une touche, ou null si la touche ne commande pas la caméra. */
+/** Facteur d'altitude d'une touche de zoom, ou null. */
+export function zoomFromKey(key: string): number | null {
+  if (key === '+' || key === '=') return 1 / ZOOM
+  return key === '-' ? ZOOM : null
+}
+
+/** Position après une flèche, ou null si la touche ne commande pas la caméra. */
 export function orbitFromKey(orbit: Orbit, key: string): Orbit | null {
   const { radius, phi, theta } = orbit
   const turned = (dTheta: number, dPhi: number) => ({
@@ -30,12 +36,6 @@ export function orbitFromKey(orbit: Orbit, key: string): Orbit | null {
     theta: theta + dTheta,
     phi: clamp(phi + dPhi, POLE, Math.PI - POLE),
   })
-  const zoomed = (factor: number) => ({
-    phi,
-    theta,
-    radius: clamp(radius * factor, MIN_DISTANCE, MAX_DISTANCE),
-  })
-
   switch (key) {
     case 'ArrowLeft':
       return turned(-TURN, 0)
@@ -45,11 +45,6 @@ export function orbitFromKey(orbit: Orbit, key: string): Orbit | null {
       return turned(0, -TURN)
     case 'ArrowDown':
       return turned(0, TURN)
-    case '+':
-    case '=':
-      return zoomed(1 / ZOOM)
-    case '-':
-      return zoomed(ZOOM)
     default:
       return null
   }

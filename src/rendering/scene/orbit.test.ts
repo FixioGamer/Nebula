@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_DISTANCE, MIN_DISTANCE, orbitFromKey, type Orbit } from './orbit.ts'
+import { orbitFromKey, zoomFromKey, type Orbit } from './orbit.ts'
 
 const start: Orbit = { radius: 10, phi: 1, theta: 0 }
 
@@ -13,18 +13,17 @@ describe('caméra au clavier', () => {
   it('tourne avec les flèches et zoome avec plus et moins', () => {
     expect(orbitFromKey(start, 'ArrowRight')!.theta).toBeGreaterThan(0)
     expect(orbitFromKey(start, 'ArrowUp')!.phi).toBeLessThan(1)
-    expect(orbitFromKey(start, '+')!.radius).toBeLessThan(10)
-    expect(orbitFromKey(start, '-')!.radius).toBeGreaterThan(10)
+    expect(zoomFromKey('+')).toBeLessThan(1)
+    expect(zoomFromKey('-')).toBeGreaterThan(1)
   })
 
-  it('ne passe ni les pôles ni les distances limites', () => {
+  it('ne passe pas les pôles', () => {
     expect(repeat('ArrowUp', 100).phi).toBeGreaterThan(0)
     expect(repeat('ArrowDown', 100).phi).toBeLessThan(Math.PI)
-    expect(repeat('+', 100).radius).toBe(MIN_DISTANCE)
-    expect(repeat('-', 100).radius).toBe(MAX_DISTANCE)
   })
 
   it('ignore les autres touches', () => {
     expect(orbitFromKey(start, 'a')).toBeNull()
+    expect(zoomFromKey('a')).toBeNull()
   })
 })
