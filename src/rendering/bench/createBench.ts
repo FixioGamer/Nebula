@@ -1,4 +1,5 @@
 import { Vector2 } from 'three'
+import type { CameraPreferences } from '../../config/index.ts'
 import { createCameraRig } from '../camera/rig.ts'
 import { adaptStops, stopsToExposure } from '../pipeline/exposure.ts'
 import { createGpuTime } from '../pipeline/gpuTime.ts'
@@ -38,7 +39,7 @@ export interface Bench {
   setShadows(enabled: boolean): void
   setBloom(enabled: boolean): void
   setFlying(flying: boolean): void
-  setSensitivity(sensitivity: number): void
+  setPreferences(preferences: CameraPreferences): void
   /** Voyage jusqu'au-dessus de la région vue. */
   approach(): void
   setAdaptive(enabled: boolean): void
@@ -135,7 +136,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     setShadows: (enabled) => planet.setShadows(enabled),
     setBloom: (enabled) => (bloomEnabled = enabled),
     setFlying: (flying) => rig.setFlying(flying),
-    setSensitivity: (sensitivity) => rig.setSensitivity(sensitivity),
+    setPreferences: (preferences) => rig.setPreferences(preferences),
     approach: () => rig.approach(),
     setAdaptive(enabled) {
       adaptive = enabled

@@ -44,6 +44,8 @@ function App() {
           onQualityChange={settings.setQuality}
           sensitivity={settings.sensitivity}
           onSensitivityChange={settings.setSensitivity}
+          fieldOfView={settings.fieldOfView}
+          onFieldOfViewChange={settings.setFieldOfView}
           onClose={() => setSettingsHash(null)}
         />
       )}

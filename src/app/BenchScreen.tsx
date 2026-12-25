@@ -69,7 +69,8 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
   const [flying, setFlying] = useState(false)
   const flyingRef = useRef(flying)
   const sensitivity = useSettings((state) => state.sensitivity)
-  const sensitivityRef = useRef(sensitivity)
+  const fieldOfView = useSettings((state) => state.fieldOfView)
+  const viewRef = useRef({ sensitivity, fieldOfView })
   const shadowsRef = useRef(shadows)
   const [bloom, setBloom] = useState(preset.bloom)
   const bloomRef = useRef(bloom)
@@ -109,9 +110,9 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
   }, [flying])
 
   useEffect(() => {
-    sensitivityRef.current = sensitivity
-    bench.current?.setSensitivity(sensitivity)
-  }, [sensitivity])
+    viewRef.current = { sensitivity, fieldOfView }
+    bench.current?.setPreferences(viewRef.current)
+  }, [sensitivity, fieldOfView])
 
   useEffect(() => {
     const element = container.current
@@ -159,7 +160,7 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
         value.setBloom(bloomRef.current)
         value.setAdaptive(adaptiveRef.current)
         value.setFlying(flyingRef.current)
-        value.setSensitivity(sensitivityRef.current)
+        value.setPreferences(viewRef.current)
       })
       .catch((error: unknown) => {
         log.error('Moteur de rendu non démarré', error)

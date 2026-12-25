@@ -1,6 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import type { PerspectiveCamera } from 'three'
+import type { CameraPreferences } from '../../config/index.ts'
 import { UNIVERSE_ZOOM } from '../camera/orbit.ts'
 import { createCameraRig, type CameraRig } from '../camera/rig.ts'
 
@@ -12,10 +13,10 @@ interface Props {
   readonly recenter: number
   /** Chaque nouvelle valeur lance un voyage vers l'objet. */
   readonly approach: number
-  readonly sensitivity: number
+  readonly view: CameraPreferences
 }
 
-export function OrbitCamera({ smooth, flying, recenter, approach, sensitivity }: Props) {
+export function OrbitCamera({ smooth, flying, recenter, approach, view }: Props) {
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
@@ -48,8 +49,8 @@ export function OrbitCamera({ smooth, flying, recenter, approach, sensitivity }:
   }, [approach])
 
   useEffect(() => {
-    rig.current?.setSensitivity(sensitivity)
-  }, [sensitivity, camera, canvas, smooth])
+    rig.current?.setPreferences(view)
+  }, [view, camera, canvas, smooth])
 
   // Le pas est borné : pas de saut au retour d'un onglet caché.
   useFrame((_, delta) => rig.current?.update(Math.min(delta, 0.1)))

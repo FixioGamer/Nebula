@@ -48,3 +48,4 @@
 - Étape 043 : vol libre dans la scène d'univers et le banc ; commandes de caméra réunies.
 - Étape 044 : voyage automatique vers l'objet ou le point double-cliqué.
 - Étape 045 : inertie en orbite et en vol, sensibilité de la souris réglable et enregistrée.
+- Étape 046 : champ de vision réglable (28 à 70°, 40° par défaut), élargi sur les fenêtres en hauteur, enregistré.

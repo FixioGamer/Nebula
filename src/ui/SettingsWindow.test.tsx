@@ -23,6 +23,8 @@ describe('fenêtre des paramètres', () => {
       <SettingsWindow
         sensitivity={1}
         onSensitivityChange={() => undefined}
+        fieldOfView={40}
+        onFieldOfViewChange={() => undefined}
         quality="high"
         version="1"
         saveFailed={false}

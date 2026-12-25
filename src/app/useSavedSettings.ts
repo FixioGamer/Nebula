@@ -10,6 +10,7 @@ const log = logging.logger('settings')
 export function useSavedSettings() {
   const quality = useSettings((state) => state.quality)
   const sensitivity = useSettings((state) => state.sensitivity)
+  const fieldOfView = useSettings((state) => state.fieldOfView)
   const [ready, setReady] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
 
@@ -18,14 +19,15 @@ export function useSavedSettings() {
       .then((saved) => {
         settingsStore.getState().setQuality(saved.quality)
         settingsStore.getState().setSensitivity(saved.sensitivity)
+        settingsStore.getState().setFieldOfView(saved.fieldOfView)
       })
       .catch((error: unknown) => log.warn('Réglages illisibles', error))
       .finally(() => setReady(true))
   }, [])
 
   const save = useCallback(() => {
-    const { quality, sensitivity } = settingsStore.getState()
-    saveSettings(storage, { quality, sensitivity }).then(
+    const { quality, sensitivity, fieldOfView } = settingsStore.getState()
+    saveSettings(storage, { quality, sensitivity, fieldOfView }).then(
       () => setSaveFailed(false),
       (error: unknown) => {
         log.error('Réglages non enregistrés', error)
@@ -50,5 +52,22 @@ export function useSavedSettings() {
     [save],
   )
 
-  return { quality, sensitivity, ready, saveFailed, setQuality, setSensitivity }
+  const setFieldOfView = useCallback(
+    (next: number) => {
+      settingsStore.getState().setFieldOfView(next)
+      save()
+    },
+    [save],
+  )
+
+  return {
+    quality,
+    sensitivity,
+    fieldOfView,
+    ready,
+    saveFailed,
+    setQuality,
+    setSensitivity,
+    setFieldOfView,
+  }
 }

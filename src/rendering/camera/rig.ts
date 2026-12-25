@@ -16,9 +16,11 @@ import {
   isFlightKey,
   type Vec3,
 } from './flight.ts'
+import { verticalFov } from './fov.ts'
 import { orbitFromKey, zoomFromKey } from './orbit.ts'
 import { hitSphere, planTravel } from './travel.ts'
 import type { ZoomRange } from './zoom.ts'
+import type { CameraPreferences } from '../../config/index.ts'
 
 /** Part de l'élan d'orbite absorbée par seconde. */
 const ORBIT_BRAKE = 5
@@ -46,6 +48,7 @@ export function createCameraRig(
 ) {
   let flying = false
   let sensitivity = 1
+  let chosenFov = camera.fov
   const onChange = () => options.onChange?.()
 
   const orbit = new OrbitControls(camera, element)
@@ -153,6 +156,15 @@ export function createCameraRig(
     travelTo(new Vector3(...hit), height)
   }
 
+  /** L'angle dépend du choix et de la forme de la fenêtre, qui peut changer. */
+  const fitFov = () => {
+    const fov = verticalFov(chosenFov, camera.aspect)
+    if (Math.abs(fov - camera.fov) < 0.01) return
+    camera.fov = fov
+    camera.updateProjectionMatrix()
+    onChange()
+  }
+
   const setFlying = (next: boolean) => {
     if (next === flying) return
     stopTravel()
@@ -239,9 +251,11 @@ export function createCameraRig(
 
   return {
     setFlying,
-    setSensitivity(value: number) {
-      sensitivity = value
+    setPreferences(preferences: CameraPreferences) {
+      sensitivity = preferences.sensitivity
+      chosenFov = preferences.fieldOfView
       zoom.sync()
+      fitFov()
     },
     /** Voyage vers ce qui se trouve sous la caméra, à la hauteur d'observation. */
     approach() {
@@ -249,6 +263,7 @@ export function createCameraRig(
     },
     /** À appeler à chaque image, avec le temps écoulé. */
     update(seconds: number) {
+      fitFov()
       if (travel) {
         travel.elapsed += seconds
         const t = travel.elapsed / travel.plan.seconds

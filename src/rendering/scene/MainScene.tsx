@@ -10,6 +10,7 @@ import {
 import {
   DEFAULT_TONE_MAPPING,
   GRAPHICS_PRESETS,
+  type CameraPreferences,
   type QualityLevel,
 } from '../../config/index.ts'
 import { generateBackdrop } from '../intro/galaxyData.ts'
@@ -120,7 +121,7 @@ interface Props {
   readonly recenter: number
   readonly flying: boolean
   readonly approach: number
-  readonly sensitivity: number
+  readonly view: CameraPreferences
 }
 
 /** La scène 3D d'un univers : le socle du moteur graphique. */
@@ -131,7 +132,7 @@ export default function MainScene({
   recenter,
   flying,
   approach,
-  sensitivity,
+  view,
 }: Props) {
   const moving = !useSyncExternalStore(
     subscribeMotion,
@@ -142,7 +143,7 @@ export default function MainScene({
   return (
     <Canvas
       className="fade-in"
-      camera={{ position: [0, 5.5, 13], fov: 45, near: 0.1, far: 500 }}
+      camera={{ position: [0, 5.5, 13], fov: 40, near: 0.1, far: 500 }}
       dpr={[1, settings.maxPixelRatio]}
       gl={async ({ canvas }) => {
         const renderer = await createRenderer({
@@ -169,7 +170,7 @@ export default function MainScene({
         flying={flying}
         recenter={recenter}
         approach={approach}
-        sensitivity={sensitivity}
+        view={view}
       />
       <FirstFrame onReady={onReady} />
     </Canvas>

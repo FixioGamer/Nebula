@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { useSettings } from '../state/index.ts'
 import { logging } from './logging.ts'
 import { OptionalScenery } from './scenery.tsx'
@@ -24,6 +24,8 @@ interface Props {
 export function UniverseScene({ onStatus, recenter, flying, approach }: Props) {
   const quality = useSettings((state) => state.quality)
   const sensitivity = useSettings((state) => state.sensitivity)
+  const fieldOfView = useSettings((state) => state.fieldOfView)
+  const view = useMemo(() => ({ sensitivity, fieldOfView }), [sensitivity, fieldOfView])
   const [available] = useState(() => {
     const supported = supportsWebGl()
     if (!supported) log.warn('WebGL 2 indisponible : scène désactivée.')
@@ -60,7 +62,7 @@ export function UniverseScene({ onStatus, recenter, flying, approach }: Props) {
             recenter={recenter}
             flying={flying}
             approach={approach}
-            sensitivity={sensitivity}
+            view={view}
           />
         </Suspense>
       </OptionalScenery>

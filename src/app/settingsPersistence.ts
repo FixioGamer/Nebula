@@ -1,19 +1,25 @@
 import type { SaveStorage } from '../persistence/index.ts'
-import { toQualityLevel, toSensitivity, type QualityLevel } from '../config/index.ts'
+import {
+  toFieldOfView,
+  toQualityLevel,
+  toSensitivity,
+  type CameraPreferences,
+  type QualityLevel,
+} from '../config/index.ts'
 
 const ID = 'settings'
 
-export interface SavedSettings {
+export interface SavedSettings extends CameraPreferences {
   readonly quality: QualityLevel
-  readonly sensitivity: number
 }
 
 export async function loadSettings(storage: SaveStorage): Promise<SavedSettings> {
   const data = (await storage.load(ID))?.data as
-    { quality?: unknown; sensitivity?: unknown } | undefined
+    { quality?: unknown; sensitivity?: unknown; fieldOfView?: unknown } | undefined
   return {
     quality: toQualityLevel(data?.quality),
     sensitivity: toSensitivity(data?.sensitivity),
+    fieldOfView: toFieldOfView(data?.fieldOfView),
   }
 }
 

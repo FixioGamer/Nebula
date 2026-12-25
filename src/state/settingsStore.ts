@@ -2,6 +2,8 @@ import { useStore } from 'zustand'
 import { createStore } from 'zustand/vanilla'
 import {
   DEFAULT_QUALITY,
+  FIELD_OF_VIEW,
+  toFieldOfView,
   SENSITIVITY,
   toQualityLevel,
   toSensitivity,
@@ -13,6 +15,8 @@ export interface SettingsState {
   setQuality: (quality: unknown) => void
   readonly sensitivity: number
   setSensitivity: (sensitivity: unknown) => void
+  readonly fieldOfView: number
+  setFieldOfView: (fieldOfView: unknown) => void
 }
 
 /** Fabrique un store isolé, utile pour les tests. */
@@ -22,6 +26,8 @@ export function createSettingsStore() {
     setQuality: (quality) => set({ quality: toQualityLevel(quality) }),
     sensitivity: SENSITIVITY.default,
     setSensitivity: (value) => set({ sensitivity: toSensitivity(value) }),
+    fieldOfView: FIELD_OF_VIEW.default,
+    setFieldOfView: (value) => set({ fieldOfView: toFieldOfView(value) }),
   }))
 }
 

@@ -86,7 +86,7 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
   const scene = new Scene()
   // Fond opaque : sur un fond transparent, le halo disparaît avec le moteur récent.
   scene.background = new Color(0x000000)
-  const camera = new PerspectiveCamera(35, 1, 0.01, 200)
+  const camera = new PerspectiveCamera(40, 1, 0.01, 200)
   camera.position.set(0.5, 0.6, 3.7)
 
   const sun = new DirectionalLight(0xffffff, SUN_INTENSITY)

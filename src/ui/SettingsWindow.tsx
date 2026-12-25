@@ -1,4 +1,9 @@
-import { QUALITY_LEVELS, SENSITIVITY, type QualityLevel } from '../config/index.ts'
+import {
+  FIELD_OF_VIEW,
+  QUALITY_LEVELS,
+  SENSITIVITY,
+  type QualityLevel,
+} from '../config/index.ts'
 import { Panel } from './Panel.tsx'
 import { Window } from './Window.tsx'
 
@@ -16,6 +21,8 @@ interface Props {
   readonly onQualityChange: (quality: QualityLevel) => void
   readonly sensitivity: number
   readonly onSensitivityChange: (sensitivity: number) => void
+  readonly fieldOfView: number
+  readonly onFieldOfViewChange: (fieldOfView: number) => void
   readonly onClose: () => void
 }
 
@@ -26,6 +33,8 @@ export function SettingsWindow({
   onQualityChange,
   sensitivity,
   onSensitivityChange,
+  fieldOfView,
+  onFieldOfViewChange,
   onClose,
 }: Props) {
   return (
@@ -64,6 +73,17 @@ export function SettingsWindow({
           value={sensitivity}
           onChange={(event) => onSensitivityChange(Number(event.target.value))}
         />
+        <label htmlFor="fov">Champ de vision : {fieldOfView}°</label>
+        <input
+          id="fov"
+          type="range"
+          min={FIELD_OF_VIEW.min}
+          max={FIELD_OF_VIEW.max}
+          step={FIELD_OF_VIEW.step}
+          value={fieldOfView}
+          onChange={(event) => onFieldOfViewChange(Number(event.target.value))}
+        />
+        <p className="muted">40° est proche de la vision. Plus large : on voit plus.</p>
       </Panel>
       <Panel title="À propos">
         <p>Version {version}</p>
