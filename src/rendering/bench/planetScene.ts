@@ -7,6 +7,7 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   Mesh,
+  MeshPhysicalMaterial,
   MeshStandardMaterial,
   ObjectSpaceNormalMap,
   PerspectiveCamera,
@@ -72,15 +73,18 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
     map: texture(maps, maps.color, true),
     normalMap: texture(maps, maps.normal),
     roughnessMap: texture(maps, maps.roughness),
+    specularColorMap: texture(maps, maps.specular),
     clouds: texture(maps, maps.clouds, true),
   }
   const surface = new Mesh(
     new SphereGeometry(1, 256, 128),
-    new MeshStandardMaterial({
+    // Matériau « physique » : la réflectance de face change avec la matière.
+    new MeshPhysicalMaterial({
       map: textures.map,
       normalMap: textures.normalMap,
       normalMapType: ObjectSpaceNormalMap,
       roughnessMap: textures.roughnessMap,
+      specularColorMap: textures.specularColorMap,
       metalness: 0,
     }),
   )

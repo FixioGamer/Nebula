@@ -1,4 +1,11 @@
 import { createNoise, fbm } from '../../simulation/index.ts'
+import {
+  ENGINE_F0,
+  MATERIALS,
+  mixMaterials,
+  reflectance,
+  type SurfaceMaterial,
+} from './planetMaterials.ts'
 
 /** Textures d'une planète, en projection équirectangulaire (RGBA). */
 export interface PlanetMaps {
@@ -8,6 +15,8 @@ export interface PlanetMaps {
   /** Normales exprimées dans le repère de la planète. */
   readonly normal: Uint8Array<ArrayBuffer>
   readonly roughness: Uint8Array<ArrayBuffer>
+  /** Réflectance de face, rapportée à celle du moteur. */
+  readonly specular: Uint8Array<ArrayBuffer>
   readonly clouds: Uint8Array<ArrayBuffer>
 }
 
@@ -46,6 +55,8 @@ export function generatePlanetMaps(
   const normal = new Uint8Array(width * height * 4)
   const roughness = new Uint8Array(width * height * 4)
   const clouds = new Uint8Array(width * height * 4)
+  const specular = new Uint8Array(width * height * 4)
+  const bumps = new Float32Array(width * height)
 
   const cosPhi = new Float64Array(width)
   const sinPhi = new Float64Array(width)
@@ -80,19 +91,31 @@ export function generatePlanetMaps(
       const wet = fbm(climate, wx * 3, wy * 3, wz * 3, 6) * 1.6 + 0.5
       const grain = fbm(climate, x * 40, y * 40, z * 40, 3)
       let rgb: Rgb
-      let rough = 0.92
+      let matter: SurfaceMaterial
       if (h <= 0) {
         rgb = mix(DEEP, SHALLOW, smooth(-0.07, 0, h))
-        rough = 0.32
+        // Le vent ride l'eau par endroits : le reflet du soleil n'est pas uniforme.
+        const wind = fbm(climate, wx * 9 + 3, wy * 14, wz * 9, 3)
+        matter = {
+          ...MATERIALS.water,
+          roughness: MATERIALS.water.roughness + wind * 0.16,
+        }
       } else {
         const dry = smooth(0.55, 0.3, wet) * smooth(0.3, 0.6, heat)
         rgb = mix(GRASS, FOREST, smooth(0.4, 0.65, wet))
         rgb = mix(rgb, DESERT, dry)
-        rgb = mix(rgb, ROCK, smooth(0.1, 0.24, h + grain * 0.08))
+        const stony = smooth(0.1, 0.24, h + grain * 0.08)
+        rgb = mix(rgb, ROCK, stony)
+        matter = mixMaterials(MATERIALS.grass, MATERIALS.forest, smooth(0.4, 0.65, wet))
+        matter = mixMaterials(matter, MATERIALS.sand, dry)
+        matter = mixMaterials(matter, MATERIALS.rock, stony)
       }
       const ice = smooth(0.14, 0.02, heat + grain * 0.12)
       rgb = mix(rgb, SNOW, ice)
-      rough = rough + (0.6 - rough) * ice
+      matter = mixMaterials(matter, MATERIALS.snow, ice)
+      if (matter.relief > 0) {
+        bumps[index] = matter.relief * fbm(terrain, x * 70, y * 70, z * 70, 3)
+      }
       const shade = 1 + grain * (h > 0 ? 0.35 : 0.04)
 
       const offset = index * 4
@@ -100,7 +123,8 @@ export function generatePlanetMaps(
       color[offset + 1] = Math.min(255, rgb[1] * shade)
       color[offset + 2] = Math.min(255, rgb[2] * shade)
       color[offset + 3] = 255
-      roughness.fill(rough * 255, offset, offset + 4)
+      roughness.fill(matter.roughness * 255, offset, offset + 4)
+      specular.fill((reflectance(matter.ior) / ENGINE_F0) * 255, offset, offset + 4)
 
       const swirl = fbm(sky, x * 2.5, y * 6, z * 2.5, 4) * 0.9
       const cover = fbm(sky, wx * 3.2 + swirl, wy * 5 + swirl, wz * 3.2 - swirl, 7)
@@ -110,12 +134,11 @@ export function generatePlanetMaps(
     if (j % 32 === 31) onProgress((j + 1) / height)
   }
 
-  // Normales tirées des pentes du relief ; l'océan reste lisse.
-  const at = (i: number, j: number) =>
-    Math.max(
-      0,
-      elevation[Math.min(height - 1, Math.max(0, j)) * width + ((i + width) % width)]!,
-    )
+  // Normales tirées du relief et des petites bosses ; l'océan reste lisse.
+  const at = (i: number, j: number) => {
+    const index = Math.min(height - 1, Math.max(0, j)) * width + ((i + width) % width)
+    return Math.max(0, elevation[index]!) + bumps[index]!
+  }
   const step = Math.PI / height
   for (let j = 0; j < height; j++) {
     const theta = thetaOf(j)
@@ -138,5 +161,5 @@ export function generatePlanetMaps(
       normal[offset + 3] = 255
     }
   }
-  return { width, height, color, normal, roughness, clouds }
+  return { width, height, color, normal, roughness, specular, clouds }
 }

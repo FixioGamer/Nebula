@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { generatePlanetMaps } from './planetMaps.ts'
+import { ENGINE_F0, MATERIALS, reflectance } from './planetMaterials.ts'
 
 describe('textures de la planète', () => {
   const maps = generatePlanetMaps('essai', 128)
@@ -11,8 +12,10 @@ describe('textures de la planète', () => {
 
   it('contiennent océans et terres, avec des normales unitaires', () => {
     let ocean = 0
+    const water = Math.floor((reflectance(MATERIALS.water.ior) / ENGINE_F0) * 255)
     for (let i = 0; i < maps.roughness.length; i += 4) {
-      if (maps.roughness[i]! < 100) ocean++
+      // Seule l'eau liquide a cette réflectance et aussi peu de rugosité.
+      if (maps.specular[i] === water && maps.roughness[i]! < 140) ocean++
       const length = Math.hypot(
         maps.normal[i]! / 127.5 - 1,
         maps.normal[i + 1]! / 127.5 - 1,
@@ -23,5 +26,17 @@ describe('textures de la planète', () => {
     const share = ocean / (maps.width * maps.height)
     expect(share).toBeGreaterThan(0.2)
     expect(share).toBeLessThan(0.9)
+  })
+})
+
+describe('matières', () => {
+  it('tirent leur réflectance de l’indice de réfraction', () => {
+    expect(reflectance(MATERIALS.water.ior)).toBeCloseTo(0.02, 3)
+    expect(reflectance(MATERIALS.rock.ior)).toBeCloseTo(ENGINE_F0, 5)
+    for (const { ior, roughness } of Object.values(MATERIALS)) {
+      expect(reflectance(ior)).toBeLessThanOrEqual(ENGINE_F0 + 1e-9)
+      expect(roughness).toBeGreaterThan(0)
+      expect(roughness).toBeLessThanOrEqual(1)
+    }
   })
 })

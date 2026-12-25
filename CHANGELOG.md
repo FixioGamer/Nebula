@@ -37,3 +37,4 @@
 - Feuille de route complétée : 440 étapes (phases 41 à 44).
 - Étape 033 : chaîne de rendu HDR commune, choix de la courbe de couleurs, scène d'univers passée au moteur récent.
 - Étape 034 : exposition automatique du banc d'essai, avec correction manuelle.
+- Étape 035 : matières de la planète d'essai (réflectance, rugosité, micro-relief).

@@ -117,3 +117,7 @@ src/rendering/pipeline : moteur WebGPU, tampons 16 bits flottants, une seule cou
 ## Exposition automatique (étape 034)
 
 La lumière est mesurée cinq fois par seconde sur une image HDR de 64 x 36 pixels : moyenne géométrique des zones éclairées (le vide noir est ignoré), plafonnée pour ne pas brûler les zones claires, puis adaptation progressive, plus rapide vers la lumière que vers l'obscurité. Bornes : de -2 à +2,5 crans. Ce n'est pas un modèle de l'œil, seulement une approximation de son adaptation. La validation de 033 est le « Continue » du porteur du projet, sans capture depuis sa machine.
+
+## Matières de la surface (étape 035)
+
+src/rendering/bench/planetMaterials.ts : la réflectance de face vient de l'indice de réfraction (eau 1,333, soit 2 % ; roche 1,5, soit 4 %), portée par une texture de couleur spéculaire sur un matériau physique. La rugosité et le micro-relief sont des réglages à l'œil, pas des mesures. La rugosité de l'eau varie avec un bruit qui imite le vent.
