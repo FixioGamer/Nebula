@@ -41,3 +41,4 @@
 - Étape 036 : shaders regroupés dans src/rendering/shaders, règle ESLint, test des erreurs de compilation.
 - Étape 037 : ombres des nuages et du relief sur la planète d'essai, avec interrupteur.
 - Étape 038 : Soleil visible, éclat lumineux sur les valeurs HDR, mesure du temps de la carte graphique.
+- Étape 039 : reprise après perte de la carte graphique, libération de la mémoire vérifiée.

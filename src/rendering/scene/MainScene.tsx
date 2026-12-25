@@ -113,10 +113,12 @@ function subscribeMotion(onChange: () => void) {
 interface Props {
   readonly quality: QualityLevel
   readonly onReady: () => void
+  /** La carte graphique a été réinitialisée. */
+  readonly onLost: () => void
 }
 
 /** La scène 3D d'un univers : le socle du moteur graphique. */
-export default function MainScene({ quality, onReady }: Props) {
+export default function MainScene({ quality, onReady, onLost }: Props) {
   const moving = !useSyncExternalStore(
     subscribeMotion,
     () => window.matchMedia(reducedMotion).matches,
@@ -128,7 +130,14 @@ export default function MainScene({ quality, onReady }: Props) {
       className="fade-in"
       camera={{ position: [0, 5.5, 13], fov: 45, near: 0.1, far: 500 }}
       dpr={[1, settings.maxPixelRatio]}
-      gl={({ canvas }) => createRenderer({ canvas, antialias: settings.antialias })}
+      gl={async ({ canvas }) => {
+        const renderer = await createRenderer({
+          canvas,
+          antialias: settings.antialias,
+        })
+        renderer.onDeviceLost = onLost
+        return renderer
+      }}
       // Appliqué après les réglages par défaut de React Three Fiber.
       onCreated={({ gl }) =>
         applyLook(gl, { toneMapping: DEFAULT_TONE_MAPPING, exposure: 1 })

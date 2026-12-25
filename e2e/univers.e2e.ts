@@ -75,3 +75,48 @@ test('le banc d’essai affiche la planète et change de rendu', async ({ page }
   await page.waitForTimeout(3000)
   expect(errors).toEqual([])
 })
+
+test('le rendu se relance après une perte de la carte graphique', async ({ page }) => {
+  await page.goto('/#/banc')
+  const measures = page.getByRole('region', { name: 'Mesures' })
+  const technique = measures.getByText(/WebG/)
+  await expect(technique).toBeVisible({ timeout: 45_000 })
+  // Seul WebGL permet de provoquer la perte à la demande.
+  test.skip(!(await technique.innerText()).startsWith('WebGL'), 'WebGPU actif')
+
+  // Texte évalué dans la page : ces tests sont compilés sans les types du DOM.
+  await page.evaluate(
+    `document.querySelector('canvas').getContext('webgl2')
+      .getExtension('WEBGL_lose_context').loseContext()`,
+  )
+  await page.getByRole('button', { name: 'Relancer le rendu' }).click()
+  await expect(technique).toBeVisible({ timeout: 45_000 })
+  await expect(page.locator('canvas')).toHaveCount(1)
+})
+
+test('la scène d’univers repart après une perte de la carte graphique', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/#/creer')
+  await page.getByLabel('Nom').fill('Panne')
+  await page.getByRole('button', { name: 'Créer l’univers' }).click()
+  await page.getByRole('button', { name: 'Ouvrir Panne' }).click()
+  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+
+  // Sans effet si la scène tourne en WebGPU : le test est alors sans objet.
+  const lost = await page.evaluate(`(() => {
+    const canvas = document.querySelector('canvas')
+    const gl = canvas.getContext('webgl2')
+    if (!gl) return false
+    canvas.id = 'ancien'
+    gl.getExtension('WEBGL_lose_context').loseContext()
+    return true
+  })()`)
+  test.skip(!lost, 'WebGPU actif')
+
+  await expect(page.locator('canvas:not(#ancien)')).toHaveCount(1)
+  await expect(page.locator('#ancien')).toHaveCount(0)
+  expect(errors).toEqual([])
+})

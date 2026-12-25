@@ -3,6 +3,7 @@ import { TONE_MAPPINGS, type ToneMappingId } from '../config/index.ts'
 export type BenchReport =
   | { readonly status: 'loading' }
   | { readonly status: 'failed' }
+  | { readonly status: 'lost' }
   | {
       readonly status: 'ready'
       readonly backend: string
@@ -31,6 +32,7 @@ interface Props {
   readonly onSteps: (steps: number) => void
   readonly onAutomatic: (automatic: boolean) => void
   readonly onCompensation: (compensation: number) => void
+  readonly onRestart: () => void
   readonly onBack: () => void
 }
 
@@ -72,6 +74,14 @@ export function BenchPanel(props: Props) {
           )}
           {report.status === 'failed' && (
             <p role="alert">Ce moteur ne démarre pas sur ce navigateur.</p>
+          )}
+          {report.status === 'lost' && (
+            <div role="alert">
+              <p>La carte graphique a été réinitialisée.</p>
+              <button type="button" onClick={props.onRestart}>
+                Relancer le rendu
+              </button>
+            </div>
           )}
           {preparation === null && report.status === 'ready' && (
             <dl>

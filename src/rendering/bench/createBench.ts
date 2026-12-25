@@ -22,6 +22,8 @@ export interface BenchOptions {
   readonly moving: boolean
   readonly look: CameraLook
   readonly onFrame: (time: number) => void
+  /** La carte graphique a été réinitialisée : ce banc ne dessinera plus. */
+  readonly onLost: () => void
 }
 
 export interface Bench {
@@ -60,6 +62,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   controls.maxDistance = 8
 
   const size = new Vector2()
+  let disposed = false
   let previous: number | null = null
   let frame = requestAnimationFrame(function draw(time) {
     frame = requestAnimationFrame(draw)
@@ -97,6 +100,13 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     options.onFrame(time)
   })
 
+  // Pilote redémarré, mémoire épuisée… : tout est perdu, il faut recommencer.
+  renderer.onDeviceLost = () => {
+    if (disposed) return
+    cancelAnimationFrame(frame)
+    options.onLost()
+  }
+
   return {
     backend: backendName(renderer),
     get resolution() {
@@ -112,6 +122,8 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       return gpu.milliseconds
     },
     dispose() {
+      if (disposed) return
+      disposed = true
       cancelAnimationFrame(frame)
       controls.dispose()
       meter.dispose()

@@ -59,6 +59,8 @@ export function BenchScreen({ onBack }: Props) {
   const shadowsRef = useRef(shadows)
   const [bloom, setBloom] = useState(true)
   const bloomRef = useRef(bloom)
+  /** Augmente à chaque relance du rendu. */
+  const [attempt, setAttempt] = useState(0)
   const [automatic, setAutomatic] = useState(true)
   const [compensation, setCompensation] = useState(0)
   const [report, setReport] = useState<BenchReport>({ status: 'loading' })
@@ -99,6 +101,12 @@ export function BenchScreen({ onBack }: Props) {
           maxPixelRatio,
           moving: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           look: lookRef.current,
+          onLost() {
+            log.error('Carte graphique réinitialisée')
+            created?.dispose()
+            created = bench.current = null
+            setReport({ status: 'lost' })
+          },
           onFrame(time) {
             const rate = meter(time)
             if (rate === null || !created) return
@@ -129,7 +137,7 @@ export function BenchScreen({ onBack }: Props) {
       created?.dispose()
       bench.current = null
     }
-  }, [maps, steps, maxPixelRatio])
+  }, [maps, steps, maxPixelRatio, attempt])
 
   return (
     <>
@@ -150,6 +158,7 @@ export function BenchScreen({ onBack }: Props) {
         onSteps={setSteps}
         onAutomatic={setAutomatic}
         onCompensation={setCompensation}
+        onRestart={() => setAttempt((count) => count + 1)}
         onBack={onBack}
       />
     </>

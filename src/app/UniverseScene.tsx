@@ -6,6 +6,9 @@ import { supportsWebGl } from './webgl.ts'
 
 const log = logging.logger('scene')
 
+/** Au-delà, on renonce plutôt que de relancer sans fin. */
+const MAX_LOSSES = 3
+
 const MainScene = lazy(() => import('../rendering/scene/MainScene.tsx'))
 
 export type SceneStatus = 'loading' | 'ready' | 'unavailable'
@@ -28,14 +31,29 @@ export function UniverseScene({ onStatus }: Props) {
     onStatus('unavailable')
   }, [onStatus])
 
+  const [losses, setLosses] = useState(0)
+  const onLost = useCallback(() => {
+    log.error('Carte graphique réinitialisée')
+    setLosses((count) => {
+      if (count >= MAX_LOSSES) onStatus('unavailable')
+      return count + 1
+    })
+  }, [onStatus])
+
   if (!available) return null
+  if (losses > MAX_LOSSES) return null
 
   return (
     <div className="scenery" aria-hidden="true">
       <OptionalScenery onFailure={onFailure}>
         <Suspense fallback={null}>
           {/* Certains réglages exigent un nouveau rendu 3D. */}
-          <MainScene key={quality} quality={quality} onReady={onReady} />
+          <MainScene
+            key={`${quality}-${losses}`}
+            quality={quality}
+            onReady={onReady}
+            onLost={onLost}
+          />
         </Suspense>
       </OptionalScenery>
     </div>

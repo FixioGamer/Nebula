@@ -133,3 +133,7 @@ Pas de carte d'ombres : depuis chaque point, le shader avance vers le soleil dan
 ## Post-traitement (étape 038)
 
 Un seul effet : l'éclat (BloomNode de three.js), appliqué aux valeurs HDR avant exposition et courbe de couleurs, seuil 1,3 pour que seuls le Soleil et les points très vifs débordent. Le coût se lit avec GPUTimer ; les images par seconde sont plafonnées par l'écran. Le disque du Soleil a sa taille apparente vue de la Terre (rayon 0,0047 rad) mais sa luminance (60) est très inférieure à la réalité, et l'atmosphère ne le rougit pas (transmission en niveaux de gris).
+
+## Cycle de vie des ressources graphiques (étape 039)
+
+Quitter le banc libère tout : la mémoire graphique comptée par le moteur passe de 70 Mo à 1 Ko (objets internes), mesuré en WebGL 2 avant destruction du moteur. Après une perte de la carte, le banc propose un bouton de relance ; la scène d'univers repart seule, trois fois au plus. Les pertes n'ont été provoquées qu'en WebGL 2. La validation de 038 est le « Continue » du porteur du projet, sans capture depuis sa machine.
