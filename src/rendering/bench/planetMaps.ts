@@ -18,6 +18,8 @@ export interface PlanetMaps {
   /** Réflectance de face, rapportée à celle du moteur. */
   readonly specular: Uint8Array<ArrayBuffer>
   readonly clouds: Uint8Array<ArrayBuffer>
+  /** Altitude des terres au-dessus de la mer, pour les ombres du relief. */
+  readonly relief: Uint8Array<ArrayBuffer>
 }
 
 type Rgb = readonly [number, number, number]
@@ -41,6 +43,9 @@ const DESERT: Rgb = [156, 128, 90]
 const ROCK: Rgb = [98, 86, 74]
 const SNOW: Rgb = [226, 230, 236]
 
+/** Altitude représentée par la plus grande valeur de la carte du relief. */
+const RELIEF_RANGE = 0.5
+
 export function generatePlanetMaps(
   seed: string,
   width: number,
@@ -57,6 +62,7 @@ export function generatePlanetMaps(
   const clouds = new Uint8Array(width * height * 4)
   const specular = new Uint8Array(width * height * 4)
   const bumps = new Float32Array(width * height)
+  const relief = new Uint8Array(width * height * 4)
 
   const cosPhi = new Float64Array(width)
   const sinPhi = new Float64Array(width)
@@ -85,6 +91,11 @@ export function generatePlanetMaps(
       const h = base > 0 ? base * 0.6 + ridge * land * 0.22 : base
       const index = j * width + i
       elevation[index] = h
+      relief.fill(
+        Math.min(1, Math.max(0, h) / RELIEF_RANGE) * 255,
+        index * 4,
+        index * 4 + 4,
+      )
 
       const latitude = Math.abs(y)
       const heat = 1 - latitude - Math.max(0, h) * 1.4
@@ -161,5 +172,5 @@ export function generatePlanetMaps(
       normal[offset + 3] = 255
     }
   }
-  return { width, height, color, normal, roughness, specular, clouds }
+  return { width, height, color, normal, roughness, specular, clouds, relief }
 }

@@ -55,6 +55,8 @@ export function BenchScreen({ onBack }: Props) {
   const { maps, progress, failed } = usePlanetMaps(quality === 'low' ? 1024 : 2048)
   const [toneMapping, setToneMapping] = useState<ToneMappingId>(DEFAULT_TONE_MAPPING)
   const [steps, setSteps] = useState(32)
+  const [shadows, setShadows] = useState(true)
+  const shadowsRef = useRef(shadows)
   const [automatic, setAutomatic] = useState(true)
   const [compensation, setCompensation] = useState(0)
   const [report, setReport] = useState<BenchReport>({ status: 'loading' })
@@ -67,6 +69,11 @@ export function BenchScreen({ onBack }: Props) {
     lookRef.current = { toneMapping, automatic, compensation }
     bench.current?.setLook(lookRef.current)
   }, [toneMapping, automatic, compensation])
+
+  useEffect(() => {
+    shadowsRef.current = shadows
+    bench.current?.setShadows(shadows)
+  }, [shadows])
 
   useEffect(() => {
     const element = container.current
@@ -101,6 +108,7 @@ export function BenchScreen({ onBack }: Props) {
       .then((value) => {
         if (cancelled) return value.dispose()
         created = bench.current = value
+        value.setShadows(shadowsRef.current)
       })
       .catch((error: unknown) => {
         log.error('Moteur de rendu non démarré', error)
@@ -123,6 +131,8 @@ export function BenchScreen({ onBack }: Props) {
         card={card}
         toneMapping={toneMapping}
         steps={steps}
+        shadows={shadows}
+        onShadows={setShadows}
         automatic={automatic}
         compensation={compensation}
         onToneMapping={setToneMapping}

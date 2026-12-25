@@ -7,7 +7,6 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   Mesh,
-  MeshPhysicalMaterial,
   MeshStandardMaterial,
   ObjectSpaceNormalMap,
   PerspectiveCamera,
@@ -17,9 +16,12 @@ import {
   Scene,
   SphereGeometry,
   SRGBColorSpace,
+  Vector3,
   type Material,
 } from 'three'
+import { MeshPhysicalNodeMaterial } from 'three/webgpu'
 import { createNoise } from '../../simulation/index.ts'
+import { createPlanetShadows } from '../shaders/planetShadows.ts'
 import { ATMOSPHERE, SUN_DIRECTION, SUN_INTENSITY } from '../shaders/atmosphereModel.ts'
 import type { PlanetMaps } from './planetMaps.ts'
 
@@ -57,6 +59,9 @@ function stars() {
   )
 }
 
+/** Très exagéré, comme le relief, pour que les ombres se voient de l'orbite. */
+const CLOUD_RADIUS = 1.006
+
 /** La même scène pour les deux moteurs : seul le ciel change d'écriture. */
 export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
   const scene = new Scene()
@@ -75,21 +80,27 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
     roughnessMap: texture(maps, maps.roughness),
     specularColorMap: texture(maps, maps.specular),
     clouds: texture(maps, maps.clouds, true),
+    relief: texture(maps, maps.relief),
   }
-  const surface = new Mesh(
-    new SphereGeometry(1, 256, 128),
-    // Matériau « physique » : la réflectance de face change avec la matière.
-    new MeshPhysicalMaterial({
-      map: textures.map,
-      normalMap: textures.normalMap,
-      normalMapType: ObjectSpaceNormalMap,
-      roughnessMap: textures.roughnessMap,
-      specularColorMap: textures.specularColorMap,
-      metalness: 0,
-    }),
-  )
+  const shadows = createPlanetShadows({
+    elevation: textures.relief,
+    clouds: textures.clouds,
+    cloudRadius: CLOUD_RADIUS,
+  })
+  const worldSun = new Vector3(...SUN_DIRECTION).normalize()
+  // Matériau « physique » : la réflectance de face change avec la matière.
+  const ground = new MeshPhysicalNodeMaterial({
+    map: textures.map,
+    normalMap: textures.normalMap,
+    normalMapType: ObjectSpaceNormalMap,
+    roughnessMap: textures.roughnessMap,
+    specularColorMap: textures.specularColorMap,
+    metalness: 0,
+  })
+  ground.outputNode = shadows.outputNode
+  const surface = new Mesh(new SphereGeometry(1, 256, 128), ground)
   const clouds = new Mesh(
-    new SphereGeometry(1.003, 256, 128),
+    new SphereGeometry(CLOUD_RADIUS, 256, 128),
     new MeshStandardMaterial({
       map: textures.clouds,
       transparent: true,
@@ -102,13 +113,19 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
   sky.renderOrder = 2
   scene.add(surface, clouds, sky)
 
+  const updateShadows = () =>
+    shadows.update(worldSun, surface.rotation.y, clouds.rotation.y)
+  updateShadows()
+
   return {
     scene,
     camera,
     rotate(seconds: number) {
       surface.rotation.y += seconds * 0.012
       clouds.rotation.y += seconds * 0.015
+      updateShadows()
     },
+    setShadows: (enabled: boolean) => shadows.setEnabled(enabled),
     dispose() {
       for (const item of Object.values(textures)) item.dispose()
       scene.traverse((object) => {

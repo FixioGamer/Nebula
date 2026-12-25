@@ -40,3 +40,18 @@ describe('matières', () => {
     }
   })
 })
+
+describe('carte du relief', () => {
+  it('vaut zéro sur la mer et monte sur les terres', () => {
+    const maps = generatePlanetMaps('essai', 128)
+    const water = Math.floor((reflectance(MATERIALS.water.ior) / ENGINE_F0) * 255)
+    let highest = 0
+    for (let i = 0; i < maps.relief.length; i += 4) {
+      if (maps.specular[i] === water && maps.roughness[i]! < 140) {
+        expect(maps.relief[i]).toBe(0)
+      }
+      highest = Math.max(highest, maps.relief[i]!)
+    }
+    expect(highest).toBeGreaterThan(50)
+  })
+})

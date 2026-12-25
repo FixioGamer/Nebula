@@ -29,6 +29,7 @@ export interface Bench {
   /** Exposition appliquée, en crans. */
   readonly stops: number
   setLook(look: CameraLook): void
+  setShadows(enabled: boolean): void
   dispose(): void
 }
 
@@ -94,6 +95,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       return stops
     },
     setLook: (next) => (look = next),
+    setShadows: (enabled) => planet.setShadows(enabled),
     dispose() {
       cancelAnimationFrame(frame)
       controls.dispose()

@@ -39,3 +39,4 @@
 - Étape 034 : exposition automatique du banc d'essai, avec correction manuelle.
 - Étape 035 : matières de la planète d'essai (réflectance, rugosité, micro-relief).
 - Étape 036 : shaders regroupés dans src/rendering/shaders, règle ESLint, test des erreurs de compilation.
+- Étape 037 : ombres des nuages et du relief sur la planète d'essai, avec interrupteur.

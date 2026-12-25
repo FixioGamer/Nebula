@@ -125,3 +125,7 @@ src/rendering/bench/planetMaterials.ts : la réflectance de face vient de l'indi
 ## Organisation des shaders (étape 036)
 
 Tout nouveau shader est en TSL, dans src/rendering/shaders (imposé par ESLint). Le test de bout en bout du banc échoue sur toute erreur de la console : vérifié avec un shader volontairement cassé, en WebGL 2 seulement (l'atelier et GitHub n'ont pas WebGPU). La validation de 035 est le « Continue » du porteur du projet, sans capture depuis sa machine.
+
+## Ombres de la planète (étape 037)
+
+Pas de carte d'ombres : depuis chaque point, le shader avance vers le soleil dans une carte du relief (24 pas) et lit la couverture nuageuse traversée. Hauteurs très exagérées (relief jusqu'à 0,016 rayon, nuages à 0,006) pour être visibles de l'orbite. Ne vaut que pour une planète éclairée par un seul soleil ; les objets proches du sol auront besoin de cartes d'ombres.

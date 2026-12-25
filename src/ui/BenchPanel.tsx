@@ -19,6 +19,8 @@ interface Props {
   readonly card: string
   readonly toneMapping: ToneMappingId
   readonly steps: number
+  readonly shadows: boolean
+  readonly onShadows: (shadows: boolean) => void
   readonly automatic: boolean
   readonly compensation: number
   readonly onToneMapping: (toneMapping: ToneMappingId) => void
@@ -111,6 +113,14 @@ export function BenchPanel(props: Props) {
               </option>
             ))}
           </select>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={props.shadows}
+              onChange={(event) => props.onShadows(event.target.checked)}
+            />
+            Ombres
+          </label>
           <label className="check">
             <input
               type="checkbox"

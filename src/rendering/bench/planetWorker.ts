@@ -22,5 +22,6 @@ self.onmessage = ({ data }: MessageEvent<PlanetRequest>) => {
     maps.roughness.buffer,
     maps.specular.buffer,
     maps.clouds.buffer,
+    maps.relief.buffer,
   ])
 }
