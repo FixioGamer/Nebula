@@ -28,6 +28,8 @@ interface Props {
   readonly onBloom: (bloom: boolean) => void
   readonly adaptive: boolean
   readonly onAdaptive: (adaptive: boolean) => void
+  readonly flying: boolean
+  readonly onFlying: (flying: boolean) => void
   readonly automatic: boolean
   readonly compensation: number
   readonly onToneMapping: (toneMapping: ToneMappingId) => void
@@ -106,8 +108,10 @@ export function BenchPanel(props: Props) {
             </dl>
           )}
           <p className="muted">
-            Planète d’essai, pas encore un monde simulé. Glisser pour tourner, molette
-            pour approcher.
+            Planète d’essai, pas encore un monde simulé.{' '}
+            {props.flying
+              ? 'Vol : ZQSD ou flèches, Espace et C, Maj pour accélérer, glisser pour regarder.'
+              : 'Glisser pour tourner, molette pour approcher.'}
           </p>
         </section>
 
@@ -160,6 +164,18 @@ export function BenchPanel(props: Props) {
               onChange={(event) => props.onAdaptive(event.target.checked)}
             />
             Résolution automatique
+          </label>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={props.flying}
+              onChange={(event) => {
+                // Le focus quitte la case : Espace doit servir au vol.
+                event.target.blur()
+                props.onFlying(event.target.checked)
+              }}
+            />
+            Vol libre
           </label>
           <label className="check">
             <input

@@ -2,7 +2,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 23 terminées, 10 partielles, 407 à faire. Les étapes sont suivies dans l'ordre des numéros.
+État mesuré sur le code : 24 terminées, 10 partielles, 406 à faire. Les étapes sont suivies dans l'ordre des numéros.
 
 ## Phase 01 — Architecture et consolidation
 
@@ -69,8 +69,8 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 | Étape | Titre                      | État      |
 | ----- | -------------------------- | --------- |
 | 041   | Caméra orbitale            | terminée  |
-| 042   | Zoom continu               | partielle |
-| 043   | Vol libre                  | à faire   |
+| 042   | Zoom continu               | terminée  |
+| 043   | Vol libre                  | partielle |
 | 044   | Approche d'une cible       | à faire   |
 | 045   | Inertie et confort         | à faire   |
 | 046   | Champ de vision naturel    | à faire   |

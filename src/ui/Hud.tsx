@@ -10,6 +10,8 @@ interface Props {
   readonly onOpenSettings: () => void
   readonly onBack: () => void
   readonly onRecenter: () => void
+  readonly flying: boolean
+  readonly onToggleFlight: () => void
   /** Contrôles affichés en bas, même quand les informations sont masquées. */
   readonly children?: ReactNode
 }
@@ -35,6 +37,8 @@ export function Hud({
   onOpenSettings,
   onBack,
   onRecenter,
+  flying,
+  onToggleFlight,
   children,
 }: Props) {
   const [visible, setVisible] = useState(true)
@@ -54,6 +58,19 @@ export function Hud({
         >
           Inspecter
         </button>
+        {sceneStatus === 'ready' && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={(event) => {
+              // Le focus quitte le bouton : Espace doit servir au vol.
+              event.currentTarget.blur()
+              onToggleFlight()
+            }}
+          >
+            {flying ? 'Revenir en orbite' : 'Vol libre'}
+          </button>
+        )}
         {sceneStatus === 'ready' && (
           <button type="button" className="secondary" onClick={onRecenter}>
             Recentrer la vue
@@ -86,7 +103,9 @@ export function Hud({
             <p className="muted">{SCENE_NOTES[sceneStatus]}</p>
             {sceneStatus === 'ready' && (
               <p className="muted">
-                Glisser ou flèches pour tourner, molette ou + et − pour zoomer.
+                {flying
+                  ? 'Vol : ZQSD ou flèches pour avancer, Espace et C pour monter ou descendre, Maj pour accélérer, glisser pour regarder.'
+                  : 'Glisser ou flèches pour tourner, molette ou + et − pour zoomer.'}
               </p>
             )}
           </section>

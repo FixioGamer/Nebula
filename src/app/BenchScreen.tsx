@@ -66,6 +66,8 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
   const [shadows, setShadows] = useState(preset.shadows)
   const [adaptive, setAdaptive] = useState(true)
   const adaptiveRef = useRef(adaptive)
+  const [flying, setFlying] = useState(false)
+  const flyingRef = useRef(flying)
   const shadowsRef = useRef(shadows)
   const [bloom, setBloom] = useState(preset.bloom)
   const bloomRef = useRef(bloom)
@@ -98,6 +100,11 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
     adaptiveRef.current = adaptive
     bench.current?.setAdaptive(adaptive)
   }, [adaptive])
+
+  useEffect(() => {
+    flyingRef.current = flying
+    bench.current?.setFlying(flying)
+  }, [flying])
 
   useEffect(() => {
     const element = container.current
@@ -144,6 +151,7 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
         value.setShadows(shadowsRef.current)
         value.setBloom(bloomRef.current)
         value.setAdaptive(adaptiveRef.current)
+        value.setFlying(flyingRef.current)
       })
       .catch((error: unknown) => {
         log.error('Moteur de rendu non démarré', error)
@@ -172,6 +180,8 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
         onBloom={setBloom}
         adaptive={adaptive}
         onAdaptive={setAdaptive}
+        flying={flying}
+        onFlying={setFlying}
         automatic={automatic}
         compensation={compensation}
         onToneMapping={setToneMapping}

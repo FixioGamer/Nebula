@@ -151,3 +151,7 @@ OrbitControls de three.js pour la souris et le tactile ; clavier écrit à part 
 Le zoom agit sur l'altitude, en proportion, avec un glissement ; la vitesse de rotation à la souris et le plan proche suivent l'altitude. Il remplace le zoom d'OrbitControls (molette, pincement réécrit, non essayé sur écran tactile). Approche limitée à 0,15 rayon au-dessus de la planète d'essai : plus près, les textures de 2048 points sont floues. Recul limité pour rester à l'intérieur de la sphère d'étoiles.
 
 Capture du porteur du projet le 2026-12-25 (RTX 4060, WebGPU) : 178 images par seconde, 2,48 ms par image, ombres et éclat actifs. Elle confirme l'exécution WebGPU ; l'aspect de chaque effet séparément n'a pas été comparé.
+
+## Vol libre (étape 043)
+
+Orbite et vol libre sont réunis dans src/rendering/camera/rig.ts, partagé par la scène d'univers et le banc. Touches lues par position (ZQSD sur clavier français), vitesse proportionnelle à l'altitude, pas de traversée de l'objet à l'origine, limite d'éloignement identique au zoom. Pas de roulis ni de collision avec d'autres objets. Au tactile, on peut regarder mais pas avancer. La validation de 042 est le « Continue » du porteur du projet.

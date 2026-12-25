@@ -1,6 +1,5 @@
 import { Vector2 } from 'three'
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { createContinuousZoom } from '../camera/continuousZoom.ts'
+import { createCameraRig } from '../camera/rig.ts'
 import { adaptStops, stopsToExposure } from '../pipeline/exposure.ts'
 import { createGpuTime } from '../pipeline/gpuTime.ts'
 import { createLightMeter } from '../pipeline/lightMeter.ts'
@@ -38,6 +37,7 @@ export interface Bench {
   setLook(look: CameraLook): void
   setShadows(enabled: boolean): void
   setBloom(enabled: boolean): void
+  setFlying(flying: boolean): void
   setAdaptive(enabled: boolean): void
   /** À appeler à chaque mesure de cadence : ajuste la résolution. */
   adapt(framesPerSecond: number): void
@@ -63,11 +63,8 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   canvas.className = 'fade-in'
   container.append(canvas)
 
-  const controls = new OrbitControls(planet.camera, canvas)
-  controls.enablePan = false
-  controls.enableDamping = true
   // Plus près, les textures deviennent floues : le relief détaillé viendra ensuite.
-  const zoom = createContinuousZoom(planet.camera, controls, canvas, {
+  const rig = createCameraRig(planet.camera, canvas, {
     surfaceRadius: 1,
     minAltitude: 0.15,
     maxAltitude: 30,
@@ -97,8 +94,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     previous = time
     // La rotation ralentit près du sol pour rester maîtrisable.
     // Borné : une image lente ne doit pas figer l'approche.
-    zoom.update(Math.min(elapsed, 0.5))
-    controls.update()
+    rig.update(Math.min(elapsed, 0.5))
     if (look.automatic) {
       meter.update(planet.scene, planet.camera, time)
       adapted = adaptStops(adapted, meter.stops ?? adapted, Math.min(elapsed, 0.5))
@@ -135,6 +131,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     setLook: (next) => (look = next),
     setShadows: (enabled) => planet.setShadows(enabled),
     setBloom: (enabled) => (bloomEnabled = enabled),
+    setFlying: (flying) => rig.setFlying(flying),
     setAdaptive(enabled) {
       adaptive = enabled
       if (enabled || scale === 1) return
@@ -156,8 +153,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       if (disposed) return
       disposed = true
       cancelAnimationFrame(frame)
-      zoom.dispose()
-      controls.dispose()
+      rig.dispose()
       meter.dispose()
       bloom.dispose()
       planet.dispose()

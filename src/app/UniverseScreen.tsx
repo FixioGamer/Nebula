@@ -20,15 +20,21 @@ export function UniverseScreen(props: Props) {
   const [scene, setScene] = useState<SceneStatus>(() => 'loading')
   const frameRate = useFrameRate()
   const [recenter, setRecenter] = useState(0)
+  const [flying, setFlying] = useState(false)
 
   return (
     <>
-      <UniverseScene onStatus={setScene} recenter={recenter} />
+      <UniverseScene onStatus={setScene} recenter={recenter} flying={flying} />
       <Hud
         {...props}
         sceneStatus={scene}
         frameRate={frameRate}
-        onRecenter={() => setRecenter((count) => count + 1)}
+        onRecenter={() => {
+          setFlying(false)
+          setRecenter((count) => count + 1)
+        }}
+        flying={flying}
+        onToggleFlight={() => setFlying((value) => !value)}
         inspection={describeUniverse(
           props.universe,
           openedAt,

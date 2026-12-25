@@ -13,6 +13,8 @@ interface Options extends ZoomRange {
   readonly smooth: boolean
   /** Appelé quand une image doit être redessinée. */
   readonly onChange?: () => void
+  /** Faux quand un autre mode pilote la caméra. */
+  readonly active: () => boolean
 }
 
 /**
@@ -43,6 +45,7 @@ export function createContinuousZoom(
   }
 
   const zoomBy = (factor: number) => {
+    if (!options.active()) return
     target = zoomAltitude(target, factor, options)
     if (!options.smooth) apply(target)
     options.onChange?.()
@@ -82,6 +85,11 @@ export function createContinuousZoom(
 
   return {
     zoomBy,
+    /** Repart de la position actuelle de la caméra, ramenée dans les limites. */
+    sync() {
+      target = clampAltitude(altitudeNow(), options)
+      apply(target)
+    },
     /** À appeler à chaque image, avec le temps écoulé. */
     update(seconds: number) {
       const altitude = altitudeNow()

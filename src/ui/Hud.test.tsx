@@ -17,6 +17,8 @@ describe('HUD', () => {
         onOpenSettings={() => {}}
         onBack={onBack}
         onRecenter={() => undefined}
+        flying={false}
+        onToggleFlight={() => undefined}
       />,
     )
     for (const text of ['Alpha', 'abc', '60']) {
