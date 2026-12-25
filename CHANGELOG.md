@@ -42,3 +42,4 @@
 - Étape 037 : ombres des nuages et du relief sur la planète d'essai, avec interrupteur.
 - Étape 038 : Soleil visible, éclat lumineux sur les valeurs HDR, mesure du temps de la carte graphique.
 - Étape 039 : reprise après perte de la carte graphique, libération de la mémoire vérifiée.
+- Étape 040 : la qualité choisie règle le banc, résolution adaptée à la charge de la carte graphique.

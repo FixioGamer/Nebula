@@ -7,13 +7,46 @@ export interface GraphicsSettings {
   readonly maxPixelRatio: number
   readonly antialias: boolean
   readonly shadows: boolean
+  readonly bloom: boolean
+  /** Pas de calcul de l'atmosphère le long du regard. */
+  readonly atmosphereSteps: 16 | 32 | 64
+  /** Largeur des textures de planète, en points. */
+  readonly textureWidth: 1024 | 2048
 }
 
 export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> = {
-  low: { maxPixelRatio: 1, antialias: false, shadows: false },
-  medium: { maxPixelRatio: 1, antialias: true, shadows: false },
-  high: { maxPixelRatio: 1.5, antialias: true, shadows: true },
-  ultra: { maxPixelRatio: 2, antialias: true, shadows: true },
+  low: {
+    maxPixelRatio: 1,
+    antialias: false,
+    shadows: false,
+    bloom: false,
+    atmosphereSteps: 16,
+    textureWidth: 1024,
+  },
+  medium: {
+    maxPixelRatio: 1,
+    antialias: true,
+    shadows: false,
+    bloom: true,
+    atmosphereSteps: 16,
+    textureWidth: 2048,
+  },
+  high: {
+    maxPixelRatio: 1.5,
+    antialias: true,
+    shadows: true,
+    bloom: true,
+    atmosphereSteps: 32,
+    textureWidth: 2048,
+  },
+  ultra: {
+    maxPixelRatio: 2,
+    antialias: true,
+    shadows: true,
+    bloom: true,
+    atmosphereSteps: 64,
+    textureWidth: 2048,
+  },
 }
 
 export const DEFAULT_QUALITY: QualityLevel = 'high'

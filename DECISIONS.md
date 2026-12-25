@@ -137,3 +137,7 @@ Un seul effet : l'éclat (BloomNode de three.js), appliqué aux valeurs HDR avan
 ## Cycle de vie des ressources graphiques (étape 039)
 
 Quitter le banc libère tout : la mémoire graphique comptée par le moteur passe de 70 Mo à 1 Ko (objets internes), mesuré en WebGL 2 avant destruction du moteur. Après une perte de la carte, le banc propose un bouton de relance ; la scène d'univers repart seule, trois fois au plus. Les pertes n'ont été provoquées qu'en WebGL 2. La validation de 038 est le « Continue » du porteur du projet, sans capture depuis sa machine.
+
+## Qualité adaptée au matériel (étape 040)
+
+La qualité choisie fixe les réglages de départ (textures, atmosphère, ombres, éclat). En plus, la résolution s'ajuste une fois par seconde entre 50 et 100 % : d'après le temps de la carte graphique (visé 12 ms), sinon d'après les images par seconde. Pas de détection automatique du modèle de carte : la mesure est plus fiable qu'une liste de noms. La scène d'univers ne s'adapte pas encore.

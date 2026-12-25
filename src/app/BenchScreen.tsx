@@ -5,6 +5,7 @@ import type { PlanetMessage, PlanetRequest } from '../rendering/bench/planetWork
 import {
   DEFAULT_TONE_MAPPING,
   GRAPHICS_PRESETS,
+  type QualityLevel,
   type ToneMappingId,
 } from '../config/index.ts'
 import { useSettings } from '../state/index.ts'
@@ -49,15 +50,24 @@ interface Props {
   readonly onBack: () => void
 }
 
-export function BenchScreen({ onBack }: Props) {
+export function BenchScreen(props: Props) {
+  // Les réglages enregistrés arrivent après le premier affichage : on repart d'eux.
   const quality = useSettings((state) => state.quality)
-  const { maxPixelRatio } = GRAPHICS_PRESETS[quality]
-  const { maps, progress, failed } = usePlanetMaps(quality === 'low' ? 1024 : 2048)
+  return <Bench3D key={quality} quality={quality} {...props} />
+}
+
+function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }) {
+  // La qualité choisie dans les paramètres fixe les réglages de départ.
+  const preset = GRAPHICS_PRESETS[quality]
+  const { maxPixelRatio, antialias } = preset
+  const { maps, progress, failed } = usePlanetMaps(preset.textureWidth)
   const [toneMapping, setToneMapping] = useState<ToneMappingId>(DEFAULT_TONE_MAPPING)
-  const [steps, setSteps] = useState(32)
-  const [shadows, setShadows] = useState(true)
+  const [steps, setSteps] = useState<number>(preset.atmosphereSteps)
+  const [shadows, setShadows] = useState(preset.shadows)
+  const [adaptive, setAdaptive] = useState(true)
+  const adaptiveRef = useRef(adaptive)
   const shadowsRef = useRef(shadows)
-  const [bloom, setBloom] = useState(true)
+  const [bloom, setBloom] = useState(preset.bloom)
   const bloomRef = useRef(bloom)
   /** Augmente à chaque relance du rendu. */
   const [attempt, setAttempt] = useState(0)
@@ -85,6 +95,11 @@ export function BenchScreen({ onBack }: Props) {
   }, [bloom])
 
   useEffect(() => {
+    adaptiveRef.current = adaptive
+    bench.current?.setAdaptive(adaptive)
+  }, [adaptive])
+
+  useEffect(() => {
     const element = container.current
     if (!maps || !element) return
     let cancelled = false
@@ -99,6 +114,7 @@ export function BenchScreen({ onBack }: Props) {
           maps,
           steps,
           maxPixelRatio,
+          antialias,
           moving: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           look: lookRef.current,
           onLost() {
@@ -110,6 +126,7 @@ export function BenchScreen({ onBack }: Props) {
           onFrame(time) {
             const rate = meter(time)
             if (rate === null || !created) return
+            created.adapt(rate)
             setReport({
               status: 'ready',
               backend: created.backend,
@@ -126,6 +143,7 @@ export function BenchScreen({ onBack }: Props) {
         created = bench.current = value
         value.setShadows(shadowsRef.current)
         value.setBloom(bloomRef.current)
+        value.setAdaptive(adaptiveRef.current)
       })
       .catch((error: unknown) => {
         log.error('Moteur de rendu non démarré', error)
@@ -137,7 +155,7 @@ export function BenchScreen({ onBack }: Props) {
       created?.dispose()
       bench.current = null
     }
-  }, [maps, steps, maxPixelRatio, attempt])
+  }, [maps, steps, maxPixelRatio, antialias, attempt])
 
   return (
     <>
@@ -152,6 +170,8 @@ export function BenchScreen({ onBack }: Props) {
         onShadows={setShadows}
         bloom={bloom}
         onBloom={setBloom}
+        adaptive={adaptive}
+        onAdaptive={setAdaptive}
         automatic={automatic}
         compensation={compensation}
         onToneMapping={setToneMapping}

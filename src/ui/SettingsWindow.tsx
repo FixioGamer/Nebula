@@ -28,7 +28,7 @@ export function SettingsWindow({
     <Window title="Paramètres" onClose={onClose}>
       <Panel title="Graphismes" open>
         <fieldset>
-          <legend>Qualité de la galaxie</legend>
+          <legend>Qualité graphique</legend>
           {QUALITY_LEVELS.map((level) => (
             <label key={level}>
               <input

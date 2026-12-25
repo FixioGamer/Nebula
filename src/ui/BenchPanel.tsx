@@ -26,6 +26,8 @@ interface Props {
   readonly onShadows: (shadows: boolean) => void
   readonly bloom: boolean
   readonly onBloom: (bloom: boolean) => void
+  readonly adaptive: boolean
+  readonly onAdaptive: (adaptive: boolean) => void
   readonly automatic: boolean
   readonly compensation: number
   readonly onToneMapping: (toneMapping: ToneMappingId) => void
@@ -150,6 +152,14 @@ export function BenchPanel(props: Props) {
               onChange={(event) => props.onBloom(event.target.checked)}
             />
             Éclat lumineux
+          </label>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={props.adaptive}
+              onChange={(event) => props.onAdaptive(event.target.checked)}
+            />
+            Résolution automatique
           </label>
           <label className="check">
             <input

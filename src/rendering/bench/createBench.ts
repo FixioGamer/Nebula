@@ -9,6 +9,7 @@ import {
   createRenderer,
   type CameraLook,
 } from '../pipeline/renderer.ts'
+import { nextScale } from '../pipeline/resolution.ts'
 import { createBloom } from '../shaders/bloom.ts'
 import { createAtmosphereMaterial } from '../shaders/atmosphere.ts'
 import type { PlanetMaps } from './planetMaps.ts'
@@ -19,6 +20,7 @@ export interface BenchOptions {
   readonly maps: PlanetMaps
   readonly steps: number
   readonly maxPixelRatio: number
+  readonly antialias: boolean
   readonly moving: boolean
   readonly look: CameraLook
   readonly onFrame: (time: number) => void
@@ -35,19 +37,24 @@ export interface Bench {
   setLook(look: CameraLook): void
   setShadows(enabled: boolean): void
   setBloom(enabled: boolean): void
+  setAdaptive(enabled: boolean): void
+  /** À appeler à chaque mesure de cadence : ajuste la résolution. */
+  adapt(framesPerSecond: number): void
   /** Temps de dessin par la carte graphique, en millisecondes. */
   readonly gpuTime: number | null
   dispose(): void
 }
 
 export async function createBench(options: BenchOptions): Promise<Bench> {
-  const renderer = await createRenderer({ antialias: true })
+  const renderer = await createRenderer({ antialias: options.antialias })
   let look = options.look
   let adapted = 0
   let stops = 0
   const meter = createLightMeter(renderer)
   const gpu = createGpuTime(renderer)
   let bloomEnabled = true
+  let adaptive = true
+  let scale = 1
   const planet = createPlanetScene(options.maps, createAtmosphereMaterial(options.steps))
   const bloom = createBloom(renderer, planet.scene, planet.camera)
   const canvas = renderer.domElement
@@ -64,13 +71,16 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   const size = new Vector2()
   let disposed = false
   let previous: number | null = null
+  const applyResolution = () => {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, options.maxPixelRatio) * scale)
+    renderer.setSize(size.x, size.y)
+  }
   let frame = requestAnimationFrame(function draw(time) {
     frame = requestAnimationFrame(draw)
     const { clientWidth: width, clientHeight: height } = container
     if (width !== size.x || height !== size.y) {
       size.set(width, height)
-      renderer.setPixelRatio(Math.min(devicePixelRatio, options.maxPixelRatio))
-      renderer.setSize(width, height)
+      applyResolution()
       planet.camera.aspect = width / height
       planet.camera.updateProjectionMatrix()
     }
@@ -118,6 +128,20 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     setLook: (next) => (look = next),
     setShadows: (enabled) => planet.setShadows(enabled),
     setBloom: (enabled) => (bloomEnabled = enabled),
+    setAdaptive(enabled) {
+      adaptive = enabled
+      if (enabled || scale === 1) return
+      scale = 1
+      applyResolution()
+    },
+    adapt(framesPerSecond) {
+      if (!adaptive) return
+      const next = nextScale(scale, gpu.milliseconds, framesPerSecond)
+      // Un changement infime ne vaut pas de recréer les images internes.
+      if (next === scale || (Math.abs(next - scale) < 0.03 && next !== 1)) return
+      scale = next
+      applyResolution()
+    },
     get gpuTime() {
       return gpu.milliseconds
     },
