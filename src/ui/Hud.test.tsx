@@ -19,6 +19,7 @@ describe('HUD', () => {
         onRecenter={() => undefined}
         flying={false}
         onToggleFlight={() => undefined}
+        onApproach={() => undefined}
       />,
     )
     for (const text of ['Alpha', 'abc', '60']) {

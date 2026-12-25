@@ -46,3 +46,4 @@
 - Étape 041 : caméra orbitale dans la scène d'univers, clavier et recentrage.
 - Étape 042 : zoom continu (molette, pincement, clavier) dans la scène d'univers et le banc.
 - Étape 043 : vol libre dans la scène d'univers et le banc ; commandes de caméra réunies.
+- Étape 044 : voyage automatique vers l'objet ou le point double-cliqué.

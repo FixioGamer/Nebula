@@ -119,10 +119,18 @@ interface Props {
   /** Augmente à chaque demande de recentrage. */
   readonly recenter: number
   readonly flying: boolean
+  readonly approach: number
 }
 
 /** La scène 3D d'un univers : le socle du moteur graphique. */
-export default function MainScene({ quality, onReady, onLost, recenter, flying }: Props) {
+export default function MainScene({
+  quality,
+  onReady,
+  onLost,
+  recenter,
+  flying,
+  approach,
+}: Props) {
   const moving = !useSyncExternalStore(
     subscribeMotion,
     () => window.matchMedia(reducedMotion).matches,
@@ -154,7 +162,12 @@ export default function MainScene({ quality, onReady, onLost, recenter, flying }
       <Starfield count={STAR_COUNTS[quality]} />
       <Rings />
       <Witness moving={moving} />
-      <OrbitCamera smooth={moving} flying={flying} recenter={recenter} />
+      <OrbitCamera
+        smooth={moving}
+        flying={flying}
+        recenter={recenter}
+        approach={approach}
+      />
       <FirstFrame onReady={onReady} />
     </Canvas>
   )

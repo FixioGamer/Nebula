@@ -159,6 +159,16 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
   await page.getByRole('button', { name: 'Recentrer la vue' }).click()
   await expect.poll(moved).toBe(false)
 
+  // Voyage : par le bouton, puis par double-clic sur l'objet.
+  await page.getByRole('button', { name: 'Approcher l’objet' }).click()
+  await expect.poll(moved).toBe(true)
+  await page.getByRole('button', { name: 'Recentrer la vue' }).click()
+  await expect.poll(moved).toBe(false)
+  await page.mouse.dblclick(655, 345)
+  await expect.poll(moved).toBe(true)
+  await page.getByRole('button', { name: 'Recentrer la vue' }).click()
+  await expect.poll(moved).toBe(false)
+
   // Vol libre : avancer au clavier, regarder à la souris, puis tout annuler.
   await page.getByRole('button', { name: 'Vol libre' }).click()
   await page.keyboard.down('KeyW')

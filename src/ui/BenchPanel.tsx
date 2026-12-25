@@ -30,6 +30,7 @@ interface Props {
   readonly onAdaptive: (adaptive: boolean) => void
   readonly flying: boolean
   readonly onFlying: (flying: boolean) => void
+  readonly onApproach: () => void
   readonly automatic: boolean
   readonly compensation: number
   readonly onToneMapping: (toneMapping: ToneMappingId) => void
@@ -111,7 +112,7 @@ export function BenchPanel(props: Props) {
             Planète d’essai, pas encore un monde simulé.{' '}
             {props.flying
               ? 'Vol : ZQSD ou flèches, Espace et C, Maj pour accélérer, glisser pour regarder.'
-              : 'Glisser pour tourner, molette pour approcher.'}
+              : 'Glisser pour tourner, molette pour zoomer, double-clic sur un lieu pour y aller.'}
           </p>
         </section>
 
@@ -177,6 +178,9 @@ export function BenchPanel(props: Props) {
             />
             Vol libre
           </label>
+          <button type="button" className="secondary" onClick={props.onApproach}>
+            Approcher la planète
+          </button>
           <label className="check">
             <input
               type="checkbox"

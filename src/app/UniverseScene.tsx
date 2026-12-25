@@ -17,10 +17,11 @@ interface Props {
   readonly onStatus: (status: SceneStatus) => void
   readonly recenter: number
   readonly flying: boolean
+  readonly approach: number
 }
 
 /** Charge la scène principale à la demande et rend compte de son état. */
-export function UniverseScene({ onStatus, recenter, flying }: Props) {
+export function UniverseScene({ onStatus, recenter, flying, approach }: Props) {
   const quality = useSettings((state) => state.quality)
   const [available] = useState(() => {
     const supported = supportsWebGl()
@@ -57,6 +58,7 @@ export function UniverseScene({ onStatus, recenter, flying }: Props) {
             onLost={onLost}
             recenter={recenter}
             flying={flying}
+            approach={approach}
           />
         </Suspense>
       </OptionalScenery>

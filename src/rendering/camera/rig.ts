@@ -1,13 +1,24 @@
-import { Euler, Spherical, Vector3, type PerspectiveCamera } from 'three'
+import {
+  Euler,
+  Quaternion,
+  Raycaster,
+  Spherical,
+  Vector2,
+  Vector3,
+  type PerspectiveCamera,
+} from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createContinuousZoom } from './continuousZoom.ts'
 import { flightDirection, flyStep, isFlightKey } from './flight.ts'
 import { orbitFromKey, zoomFromKey } from './orbit.ts'
+import { hitSphere, planTravel } from './travel.ts'
 import type { ZoomRange } from './zoom.ts'
 
 /** Radians par point de souris, en vol. */
 const LOOK = 0.0035
 const PITCH_LIMIT = Math.PI / 2 - 0.02
+/** Hauteur d'arrivée d'un voyage, en rayons de l'objet. */
+const ARRIVAL = 0.4
 
 interface Options extends ZoomRange {
   readonly smooth: boolean
@@ -35,8 +46,14 @@ export function createCameraRig(
   orbit.addEventListener('change', onChange)
   const zoom = createContinuousZoom(camera, orbit, element, {
     ...options,
-    active: () => !flying,
+    active: () => !flying && !travel,
   })
+
+  let travel: {
+    plan: ReturnType<typeof planTravel>
+    start: Quaternion
+    elapsed: number
+  } | null = null
 
   const pressed = new Set<string>()
   let boost = false
@@ -45,8 +62,88 @@ export function createCameraRig(
   const spherical = new Spherical()
   const initialNear = camera.near
 
+  const altitude = () => camera.position.length() - options.surfaceRadius
+  const fitNear = () => {
+    camera.near = Math.min(initialNear, altitude() * 0.3)
+    camera.updateProjectionMatrix()
+  }
+
+  /** Place la caméra à la fraction `t` du voyage en cours. */
+  const follow = (t: number) => {
+    if (!travel) return
+    const view = travel.plan.at(t)
+    spherical.set(options.surfaceRadius + view.altitude, view.phi, view.theta)
+    camera.position.setFromSpherical(spherical)
+    camera.lookAt(0, 0, 0)
+    // Si l'on regardait ailleurs, on se tourne vers l'objet en chemin.
+    const target = camera.quaternion.clone()
+    camera.quaternion.slerpQuaternions(travel.start, target, Math.min(1, t * 2))
+    fitNear()
+    onChange()
+  }
+
+  /** Arrivée, ou interruption par la personne : l'orbite reprend d'ici. */
+  const stopTravel = () => {
+    if (!travel) return
+    travel = null
+    orbit.enabled = !flying
+    orbit.update()
+    zoom.sync()
+    onChange()
+  }
+
+  /** Voyage jusqu'au-dessus de la direction donnée (depuis le centre). */
+  const travelTo = (direction: Vector3, height: number) => {
+    stopTravel()
+    setFlying(false)
+    // Solde l'élan d'un glissement précédent.
+    orbit.enableDamping = false
+    orbit.update()
+    orbit.enableDamping = options.smooth
+    spherical.setFromVector3(camera.position)
+    const from = { phi: spherical.phi, theta: spherical.theta, altitude: altitude() }
+    spherical.setFromVector3(direction)
+    const to = {
+      phi: spherical.phi,
+      theta: spherical.theta,
+      altitude: Math.min(options.maxAltitude, Math.max(options.minAltitude, height)),
+    }
+    travel = {
+      plan: planTravel(from, to, options.surfaceRadius),
+      start: camera.quaternion.clone(),
+      elapsed: 0,
+    }
+    orbit.enabled = false
+    // Moins d'animations demandé : on arrive directement.
+    if (options.smooth) return onChange()
+    follow(1)
+    stopTravel()
+  }
+
+  const raycaster = new Raycaster()
+  const pointer = new Vector2()
+  const onDoubleClick = (event: MouseEvent) => {
+    if (flying) return
+    const box = element.getBoundingClientRect()
+    pointer.set(
+      ((event.clientX - box.left) / box.width) * 2 - 1,
+      1 - ((event.clientY - box.top) / box.height) * 2,
+    )
+    raycaster.setFromCamera(pointer, camera)
+    const hit = hitSphere(
+      raycaster.ray.origin.toArray(),
+      raycaster.ray.direction.toArray(),
+      options.surfaceRadius,
+    )
+    if (!hit) return
+    // De près, chaque double-clic divise encore la hauteur.
+    const height = Math.min(altitude() / 2, ARRIVAL * options.surfaceRadius)
+    travelTo(new Vector3(...hit), height)
+  }
+
   const setFlying = (next: boolean) => {
     if (next === flying) return
+    stopTravel()
     flying = next
     pressed.clear()
     orbit.enabled = !flying
@@ -64,6 +161,7 @@ export function createCameraRig(
     // Ctrl et + reste le zoom de la page.
     if (event.ctrlKey || event.metaKey || event.altKey) return
     if (!isForScene(event.target)) return
+    stopTravel()
     if (flying) {
       boost = event.shiftKey
       if (!isFlightKey(event.code)) return
@@ -114,6 +212,10 @@ export function createCameraRig(
   const onPointerEnd = () => (drag = null)
 
   window.addEventListener('keydown', onKeyDown)
+  // En capture : le voyage s'arrête avant que l'orbite et le zoom réagissent.
+  element.addEventListener('wheel', stopTravel, { capture: true, passive: true })
+  element.addEventListener('pointerdown', stopTravel, { capture: true })
+  element.addEventListener('dblclick', onDoubleClick)
   window.addEventListener('keyup', onKeyUp)
   window.addEventListener('blur', release)
   element.addEventListener('pointerdown', onPointerDown)
@@ -123,8 +225,19 @@ export function createCameraRig(
 
   return {
     setFlying,
+    /** Voyage vers ce qui se trouve sous la caméra, à la hauteur d'observation. */
+    approach() {
+      travelTo(camera.position.clone(), ARRIVAL * options.surfaceRadius)
+    },
     /** À appeler à chaque image, avec le temps écoulé. */
     update(seconds: number) {
+      if (travel) {
+        travel.elapsed += seconds
+        const t = travel.elapsed / travel.plan.seconds
+        follow(Math.min(1, t))
+        if (t >= 1) stopTravel()
+        return
+      }
       if (!flying) {
         zoom.update(seconds)
         if (options.smooth) orbit.update()
@@ -141,19 +254,21 @@ export function createCameraRig(
         options,
       )
       camera.position.set(...next)
-      const altitude = camera.position.length() - options.surfaceRadius
-      camera.near = Math.min(initialNear, altitude * 0.3)
-      camera.updateProjectionMatrix()
+      fitNear()
       onChange()
     },
     /** Retour à la vue de départ, en orbite. */
     reset() {
+      stopTravel()
       setFlying(false)
       orbit.reset()
       zoom.reset()
     },
     dispose() {
       window.removeEventListener('keydown', onKeyDown)
+      element.removeEventListener('wheel', stopTravel, { capture: true })
+      element.removeEventListener('pointerdown', stopTravel, { capture: true })
+      element.removeEventListener('dblclick', onDoubleClick)
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', release)
       element.removeEventListener('pointerdown', onPointerDown)

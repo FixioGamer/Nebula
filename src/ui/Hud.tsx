@@ -12,6 +12,7 @@ interface Props {
   readonly onRecenter: () => void
   readonly flying: boolean
   readonly onToggleFlight: () => void
+  readonly onApproach: () => void
   /** Contrôles affichés en bas, même quand les informations sont masquées. */
   readonly children?: ReactNode
 }
@@ -39,6 +40,7 @@ export function Hud({
   onRecenter,
   flying,
   onToggleFlight,
+  onApproach,
   children,
 }: Props) {
   const [visible, setVisible] = useState(true)
@@ -69,6 +71,11 @@ export function Hud({
             }}
           >
             {flying ? 'Revenir en orbite' : 'Vol libre'}
+          </button>
+        )}
+        {sceneStatus === 'ready' && (
+          <button type="button" className="secondary" onClick={onApproach}>
+            Approcher l’objet
           </button>
         )}
         {sceneStatus === 'ready' && (
@@ -105,7 +112,7 @@ export function Hud({
               <p className="muted">
                 {flying
                   ? 'Vol : ZQSD ou flèches pour avancer, Espace et C pour monter ou descendre, Maj pour accélérer, glisser pour regarder.'
-                  : 'Glisser ou flèches pour tourner, molette ou + et − pour zoomer.'}
+                  : 'Glisser ou flèches pour tourner, molette ou + et − pour zoomer, double-clic pour s’approcher d’un point.'}
               </p>
             )}
           </section>

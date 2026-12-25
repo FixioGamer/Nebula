@@ -10,9 +10,11 @@ interface Props {
   readonly flying: boolean
   /** Chaque nouvelle valeur ramène la caméra à sa position de départ. */
   readonly recenter: number
+  /** Chaque nouvelle valeur lance un voyage vers l'objet. */
+  readonly approach: number
 }
 
-export function OrbitCamera({ smooth, flying, recenter }: Props) {
+export function OrbitCamera({ smooth, flying, recenter, approach }: Props) {
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
@@ -38,6 +40,11 @@ export function OrbitCamera({ smooth, flying, recenter }: Props) {
   useEffect(() => {
     rig.current?.setFlying(flying)
   }, [flying, camera, canvas, smooth])
+
+  // Après le changement de mode : un voyage se fait toujours en orbite.
+  useEffect(() => {
+    if (approach > 0) rig.current?.approach()
+  }, [approach])
 
   // Le pas est borné : pas de saut au retour d'un onglet caché.
   useFrame((_, delta) => rig.current?.update(Math.min(delta, 0.1)))

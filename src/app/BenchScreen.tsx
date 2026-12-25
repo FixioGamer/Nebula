@@ -182,6 +182,11 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
         onAdaptive={setAdaptive}
         flying={flying}
         onFlying={setFlying}
+        onApproach={() => {
+          setFlying(false)
+          bench.current?.setFlying(false)
+          bench.current?.approach()
+        }}
         automatic={automatic}
         compensation={compensation}
         onToneMapping={setToneMapping}
