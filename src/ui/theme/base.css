@@ -290,6 +290,11 @@ main.hud > * {
   pointer-events: auto;
 }
 
+/* L'espace entre les panneaux du bas laisse passer la souris vers la scène. */
+main.hud > .hud-bottom {
+  pointer-events: none;
+}
+
 .readout {
   box-sizing: border-box;
   width: min(22rem, 100%);
@@ -410,4 +415,8 @@ main:focus {
   align-items: center;
   gap: var(--space-1);
   margin-bottom: var(--space-2);
+}
+
+.hud-bottom > * {
+  pointer-events: auto;
 }

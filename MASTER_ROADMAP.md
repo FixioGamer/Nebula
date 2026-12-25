@@ -2,7 +2,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 21 terminées, 10 partielles, 409 à faire. Les étapes sont suivies dans l'ordre des numéros.
+État mesuré sur le code : 22 terminées, 10 partielles, 408 à faire. Les étapes sont suivies dans l'ordre des numéros.
 
 ## Phase 01 — Architecture et consolidation
 
@@ -62,22 +62,22 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 | 037   | Ombres                                | terminée  |
 | 038   | Post-traitement mesuré                | terminée  |
 | 039   | Ressources GPU et cycle de vie        | terminée  |
-| 040   | Qualité adaptée au matériel           | partielle |
+| 040   | Qualité adaptée au matériel           | terminée  |
 
 ## Phase 05 — Caméras, échelles et navigation
 
-| Étape | Titre                      | État    |
-| ----- | -------------------------- | ------- |
-| 041   | Caméra orbitale            | à faire |
-| 042   | Zoom continu               | à faire |
-| 043   | Vol libre                  | à faire |
-| 044   | Approche d'une cible       | à faire |
-| 045   | Inertie et confort         | à faire |
-| 046   | Champ de vision naturel    | à faire |
-| 047   | Sélection d'objets         | à faire |
-| 048   | Changement d'échelle       | à faire |
-| 049   | Clavier, souris et manette | à faire |
-| 050   | Repères de distance        | à faire |
+| Étape | Titre                      | État      |
+| ----- | -------------------------- | --------- |
+| 041   | Caméra orbitale            | partielle |
+| 042   | Zoom continu               | à faire   |
+| 043   | Vol libre                  | à faire   |
+| 044   | Approche d'une cible       | à faire   |
+| 045   | Inertie et confort         | à faire   |
+| 046   | Champ de vision naturel    | à faire   |
+| 047   | Sélection d'objets         | à faire   |
+| 048   | Changement d'échelle       | à faire   |
+| 049   | Clavier, souris et manette | à faire   |
+| 050   | Repères de distance        | à faire   |
 
 ## Phase 06 — Coordonnées et distances extrêmes
 

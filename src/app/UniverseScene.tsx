@@ -15,10 +15,11 @@ export type SceneStatus = 'loading' | 'ready' | 'unavailable'
 
 interface Props {
   readonly onStatus: (status: SceneStatus) => void
+  readonly recenter: number
 }
 
 /** Charge la scène principale à la demande et rend compte de son état. */
-export function UniverseScene({ onStatus }: Props) {
+export function UniverseScene({ onStatus, recenter }: Props) {
   const quality = useSettings((state) => state.quality)
   const [available] = useState(() => {
     const supported = supportsWebGl()
@@ -44,7 +45,11 @@ export function UniverseScene({ onStatus }: Props) {
   if (losses > MAX_LOSSES) return null
 
   return (
-    <div className="scenery" aria-hidden="true">
+    <div
+      className="scenery"
+      role="img"
+      aria-label="Vue 3D : flèches pour tourner, plus et moins pour zoomer"
+    >
       <OptionalScenery onFailure={onFailure}>
         <Suspense fallback={null}>
           {/* Certains réglages exigent un nouveau rendu 3D. */}
@@ -53,6 +58,7 @@ export function UniverseScene({ onStatus }: Props) {
             quality={quality}
             onReady={onReady}
             onLost={onLost}
+            recenter={recenter}
           />
         </Suspense>
       </OptionalScenery>

@@ -5,15 +5,15 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-040 — Qualité adaptée au matériel : livrée le 2026-12-25, à vérifier sur la machine cible.
+041 — Caméra orbitale : livrée le 2026-12-25, à vérifier sur la machine cible.
 
 ## Avancement
 
-21 étapes terminées, 10 partielles (dont 040), 409 à faire, sur 440 (détail dans MASTER_ROADMAP.md).
+22 étapes terminées, 10 partielles (dont 041), 408 à faire, sur 440 (détail dans MASTER_ROADMAP.md).
 
 ## Fonctionnalités opérationnelles
 
-Projet qui démarre et se compile. Banc d’essai graphique (#/banc) : planète d’essai générée par graine (textures calculées en Web Worker), atmosphère Rayleigh et Mie, matières distinctes (eau, herbe, forêt, sable, roche, neige), ombres des nuages et du relief (désactivables), Soleil visible, éclat lumineux (désactivable) et temps de la carte graphique affiché, relance après réinitialisation de la carte graphique (banc et scène d'univers), résolution automatique dans le banc, choix de la courbe de couleurs, exposition automatique mesurée sur la scène avec correction manuelle. Scène d’univers et banc passent par une même chaîne HDR (WebGPU, repli WebGL 2). `npm run check` (types, lint, format, 84 tests), relancé avec la compilation par GitHub à chaque envoi, sous Linux et Windows. `npm run test:e2e` rejoue dans Chrome la création, la réouverture et la suppression d’un univers ; GitHub le lance aussi et garde les traces sept jours en cas d’échec. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique enregistrée (décor, scène d'univers, réglages de départ du banc). Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor. À l'ouverture d'un univers : scène 3D principale (fond étoilé, cercles de repère, objet témoin en rotation), sans contrôle de caméra pour l'instant.
+Projet qui démarre et se compile. Banc d’essai graphique (#/banc) : planète d’essai générée par graine (textures calculées en Web Worker), atmosphère Rayleigh et Mie, matières distinctes (eau, herbe, forêt, sable, roche, neige), ombres des nuages et du relief (désactivables), Soleil visible, éclat lumineux (désactivable) et temps de la carte graphique affiché, relance après réinitialisation de la carte graphique (banc et scène d'univers), résolution automatique dans le banc, choix de la courbe de couleurs, exposition automatique mesurée sur la scène avec correction manuelle. Scène d’univers et banc passent par une même chaîne HDR (WebGPU, repli WebGL 2). `npm run check` (types, lint, format, 87 tests), relancé avec la compilation par GitHub à chaque envoi, sous Linux et Windows. `npm run test:e2e` rejoue dans Chrome la création, la réouverture et la suppression d’un univers ; GitHub le lance aussi et garde les traces sept jours en cas d’échec. Journal, écran d'erreur avec rechargement, capture des erreurs globales. Sauvegarde locale des univers et des réglages. Navigation par adresses (Précédent et rechargement conservés). Horloge simulée par univers (pause, dix vitesses de 0,1 seconde à un milliard d'années par seconde, enregistrée). Fiche d'inspection de l'univers. Ouverture d'un univers avec un HUD (nom, graine, date, images par seconde mesurées). Fenêtre des paramètres : qualité graphique enregistrée (décor, scène d'univers, réglages de départ du banc). Création d'un univers (nom, graine) avec contrôle des champs. Bibliothèque d'univers : liste les sauvegardes, supprime après confirmation. Barre de chargement basée sur le travail réel (polices, moteur 3D, étoiles, première image). Écran de démarrage avec galaxie spirale barrée animée (décor 3D, immobile si le système demande moins d'animations, masqué sans WebGL). La qualité choisie s’applique à ce décor. À l'ouverture d'un univers : scène 3D principale (fond étoilé, cercles de repère, objet témoin en rotation), caméra orbitale (souris, tactile, clavier, recentrage).
 
 ## Fonctionnalités incomplètes
 
@@ -51,4 +51,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Après vérification et validation de 040 : 041 (caméra orbitale). Ordre des numéros.
+Après vérification et validation de 041 : 042 (zoom continu). Ordre des numéros.

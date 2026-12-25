@@ -9,6 +9,7 @@ interface Props {
   readonly inspection: Inspection
   readonly onOpenSettings: () => void
   readonly onBack: () => void
+  readonly onRecenter: () => void
   /** Contrôles affichés en bas, même quand les informations sont masquées. */
   readonly children?: ReactNode
 }
@@ -33,6 +34,7 @@ export function Hud({
   inspection,
   onOpenSettings,
   onBack,
+  onRecenter,
   children,
 }: Props) {
   const [visible, setVisible] = useState(true)
@@ -52,6 +54,11 @@ export function Hud({
         >
           Inspecter
         </button>
+        {sceneStatus === 'ready' && (
+          <button type="button" className="secondary" onClick={onRecenter}>
+            Recentrer la vue
+          </button>
+        )}
         <button type="button" className="secondary" onClick={onOpenSettings}>
           Paramètres
         </button>
@@ -77,6 +84,11 @@ export function Hud({
               <dd>{frameRate ?? 'mesure en cours'}</dd>
             </dl>
             <p className="muted">{SCENE_NOTES[sceneStatus]}</p>
+            {sceneStatus === 'ready' && (
+              <p className="muted">
+                Glisser ou flèches pour tourner, molette ou + et − pour zoomer.
+              </p>
+            )}
           </section>
         )}
         {children}

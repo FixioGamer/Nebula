@@ -120,3 +120,40 @@ test('la scène d’univers repart après une perte de la carte graphique', asyn
   await expect(page.locator('#ancien')).toHaveCount(0)
   expect(errors).toEqual([])
 })
+
+test('la caméra tourne autour de la scène et se recentre', async ({ page }) => {
+  // Sans animations, deux vues identiques donnent la même image.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/creer')
+  await page.getByLabel('Nom').fill('Orbite')
+  await page.getByRole('button', { name: 'Créer l’univers' }).click()
+  await page.getByRole('button', { name: 'Ouvrir Orbite' }).click()
+  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await page.getByRole('button', { name: 'Masquer les informations' }).click()
+
+  // Une bande au centre, loin des boutons et de l'horloge.
+  const view = () =>
+    page.screenshot({ clip: { x: 340, y: 160, width: 600, height: 300 } })
+  await page.waitForTimeout(1000)
+  const start = await view()
+  const moved = async () => !(await view()).equals(start)
+
+  await page.mouse.move(400, 300)
+  await page.mouse.down()
+  await page.mouse.move(600, 360, { steps: 5 })
+  await page.mouse.up()
+  await expect.poll(moved).toBe(true)
+  await page.getByRole('button', { name: 'Recentrer la vue' }).click()
+  await expect.poll(moved).toBe(false)
+
+  await page.locator('canvas').focus()
+  await page.evaluate('document.activeElement.blur()')
+  await page.keyboard.press('ArrowLeft')
+  await expect.poll(moved).toBe(true)
+  await page.getByRole('button', { name: 'Recentrer la vue' }).click()
+  await expect.poll(moved).toBe(false)
+
+  await page.mouse.move(600, 300)
+  await page.mouse.wheel(0, -300)
+  await expect.poll(moved).toBe(true)
+})

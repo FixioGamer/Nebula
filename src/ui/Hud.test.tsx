@@ -16,6 +16,7 @@ describe('HUD', () => {
         inspection={{ kind: 'Univers', name: 'Fiche Alpha', sections: [] }}
         onOpenSettings={() => {}}
         onBack={onBack}
+        onRecenter={() => undefined}
       />,
     )
     for (const text of ['Alpha', 'abc', '60']) {

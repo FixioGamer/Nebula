@@ -141,3 +141,7 @@ Quitter le banc libère tout : la mémoire graphique comptée par le moteur pass
 ## Qualité adaptée au matériel (étape 040)
 
 La qualité choisie fixe les réglages de départ (textures, atmosphère, ombres, éclat). En plus, la résolution s'ajuste une fois par seconde entre 50 et 100 % : d'après le temps de la carte graphique (visé 12 ms), sinon d'après les images par seconde. Pas de détection automatique du modèle de carte : la mesure est plus fiable qu'une liste de noms. La scène d'univers ne s'adapte pas encore.
+
+## Caméra orbitale (étape 041)
+
+OrbitControls de three.js pour la souris et le tactile ; clavier écrit à part (flèches, + et −), actif seulement quand aucun contrôle n'a le focus. Distance limitée de 2,5 à 40, pas de déplacement latéral. Zoom continu, vol libre et approche d'une cible relèvent des étapes 042 à 044. La validation de 040 est le « Continue » du porteur du projet, sans capture depuis sa machine.

@@ -15,6 +15,7 @@ import {
 import { generateBackdrop } from '../intro/galaxyData.ts'
 import { applyLook, createRenderer } from '../pipeline/renderer.ts'
 import { RING_RADII, ringPositions } from './layout.ts'
+import { OrbitCamera } from './OrbitCamera.tsx'
 
 /** Secondes pour un tour de l'objet témoin. */
 const TURN_DURATION = 30
@@ -115,10 +116,12 @@ interface Props {
   readonly onReady: () => void
   /** La carte graphique a été réinitialisée. */
   readonly onLost: () => void
+  /** Augmente à chaque demande de recentrage. */
+  readonly recenter: number
 }
 
 /** La scène 3D d'un univers : le socle du moteur graphique. */
-export default function MainScene({ quality, onReady, onLost }: Props) {
+export default function MainScene({ quality, onReady, onLost, recenter }: Props) {
   const moving = !useSyncExternalStore(
     subscribeMotion,
     () => window.matchMedia(reducedMotion).matches,
@@ -150,6 +153,7 @@ export default function MainScene({ quality, onReady, onLost }: Props) {
       <Starfield count={STAR_COUNTS[quality]} />
       <Rings />
       <Witness moving={moving} />
+      <OrbitCamera smooth={moving} recenter={recenter} />
       <FirstFrame onReady={onReady} />
     </Canvas>
   )

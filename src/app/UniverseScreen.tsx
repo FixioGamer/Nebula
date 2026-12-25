@@ -19,14 +19,16 @@ export function UniverseScreen(props: Props) {
   const time = useClock(props.universe.id)
   const [scene, setScene] = useState<SceneStatus>(() => 'loading')
   const frameRate = useFrameRate()
+  const [recenter, setRecenter] = useState(0)
 
   return (
     <>
-      <UniverseScene onStatus={setScene} />
+      <UniverseScene onStatus={setScene} recenter={recenter} />
       <Hud
         {...props}
         sceneStatus={scene}
         frameRate={frameRate}
+        onRecenter={() => setRecenter((count) => count + 1)}
         inspection={describeUniverse(
           props.universe,
           openedAt,
