@@ -1,10 +1,12 @@
 import { Vector2 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { adaptStops, stopsToExposure } from '../pipeline/exposure.ts'
+import { createLightMeter } from '../pipeline/lightMeter.ts'
 import {
   applyLook,
   backendName,
   createRenderer,
-  type Look,
+  type CameraLook,
 } from '../pipeline/renderer.ts'
 import { createTslAtmosphere } from './atmosphereTsl.ts'
 import type { PlanetMaps } from './planetMaps.ts'
@@ -16,7 +18,7 @@ export interface BenchOptions {
   readonly steps: number
   readonly maxPixelRatio: number
   readonly moving: boolean
-  readonly look: Look
+  readonly look: CameraLook
   readonly onFrame: (time: number) => void
 }
 
@@ -24,13 +26,18 @@ export interface Bench {
   /** Technique graphique réellement utilisée. */
   readonly backend: string
   readonly resolution: string
-  setLook(look: Look): void
+  /** Exposition appliquée, en crans. */
+  readonly stops: number
+  setLook(look: CameraLook): void
   dispose(): void
 }
 
 export async function createBench(options: BenchOptions): Promise<Bench> {
   const renderer = await createRenderer({ antialias: true })
-  applyLook(renderer, options.look)
+  let look = options.look
+  let adapted = 0
+  let stops = 0
+  const meter = createLightMeter(renderer)
   const planet = createPlanetScene(options.maps, createTslAtmosphere(options.steps))
   const canvas = renderer.domElement
   const { container } = options
@@ -58,10 +65,22 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     if (options.moving && previous !== null) {
       planet.rotate(Math.min((time - previous) / 1000, 0.1))
     }
+    const elapsed = previous === null ? 0 : (time - previous) / 1000
     previous = time
     // La rotation ralentit près du sol pour rester maîtrisable.
     controls.rotateSpeed = Math.min(1, (planet.camera.position.length() - 1) / 2)
     controls.update()
+    if (look.automatic) {
+      meter.update(planet.scene, planet.camera, time)
+      adapted = adaptStops(adapted, meter.stops ?? adapted, Math.min(elapsed, 0.5))
+    } else {
+      adapted = 0
+    }
+    stops = adapted + look.compensation
+    applyLook(renderer, {
+      toneMapping: look.toneMapping,
+      exposure: stopsToExposure(stops),
+    })
     renderer.render(planet.scene, planet.camera)
     options.onFrame(time)
   })
@@ -71,10 +90,14 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     get resolution() {
       return `${canvas.width} × ${canvas.height}`
     },
-    setLook: (look) => applyLook(renderer, look),
+    get stops() {
+      return stops
+    },
+    setLook: (next) => (look = next),
     dispose() {
       cancelAnimationFrame(frame)
       controls.dispose()
+      meter.dispose()
       planet.dispose()
       void renderer.dispose()
       canvas.remove()

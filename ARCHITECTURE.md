@@ -64,3 +64,7 @@ src/simulation/procedural/address.ts : galaxie, système, étoile ou planète, l
 ## Chaîne de rendu (étape 033)
 
 createRenderer et applyLook (src/rendering/pipeline) sont utilisés par la scène d'univers (via React Three Fiber) et par le banc.
+
+## Exposition
+
+`rendering/pipeline/exposure.ts` calcule l'exposition (fonctions pures, testées) ; `lightMeter.ts` relit une petite image HDR de la scène. Le rendu vers une cible ne reçoit ni courbe ni exposition : la mesure reste linéaire.

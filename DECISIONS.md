@@ -113,3 +113,7 @@ Demande du porteur du projet : suivre l'ordre des étapes et compléter les manq
 ## Chaîne HDR et courbe de couleurs (étape 033)
 
 src/rendering/pipeline : moteur WebGPU, tampons 16 bits flottants, une seule courbe en sortie. ACES par défaut après comparaison des captures (AgX paraît voilé, le neutre plus sombre). La version GLSL du banc est retirée.
+
+## Exposition automatique (étape 034)
+
+La lumière est mesurée cinq fois par seconde sur une image HDR de 64 x 36 pixels : moyenne géométrique des zones éclairées (le vide noir est ignoré), plafonnée pour ne pas brûler les zones claires, puis adaptation progressive, plus rapide vers la lumière que vers l'obscurité. Bornes : de -2 à +2,5 crans. Ce n'est pas un modèle de l'œil, seulement une approximation de son adaptation. La validation de 033 est le « Continue » du porteur du projet, sans capture depuis sa machine.

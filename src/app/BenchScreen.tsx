@@ -55,17 +55,18 @@ export function BenchScreen({ onBack }: Props) {
   const { maps, progress, failed } = usePlanetMaps(quality === 'low' ? 1024 : 2048)
   const [toneMapping, setToneMapping] = useState<ToneMappingId>(DEFAULT_TONE_MAPPING)
   const [steps, setSteps] = useState(32)
-  const [exposure, setExposure] = useState(1)
+  const [automatic, setAutomatic] = useState(true)
+  const [compensation, setCompensation] = useState(0)
   const [report, setReport] = useState<BenchReport>({ status: 'loading' })
   const container = useRef<HTMLDivElement>(null)
   const bench = useRef<Bench | null>(null)
-  const lookRef = useRef({ toneMapping, exposure })
+  const lookRef = useRef({ toneMapping, automatic, compensation })
   const [card] = useState(graphicsCardName)
 
   useEffect(() => {
-    lookRef.current = { toneMapping, exposure }
+    lookRef.current = { toneMapping, automatic, compensation }
     bench.current?.setLook(lookRef.current)
-  }, [toneMapping, exposure])
+  }, [toneMapping, automatic, compensation])
 
   useEffect(() => {
     const element = container.current
@@ -92,6 +93,7 @@ export function BenchScreen({ onBack }: Props) {
               backend: created.backend,
               resolution: created.resolution,
               frameRate: rate,
+              stops: created.stops,
             })
           },
         }),
@@ -121,10 +123,12 @@ export function BenchScreen({ onBack }: Props) {
         card={card}
         toneMapping={toneMapping}
         steps={steps}
-        exposure={exposure}
+        automatic={automatic}
+        compensation={compensation}
         onToneMapping={setToneMapping}
         onSteps={setSteps}
-        onExposure={setExposure}
+        onAutomatic={setAutomatic}
+        onCompensation={setCompensation}
         onBack={onBack}
       />
     </>

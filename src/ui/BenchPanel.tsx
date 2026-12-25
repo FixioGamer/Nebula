@@ -8,6 +8,8 @@ export type BenchReport =
       readonly backend: string
       readonly resolution: string
       readonly frameRate: number
+      /** Exposition appliquée, en crans. */
+      readonly stops: number
     }
 
 interface Props {
@@ -17,12 +19,19 @@ interface Props {
   readonly card: string
   readonly toneMapping: ToneMappingId
   readonly steps: number
-  readonly exposure: number
+  readonly automatic: boolean
+  readonly compensation: number
   readonly onToneMapping: (toneMapping: ToneMappingId) => void
   readonly onSteps: (steps: number) => void
-  readonly onExposure: (exposure: number) => void
+  readonly onAutomatic: (automatic: boolean) => void
+  readonly onCompensation: (compensation: number) => void
   readonly onBack: () => void
 }
+
+const stopsFormat = new Intl.NumberFormat('fr-FR', {
+  maximumFractionDigits: 1,
+  signDisplay: 'exceptZero',
+})
 
 const LABELS: Record<ToneMappingId, string> = {
   agx: 'Doux (AgX)',
@@ -31,7 +40,7 @@ const LABELS: Record<ToneMappingId, string> = {
 }
 
 export function BenchPanel(props: Props) {
-  const { preparation, report, card, toneMapping, steps, exposure } = props
+  const { preparation, report, card, toneMapping, steps, automatic, compensation } = props
 
   return (
     <main className="hud">
@@ -60,6 +69,8 @@ export function BenchPanel(props: Props) {
             <dl>
               <dt>Images par seconde</dt>
               <dd>{report.frameRate}</dd>
+              <dt>Exposition</dt>
+              <dd>{stopsFormat.format(report.stops)} cran</dd>
               <dt>Technique</dt>
               <dd>{report.backend}</dd>
               <dt>Résolution</dt>
@@ -100,15 +111,23 @@ export function BenchPanel(props: Props) {
               </option>
             ))}
           </select>
-          <label htmlFor="exposure">Exposition</label>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={automatic}
+              onChange={(event) => props.onAutomatic(event.target.checked)}
+            />
+            Exposition automatique
+          </label>
+          <label htmlFor="exposure">Correction de l’exposition</label>
           <input
             id="exposure"
             type="range"
-            min={0.4}
+            min={-2}
             max={2}
-            step={0.05}
-            value={exposure}
-            onChange={(event) => props.onExposure(Number(event.target.value))}
+            step={0.1}
+            value={compensation}
+            onChange={(event) => props.onCompensation(Number(event.target.value))}
           />
         </section>
       </div>

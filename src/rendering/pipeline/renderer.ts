@@ -24,6 +24,14 @@ export interface Look {
   readonly exposure: number
 }
 
+export interface CameraLook {
+  readonly toneMapping: ToneMappingId
+  /** Exposition mesurée sur la scène, ou fixe. */
+  readonly automatic: boolean
+  /** Correction voulue, en crans. */
+  readonly compensation: number
+}
+
 export function applyLook(
   renderer: {
     toneMapping: ToneMapping

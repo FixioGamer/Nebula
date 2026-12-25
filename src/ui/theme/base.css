@@ -400,3 +400,14 @@ main:focus {
 .readout select {
   margin-bottom: var(--space-2);
 }
+
+.readout label.check input {
+  width: auto;
+}
+
+.readout label.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
