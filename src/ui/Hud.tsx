@@ -8,6 +8,7 @@ interface Props {
   readonly sceneStatus: 'loading' | 'ready' | 'unavailable'
   readonly inspection: Inspection
   readonly onOpenSettings: () => void
+  readonly onOpenHelp: () => void
   readonly onBack: () => void
   readonly onRecenter: () => void
   readonly flying: boolean
@@ -38,6 +39,7 @@ export function Hud({
   sceneStatus,
   inspection,
   onOpenSettings,
+  onOpenHelp,
   onBack,
   onRecenter,
   flying,
@@ -88,6 +90,9 @@ export function Hud({
         )}
         <button type="button" className="secondary" onClick={onOpenSettings}>
           Paramètres
+        </button>
+        <button type="button" className="secondary" onClick={onOpenHelp}>
+          Commandes
         </button>
         <button type="button" className="secondary" onClick={() => setVisible(!visible)}>
           {visible ? 'Masquer les informations' : 'Afficher les informations'}

@@ -13,6 +13,7 @@ import { UniverseScene, type SceneStatus } from './UniverseScene.tsx'
 interface Props {
   readonly universe: StoredUniverse
   readonly onOpenSettings: () => void
+  readonly onOpenHelp: () => void
   readonly onBack: () => void
 }
 

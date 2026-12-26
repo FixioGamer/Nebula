@@ -51,6 +51,7 @@ function usePlanetMaps(width: number) {
 
 interface Props {
   readonly onBack: () => void
+  readonly onOpenHelp: () => void
 }
 
 export function BenchScreen(props: Props) {
@@ -59,7 +60,11 @@ export function BenchScreen(props: Props) {
   return <Bench3D key={quality} quality={quality} {...props} />
 }
 
-function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }) {
+function Bench3D({
+  onBack,
+  onOpenHelp,
+  quality,
+}: Props & { readonly quality: QualityLevel }) {
   // La qualité choisie dans les paramètres fixe les réglages de départ.
   const preset = GRAPHICS_PRESETS[quality]
   const { maxPixelRatio, antialias } = preset
@@ -188,7 +193,7 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
 
   return (
     <>
-      <div ref={container} className="scenery" />
+      <section ref={container} className="scenery" aria-label="Vue 3D" />
       <BenchPanel
         preparation={failed ? 'failed' : maps ? null : progress}
         report={report}
@@ -216,6 +221,7 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
         onCompensation={setCompensation}
         onRestart={() => setAttempt((count) => count + 1)}
         onBack={onBack}
+        onOpenHelp={onOpenHelp}
         selection={
           <SelectionPanel
             objects={BENCH_OBJECTS}

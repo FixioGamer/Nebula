@@ -364,6 +364,31 @@ main.hud > .hud-bottom {
   margin: 0;
 }
 
+/* Lu par les lecteurs d'écran, sans être affiché. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.commands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.commands dt {
+  color: var(--color-haze);
+}
+
+.commands dd {
+  margin: 0;
+}
+
 main:focus {
   outline: none;
 }

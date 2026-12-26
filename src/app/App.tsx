@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import { APP_CONFIG, DEFAULT_SETTINGS } from '../config/index.ts'
 import { BenchScreen } from './BenchScreen.tsx'
+import { CommandsWindow } from '../ui/CommandsWindow.tsx'
 import { Logo } from '../ui/Logo.tsx'
 import { SettingsWindow } from '../ui/SettingsWindow.tsx'
 import { LibraryScreen } from './LibraryScreen.tsx'
@@ -19,6 +20,22 @@ function App() {
   const [settingsHash, setSettingsHash] = useState<string | null>(null)
   const settingsOpen = settingsHash === hash
   const openSettings = () => setSettingsHash(hash)
+  const [helpHash, setHelpHash] = useState<string | null>(null)
+  const helpOpen = helpHash === hash
+  const openHelp = () => setHelpHash(hash)
+  const hasView = route.screen === 'universe' || route.screen === 'bench'
+
+  useEffect(() => {
+    if (!hasView) return
+    const onKey = (event: KeyboardEvent) => {
+      // Ni dans un champ de saisie, ni par-dessus une autre fenêtre.
+      if (event.key !== '?' || document.querySelector('dialog[open]')) return
+      if (event.target instanceof HTMLInputElement) return
+      setHelpHash(hash)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [hasView, hash])
   const settings = useSavedSettings()
   const [sceneryUnavailable, setSceneryUnavailable] = useState(false)
   const onUnavailable = useCallback(() => setSceneryUnavailable(true), [])
@@ -36,6 +53,7 @@ function App() {
       {settings.ready && route.screen !== 'universe' && route.screen !== 'bench' && (
         <IntroBackground onUpdate={update} onUnavailable={onUnavailable} />
       )}
+      {helpOpen && <CommandsWindow onClose={() => setHelpHash(null)} />}
       {settingsOpen && (
         <SettingsWindow
           quality={settings.quality}
@@ -51,7 +69,7 @@ function App() {
         />
       )}
       {route.screen === 'bench' && settings.ready && (
-        <BenchScreen onBack={() => navigate({ screen: 'start' })} />
+        <BenchScreen onBack={() => navigate({ screen: 'start' })} onOpenHelp={openHelp} />
       )}
       {route.screen === 'library' && (
         <LibraryScreen
@@ -72,6 +90,7 @@ function App() {
           key={route.id}
           id={route.id}
           onOpenSettings={openSettings}
+          onOpenHelp={openHelp}
           onBack={() => navigate({ screen: 'library' })}
         />
       )}

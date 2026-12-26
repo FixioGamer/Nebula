@@ -15,6 +15,7 @@ describe('HUD', () => {
         frameRate={60}
         inspection={{ kind: 'Univers', name: 'Fiche Alpha', sections: [] }}
         onOpenSettings={() => {}}
+        onOpenHelp={() => {}}
         onBack={onBack}
         onRecenter={() => undefined}
         flying={false}

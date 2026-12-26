@@ -40,6 +40,7 @@ interface Props {
   readonly onCompensation: (compensation: number) => void
   readonly onRestart: () => void
   readonly onBack: () => void
+  readonly onOpenHelp: () => void
   /** Fiche de l'objet sélectionné. */
   readonly selection?: ReactNode
 }
@@ -65,6 +66,9 @@ export function BenchPanel(props: Props) {
       <div className="actions">
         <button type="button" className="secondary" onClick={props.onBack}>
           Retour à l’accueil
+        </button>
+        <button type="button" className="secondary" onClick={props.onOpenHelp}>
+          Commandes
         </button>
       </div>
 

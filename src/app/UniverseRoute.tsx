@@ -5,11 +5,12 @@ import { useUniverseLibrary } from './useUniverseLibrary.ts'
 interface Props {
   readonly id: string
   readonly onOpenSettings: () => void
+  readonly onOpenHelp: () => void
   readonly onBack: () => void
 }
 
 /** Retrouve l'univers désigné par l'adresse. */
-export function UniverseRoute({ id, onOpenSettings, onBack }: Props) {
+export function UniverseRoute({ id, onOpenSettings, onOpenHelp, onBack }: Props) {
   const { state } = useUniverseLibrary()
 
   if (state.status === 'loading') {
@@ -25,6 +26,11 @@ export function UniverseRoute({ id, onOpenSettings, onBack }: Props) {
     )
   }
   return (
-    <UniverseScreen universe={universe} onOpenSettings={onOpenSettings} onBack={onBack} />
+    <UniverseScreen
+      universe={universe}
+      onOpenSettings={onOpenSettings}
+      onOpenHelp={onOpenHelp}
+      onBack={onBack}
+    />
   )
 }

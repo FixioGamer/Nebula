@@ -59,7 +59,7 @@ export function UniverseScene({
   if (losses > MAX_LOSSES) return null
 
   return (
-    <div className="scenery" role="img" aria-label="Vue 3D">
+    <section className="scenery" aria-label="Vue 3D">
       <OptionalScenery onFailure={onFailure}>
         <Suspense fallback={null}>
           {/* Certains réglages exigent un nouveau rendu 3D. */}
@@ -77,6 +77,6 @@ export function UniverseScene({
           />
         </Suspense>
       </OptionalScenery>
-    </div>
+    </section>
   )
 }

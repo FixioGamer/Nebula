@@ -195,3 +195,7 @@ Les domaines de la simulation forment une liste ordonnée (domains.json) : un do
 ## Bibliothèque : recherche, vignettes, renommage (étape 018)
 
 La vignette est un motif tiré de la graine, annoncé comme tel : les univers n'ont pas encore de contenu à photographier. Renommer ne change ni la graine ni l'identifiant. La validation de 010 est le « Continue » du porteur du projet.
+
+## Accessibilité et commandes (étape 019)
+
+La liste des commandes est écrite dans ui/CommandsWindow.tsx et doit suivre rendering/camera. Le contrôle automatique (axe) ne couvre qu'une partie des défauts : aucun essai avec un lecteur d'écran réel n'a été fait. La manette relève de l'étape 049. La validation de 018 est le « Continue » du porteur du projet.

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 // Toute erreur dans la page fait échouer le test.
@@ -236,4 +237,39 @@ test('un univers se renomme et se retrouve par la recherche', async ({ page }) =
   await page.getByRole('searchbox').fill('cassiopee')
   await expect(page.getByRole('button', { name: 'Ouvrir Cassiopée' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Ouvrir Andromède' })).toHaveCount(0)
+})
+
+/** Défauts d'accessibilité détectables automatiquement. */
+async function problems(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  return violations.map(
+    ({ id, nodes }) => `${id} : ${nodes.map((node) => node.target.join(' ')).join(', ')}`,
+  )
+}
+
+test('les écrans passent le contrôle d’accessibilité', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Créer un univers' })).toBeVisible()
+  expect(await problems(page)).toEqual([])
+  await page.getByRole('button', { name: 'Paramètres' }).click()
+  expect(await problems(page)).toEqual([])
+
+  await createUniverse(page, 'Accès', '1')
+  expect(await problems(page)).toEqual([])
+  await page.getByRole('button', { name: 'Ouvrir Accès' }).click()
+  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  expect(await problems(page)).toEqual([])
+
+  await page.evaluate('document.activeElement.blur()')
+  await page.keyboard.press('?')
+  await expect(page.getByRole('dialog', { name: 'Commandes' })).toBeVisible()
+  expect(await problems(page)).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+
+  await page.goto('/#/banc')
+  const measures = page.getByRole('region', { name: 'Mesures' })
+  await expect(measures.getByText(/WebG/)).toBeVisible({ timeout: 45_000 })
+  expect(await problems(page)).toEqual([])
 })

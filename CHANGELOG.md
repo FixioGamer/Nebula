@@ -56,3 +56,4 @@
 - Étape 009 : réglages déclarés en un seul endroit, préréglages complets, détail de chaque qualité et retour aux réglages d'origine.
 - Étape 010 : ordre des dépendances entre domaines de la simulation, vérifié ; documentation d'architecture réécrite.
 - Étape 018 : recherche (nom ou graine), vignettes tirées de la graine et renommage dans la bibliothèque.
+- Étape 019 : fenêtre des commandes, sélection annoncée, vue 3D déclarée comme zone de la page, contrôle automatique d'accessibilité.
