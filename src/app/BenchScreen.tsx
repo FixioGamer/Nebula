@@ -58,7 +58,8 @@ function download(blob: Blob, name: string) {
   link.href = url
   link.download = name
   link.click()
-  URL.revokeObjectURL(url)
+  // Le navigateur peut ouvrir le flux après le retour de click().
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000)
 }
 
 interface Props {

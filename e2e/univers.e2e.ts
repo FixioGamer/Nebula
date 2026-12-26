@@ -333,6 +333,10 @@ test('le banc propose des vues fixes et enregistre une capture', async ({ page }
 test('le mode photo masque les panneaux, garde le cadrage et exporte un PNG', async ({
   page,
 }) => {
+  // Le mode photo suspend la réduction de résolution, y compris sans GPU.
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 640, height: 420 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/banc')
   const measures = page.getByRole('region', { name: 'Mesures' })
   await expect(measures.getByText(/WebG/)).toBeVisible({ timeout: 45_000 })
@@ -351,7 +355,16 @@ test('le mode photo masque les panneaux, garde le cadrage et exporte un PNG', as
   expect(Number(await canvas.getAttribute('height'))).toBeGreaterThan(0)
   const download = page.waitForEvent('download')
   await photo.getByRole('button', { name: 'Capturer en PNG' }).click()
-  expect((await download).suggestedFilename()).toBe('nebula-croissant.png')
+  const file = await download
+  expect(file.suggestedFilename()).toBe('nebula-croissant.png')
+  const header = await page.evaluate(async (url) => {
+    const response = await fetch(url)
+    return Array.from(new Uint8Array(await response.arrayBuffer()).slice(0, 24))
+  }, file.url())
+  const png = Buffer.from(header)
+  expect(png.subarray(1, 4).toString()).toBe('PNG')
+  expect(png.readUInt32BE(16)).toBe(640)
+  expect(png.readUInt32BE(20)).toBe(420)
   await page.keyboard.press('Escape')
   await expect(photo).toBeHidden()
   await expect(measures).toBeVisible()

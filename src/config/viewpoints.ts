@@ -40,14 +40,14 @@ export const VIEWPOINTS: readonly Viewpoint[] = [
     id: 'bord',
     name: 'Bord de près',
     azimuth: 55,
-    distance: 1.5,
+    distance: 2.55,
     checks: 'Épaisseur de l’atmosphère au bord, ciel noir.',
   },
   {
     id: 'cotes',
     name: 'Côtes de près',
-    azimuth: 10,
-    distance: 1.2,
+    azimuth: -34,
+    distance: 1.28,
     checks: 'Côtes découpées sans marches d’escalier, transitions sans bandes.',
   },
 ]
