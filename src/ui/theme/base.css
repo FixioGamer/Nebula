@@ -78,8 +78,10 @@ button {
   margin-bottom: auto;
 }
 
-.selection h2 {
-  margin-top: 0;
+.selection h2,
+.selection p,
+.selection dl {
+  margin: 0 0 var(--space-1);
 }
 
 /* Cercle autour de l'objet sélectionné, dessiné par-dessus la vue 3D. */

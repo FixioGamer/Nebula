@@ -1,3 +1,11 @@
+import {
+  formatGravity,
+  formatLength,
+  formatMass,
+  formatTemperature,
+  SUN_REFERENCE,
+  surfaceGravity,
+} from '../../simulation/index.ts'
 import type { Selectable } from '../camera/pick.ts'
 import { SUN_DIRECTION } from '../shaders/atmosphereModel.ts'
 
@@ -26,6 +34,15 @@ export const BENCH_OBJECTS: readonly Selectable[] = [
   {
     id: 'sun',
     name: 'Soleil',
+    facts: [
+      { label: 'Rayon réel', value: formatLength(SUN_REFERENCE.radius) },
+      { label: 'Masse', value: formatMass(SUN_REFERENCE.mass) },
+      { label: 'Surface', value: formatTemperature(SUN_REFERENCE.temperature) },
+      {
+        label: 'Pesanteur',
+        value: formatGravity(surfaceGravity(SUN_REFERENCE.mass, SUN_REFERENCE.radius)),
+      },
+    ],
     note: 'Il éclaire la planète. Sa taille apparente est celle du Soleil vu de la Terre.',
     ...SUN,
   },

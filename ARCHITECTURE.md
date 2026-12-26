@@ -76,3 +76,7 @@ createRenderer et applyLook (src/rendering/pipeline) sont utilisés par la scèn
 ## Contrat des moteurs (étape 006)
 
 src/simulation/engine/contract.ts : `Engine`, `generate` et `generationSignature`. Tout nouveau moteur de génération passe par ce contrat (voir le README du dossier).
+
+## Physique partagée (étape 007)
+
+src/simulation/physics : units.ts (constantes), laws.ts (lois pour des sphères), format.ts (texte affiché). Les moteurs s'en servent au lieu de recopier des constantes.

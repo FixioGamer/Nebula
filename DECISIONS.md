@@ -175,3 +175,7 @@ Chaque scène déclare ses objets sélectionnables (nom, description, sphère en
 ## Contrats entre moteurs (étape 006)
 
 Un moteur calcule une donnée simple à partir de la graine, d'une adresse et des moteurs qu'il déclare. Les dépendances sont des références directes : les types suivent et une boucle est impossible. Les résultats ne sont gardés que le temps d'une demande ; un cache durable attendra une mesure. La signature des versions n'est pas encore enregistrée avec les univers, faute de moteur réel.
+
+## Unités et grandeurs physiques (étape 007)
+
+La simulation compte en unités SI, sans types spéciaux par unité : les noms et les commentaires disent l'unité, et les fonctions refusent les valeurs impossibles. Conversions à l'affichage seulement. Constantes : CODATA 2018 et valeurs nominales de l'UAI. La validation de 006 est le « Continue » du porteur du projet. Limite : sous environ 750 points de haut, la fiche du Soleil fait défiler le banc (étape 017).

@@ -8,6 +8,8 @@ export interface Selectable {
   readonly name: string
   /** Ce que l'objet est réellement. */
   readonly note: string
+  /** Grandeurs connues de l'objet, déjà en clair. */
+  readonly facts?: readonly { readonly label: string; readonly value: string }[]
   readonly center: Point
   readonly radius: number
 }

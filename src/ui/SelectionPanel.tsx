@@ -1,8 +1,11 @@
+import { Fragment } from 'react'
+
 interface Props {
   readonly objects: readonly {
     readonly id: string
     readonly name: string
     readonly note: string
+    readonly facts?: readonly { readonly label: string; readonly value: string }[]
   }[]
   readonly selected: string | null
   readonly onClear: () => void
@@ -17,6 +20,16 @@ export function SelectionPanel({ objects, selected, onClear }: Props) {
     <section className="readout selection" aria-label="Sélection">
       <h2>{object.name}</h2>
       <p>{object.note}</p>
+      {object.facts && (
+        <dl>
+          {object.facts.map(({ label, value }) => (
+            <Fragment key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      )}
       <button type="button" className="secondary" onClick={onClear}>
         Désélectionner
       </button>

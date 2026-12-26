@@ -51,3 +51,4 @@
 - Étape 046 : champ de vision réglable (28 à 70°, 40° par défaut), élargi sur les fenêtres en hauteur, enregistré.
 - Étape 047 : sélection d'objets au clic ou au clavier, cercle de repérage et fiche.
 - Étape 006 : contrat commun des moteurs de génération (déterminisme, dépendances déclarées, versions).
+- Étape 007 : unités SI, valeurs de référence, lois partagées et affichage ; valeurs réelles dans la fiche du Soleil.
