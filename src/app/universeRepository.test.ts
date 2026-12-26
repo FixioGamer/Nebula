@@ -19,6 +19,18 @@ describe('dépôt des univers', () => {
     expect((await repository.list()).universes).toEqual([])
   })
 
+  it('renomme sans changer l’identifiant ni la graine', async () => {
+    const storage = createSaveStorage(createMemoryBackend(), () => 1)
+    const repository = createUniverseRepository(storage)
+    await repository.add('x', { name: 'A', seed: 's', createdAt: 1 })
+    await repository.rename('universe:x', 'B')
+    expect((await repository.list()).universes).toEqual([
+      { id: 'universe:x', name: 'B', seed: 's', createdAt: 1 },
+    ])
+    await expect(repository.rename('universe:x', ' ')).rejects.toThrow(RangeError)
+    await expect(repository.rename('universe:absent', 'C')).rejects.toThrow()
+  })
+
   it('relit un univers ajouté', async () => {
     const storage = createSaveStorage(createMemoryBackend(), () => 1)
     const repository = createUniverseRepository(storage)

@@ -223,3 +223,17 @@ test('un objet se sélectionne au clic ou au clavier', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(panel).toHaveCount(0)
 })
+
+test('un univers se renomme et se retrouve par la recherche', async ({ page }) => {
+  await createUniverse(page, 'Andromède', 'a-1')
+  await createUniverse(page, 'Orion', 'o-2')
+  await page.getByRole('button', { name: 'Renommer Orion' }).click()
+  await page.getByLabel('Nouveau nom').fill('Cassiopée')
+  await page.getByRole('button', { name: 'Enregistrer le nom' }).click()
+  await expect(page.getByRole('button', { name: 'Ouvrir Cassiopée' })).toBeVisible()
+
+  await page.reload()
+  await page.getByRole('searchbox').fill('cassiopee')
+  await expect(page.getByRole('button', { name: 'Ouvrir Cassiopée' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Ouvrir Andromède' })).toHaveCount(0)
+})

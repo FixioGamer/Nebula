@@ -1,6 +1,10 @@
 import type { SaveStorage } from '../persistence/index.ts'
 import { clockId } from './clockPersistence.ts'
-import { parseUniverse, type UniverseDefinition } from '../simulation/index.ts'
+import {
+  parseUniverse,
+  renameUniverse,
+  type UniverseDefinition,
+} from '../simulation/index.ts'
 
 const PREFIX = 'universe:'
 
@@ -31,6 +35,15 @@ export function createUniverseRepository(storage: SaveStorage) {
 
     async add(key: string, universe: UniverseDefinition): Promise<void> {
       await storage.save(PREFIX + key, universe)
+    },
+
+    /** Change le nom ; l'identifiant, donc l'horloge, reste le même. */
+    async rename(id: string, name: string): Promise<void> {
+      const universe = parseUniverse((await storage.load(id))?.data)
+      if (!universe) throw new Error('Univers introuvable ou illisible.')
+      const renamed = renameUniverse(universe, name)
+      if (!renamed.ok) throw new RangeError(renamed.error)
+      await storage.save(id, renamed.universe)
     },
 
     /** Supprime l'univers et son horloge. */

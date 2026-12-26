@@ -8,6 +8,7 @@ afterEach(cleanup)
 function setup(state: LibraryState) {
   const handlers = {
     onDelete: vi.fn(),
+    onRename: vi.fn(),
     onRetry: vi.fn(),
     onBack: vi.fn(),
     onCreate: vi.fn(),
@@ -40,6 +41,26 @@ describe('bibliothèque d’univers', () => {
     const { onOpen } = setup(ready)
     click('Ouvrir Alpha')
     expect(onOpen).toHaveBeenCalledWith('universe:a')
+  })
+
+  it('renomme, et refuse un nom vide', () => {
+    const { onRename } = setup(ready)
+    click('Renommer Alpha')
+    const field = screen.getByLabelText('Nouveau nom')
+    fireEvent.change(field, { target: { value: '  ' } })
+    click('Enregistrer le nom')
+    expect(screen.getByRole('alert').textContent).toContain('Donnez un nom')
+    fireEvent.change(field, { target: { value: 'Bêta' } })
+    click('Enregistrer le nom')
+    expect(onRename).toHaveBeenCalledWith('universe:a', 'Bêta')
+  })
+
+  it('filtre la liste', () => {
+    setup(ready)
+    const search = screen.getByLabelText('Rechercher un nom ou une graine')
+    fireEvent.change(search, { target: { value: 'zzz' } })
+    expect(screen.queryByRole('button', { name: 'Ouvrir Alpha' })).toBeNull()
+    expect(screen.getByRole('status').textContent).toContain('0 sur 1')
   })
 
   it('propose de réessayer après un échec', () => {

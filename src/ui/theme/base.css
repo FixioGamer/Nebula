@@ -175,6 +175,26 @@ button.danger {
   width: min(34rem, 100%);
 }
 
+.search {
+  width: min(34rem, 100%);
+}
+
+.emblem {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  background: var(--color-void, #05071a);
+}
+
+.universe-name {
+  flex: 1 1 10rem;
+  overflow-wrap: anywhere;
+}
+
+.universes .rename {
+  width: 100%;
+}
+
 .universes:empty {
   display: none;
 }

@@ -191,3 +191,7 @@ config/settings.ts déclare chaque réglage avec sa valeur d'origine et son cont
 ## Architecture des moteurs (étape 010)
 
 Les domaines de la simulation forment une liste ordonnée (domains.json) : un domaine n'importe que ses prédécesseurs, ce qui interdit les boucles. Si une influence va dans l'autre sens (l'atmosphère érode le relief), elle passera par un moteur placé plus loin, pas par un import inverse. @react-three/drei reste installé sans être encore utilisé. La validation de 009 est le « Continue » du porteur du projet.
+
+## Bibliothèque : recherche, vignettes, renommage (étape 018)
+
+La vignette est un motif tiré de la graine, annoncé comme tel : les univers n'ont pas encore de contenu à photographier. Renommer ne change ni la graine ni l'identifiant. La validation de 010 est le « Continue » du porteur du projet.

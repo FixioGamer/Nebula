@@ -41,8 +41,22 @@ export function useUniverseLibrary() {
     [reload],
   )
 
+  const rename = useCallback(
+    async (id: string, name: string) => {
+      try {
+        await universes.rename(id, name)
+        await reload()
+      } catch (error) {
+        log.error('Renommage impossible', error)
+        setState({ status: 'failed' })
+      }
+    },
+    [reload],
+  )
+
   return {
     state,
+    rename: (id: string, name: string) => void rename(id, name),
     reload: () => void reload(),
     remove: (id: string) => void remove(id),
   }

@@ -8,11 +8,12 @@ interface Props {
 }
 
 export function LibraryScreen({ onBack, onCreate, onOpen }: Props) {
-  const { state, reload, remove } = useUniverseLibrary()
+  const { state, reload, remove, rename } = useUniverseLibrary()
   return (
     <UniverseLibrary
       state={state}
       onDelete={remove}
+      onRename={rename}
       onRetry={reload}
       onBack={onBack}
       onCreate={onCreate}

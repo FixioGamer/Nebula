@@ -54,3 +54,19 @@ export function createUniverse(
   }
   return { ok: true, universe: { name, seed, createdAt } }
 }
+
+export type UniverseRenaming =
+  | { readonly ok: true; readonly universe: UniverseDefinition }
+  | { readonly ok: false; readonly error: string }
+
+/** Seul le nom change : la graine, donc le contenu, reste la même. */
+export function renameUniverse(
+  universe: UniverseDefinition,
+  name: string,
+): UniverseRenaming {
+  const next = name.trim()
+  const error = checkText(next, NAME_MAX_LENGTH, 'Donnez un nom à cet univers.')
+  if (error) return { ok: false, error }
+  const { seed, createdAt } = universe
+  return { ok: true, universe: { name: next, seed, createdAt } }
+}
