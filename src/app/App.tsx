@@ -3,6 +3,7 @@ import { APP_CONFIG, DEFAULT_SETTINGS } from '../config/index.ts'
 import { BenchScreen } from './BenchScreen.tsx'
 import { CommandsWindow } from '../ui/CommandsWindow.tsx'
 import { Logo } from '../ui/Logo.tsx'
+import { Welcome } from '../ui/Welcome.tsx'
 import { SettingsWindow } from '../ui/SettingsWindow.tsx'
 import { LibraryScreen } from './LibraryScreen.tsx'
 import { CreateScreen } from './CreateScreen.tsx'
@@ -12,6 +13,7 @@ import { LoadingBar } from './LoadingBar.tsx'
 import { UniverseRoute } from './UniverseRoute.tsx'
 import { navigate, useRoute } from './useRoute.ts'
 import { useSavedSettings } from './useSavedSettings.ts'
+import { useWelcome } from './useWelcome.ts'
 
 function App() {
   const [loading, update] = useReducer(loadingReducer, INITIAL_LOADING)
@@ -37,6 +39,7 @@ function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [hasView, hash])
   const settings = useSavedSettings()
+  const welcome = useWelcome()
   const [sceneryUnavailable, setSceneryUnavailable] = useState(false)
   const onUnavailable = useCallback(() => setSceneryUnavailable(true), [])
 
@@ -123,6 +126,12 @@ function App() {
               Paramètres
             </button>
           </div>
+          {welcome.open && <Welcome onClose={welcome.close} />}
+          {welcome.open === false && (
+            <button type="button" className="secondary" onClick={welcome.show}>
+              Revoir la présentation
+            </button>
+          )}
           {!sceneryUnavailable && <LoadingBar state={loading} />}
           <p className="muted">Version {APP_CONFIG.version}</p>
         </main>

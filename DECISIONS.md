@@ -199,3 +199,7 @@ La vignette est un motif tiré de la graine, annoncé comme tel : les univers n'
 ## Accessibilité et commandes (étape 019)
 
 La liste des commandes est écrite dans ui/CommandsWindow.tsx et doit suivre rendering/camera. Le contrôle automatique (axe) ne couvre qu'une partie des défauts : aucun essai avec un lecteur d'écran réel n'a été fait. La manette relève de l'étape 049. La validation de 018 est le « Continue » du porteur du projet.
+
+## Première visite (étape 020)
+
+Un encadré sur l'accueil plutôt qu'une fenêtre bloquante ou une visite guidée : il n'y a encore que trois choses à faire. Le choix de le fermer est gardé à part des réglages. La validation de 019 est le « Continue » du porteur du projet.

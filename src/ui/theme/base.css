@@ -389,6 +389,24 @@ main.hud > .hud-bottom {
   margin: 0;
 }
 
+.welcome {
+  width: min(34rem, 100%);
+  box-sizing: border-box;
+  padding: var(--space-2);
+  background: var(--color-panel);
+  border-left: 2px solid var(--color-oxygen);
+}
+
+.welcome h2,
+.welcome p {
+  margin: 0 0 var(--space-1);
+}
+
+.welcome ol {
+  margin: 0 0 var(--space-1);
+  padding-left: 1.25rem;
+}
+
 main:focus {
   outline: none;
 }

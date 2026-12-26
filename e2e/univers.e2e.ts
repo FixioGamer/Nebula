@@ -281,3 +281,18 @@ test('les vues 3D passent le contrôle d’accessibilité', async ({ page }) => 
   await expect(measures.getByText(/WebG/)).toBeVisible({ timeout: 45_000 })
   expect(await problems(page)).toEqual([])
 })
+
+test('la présentation d’accueil se ferme pour de bon et se revoit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const welcome = page.getByRole('region', { name: 'Bienvenue' })
+  await expect(welcome).toBeVisible()
+  await page.getByRole('button', { name: 'J’ai compris' }).click()
+  await expect(welcome).toHaveCount(0)
+
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Revoir la présentation' })).toBeVisible()
+  await expect(welcome).toHaveCount(0)
+  await page.getByRole('button', { name: 'Revoir la présentation' }).click()
+  await expect(welcome).toBeVisible()
+})
