@@ -140,6 +140,12 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
       clouds.rotation.y += seconds * 0.015
       updateShadows()
     },
+    /** Remet la planète dans sa position de départ. */
+    resetRotation() {
+      surface.rotation.y = 0
+      clouds.rotation.y = 0
+      updateShadows()
+    },
     setShadows: (enabled: boolean) => shadows.setEnabled(enabled),
     dispose() {
       for (const item of Object.values(textures)) item.dispose()

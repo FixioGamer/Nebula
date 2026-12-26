@@ -219,3 +219,7 @@ Seules les textures CC0 sont acceptées, pour pouvoir les publier avec le dépô
 ## Interface discrète (étape 026)
 
 L'interface s'efface après 4 secondes sans geste, sauf la fiche, la sélection et le parcours au clavier. Les touches de vol ne la réveillent pas. Une case des Paramètres désactive cet effet. Le banc d'essai garde ses panneaux, qui sont son objet. La validation de 025 est le « Continue » du porteur du projet.
+
+## Comparaison visuelle (étape 027)
+
+Vues fixes avec la planète arrêtée plutôt qu'une note automatique : le jugement reste à l'œil. La photo de référence vient de l'ordinateur et n'est ni envoyée ni copiée dans le dépôt. La validation de 026 est le « Continue » du porteur du projet.

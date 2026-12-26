@@ -307,6 +307,20 @@ export function createCameraRig(
       travelTo(camera.position.clone(), ARRIVAL * options.surfaceRadius)
     },
     select: selection.select,
+    /** Pose la caméra à un endroit donné, en orbite, tournée vers l'objet. */
+    place(position: Vec3) {
+      stopTravel()
+      setFlying(false)
+      // Solde l'élan d'un glissement précédent.
+      orbit.enableDamping = false
+      orbit.update()
+      camera.position.set(...position)
+      fitNear()
+      orbit.update()
+      orbit.enableDamping = options.smooth
+      zoom.sync()
+      onChange()
+    },
     /** À appeler à chaque image, avec le temps écoulé. */
     update(seconds: number) {
       step(seconds)

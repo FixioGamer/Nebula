@@ -40,3 +40,8 @@ Avant : « Pull origin », `npm install`, `npm run dev`.
 ## Interface
 
 - [ ] Dans un univers, ne plus bouger 4 secondes : l’interface s’efface ; souris ou Tab : elle revient. Délai agréable ?
+
+## Comparaison
+
+- [ ] Banc, « Comparer » : passer les cinq vues à côté d’une photo de la Terre, noter les deux plus gros défauts.
+- [ ] « Enregistrer une capture » : le fichier PNG s’ouvre-t-il et montre-t-il la planète (en WebGPU) ?

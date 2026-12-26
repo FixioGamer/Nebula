@@ -54,3 +54,7 @@ Défaut déjà connu : les côtes sont en escalier et floues de près (critère 
 [jpl]: https://jpl.nasa.gov/jpl-image-use-policy
 [hub]: https://esahubble.org/copyright/
 [eso]: https://www.eso.org/public/copyright/
+
+## Comment comparer (étape 027)
+
+Dans le banc, « Comparer » propose cinq vues fixes (planète arrêtée, même position), une capture PNG et l'affichage d'une photo choisie sur l'ordinateur à côté du rendu. La photo n'est envoyée nulle part. Pour suivre un progrès : reprendre la même vue après un changement et comparer les deux captures, avec les mêmes réglages et la même taille de fenêtre, « Résolution automatique » décochée. Les réglages du rendu sont masqués tant que « Comparer » est ouvert.

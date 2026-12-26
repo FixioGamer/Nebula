@@ -9,3 +9,4 @@ export {
   toSensitivity,
   type CameraPreferences,
 } from './camera.ts'
+export * from './viewpoints.ts'

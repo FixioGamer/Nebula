@@ -1,5 +1,9 @@
 import { Vector2 } from 'three'
-import type { CameraPreferences } from '../../config/index.ts'
+import {
+  viewpointPosition,
+  type CameraPreferences,
+  type Viewpoint,
+} from '../../config/index.ts'
 import { createCameraRig } from '../camera/rig.ts'
 import { adaptStops, stopsToExposure } from '../pipeline/exposure.ts'
 import { createGpuTime } from '../pipeline/gpuTime.ts'
@@ -13,6 +17,7 @@ import {
 import { nextScale } from '../pipeline/resolution.ts'
 import { createBloom } from '../shaders/bloom.ts'
 import { createAtmosphereMaterial } from '../shaders/atmosphere.ts'
+import { SUN_DIRECTION } from '../shaders/atmosphereModel.ts'
 import { BENCH_OBJECTS } from './objects.ts'
 import type { PlanetMaps } from './planetMaps.ts'
 import { createPlanetScene } from './planetScene.ts'
@@ -45,6 +50,10 @@ export interface Bench {
   select(id: string | null): void
   /** Voyage jusqu'au-dessus de la région vue. */
   approach(): void
+  /** Vue fixe (planète arrêtée), ou null pour reprendre la rotation. */
+  setView(view: Viewpoint | null): void
+  /** Image PNG de la vue, à la résolution affichée. */
+  capture(): Promise<Blob>
   setAdaptive(enabled: boolean): void
   /** À appeler à chaque mesure de cadence : ajuste la résolution. */
   adapt(framesPerSecond: number): void
@@ -83,6 +92,8 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   const size = new Vector2()
   let disposed = false
   let previous: number | null = null
+  let frozen = false
+  const captures: ((blob: Blob | null) => void)[] = []
   const applyResolution = () => {
     renderer.setPixelRatio(Math.min(devicePixelRatio, options.maxPixelRatio) * scale)
     renderer.setSize(size.x, size.y)
@@ -96,7 +107,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       planet.camera.aspect = width / height
       planet.camera.updateProjectionMatrix()
     }
-    if (options.moving && previous !== null) {
+    if (options.moving && !frozen && previous !== null) {
       planet.rotate(Math.min((time - previous) / 1000, 0.1))
     }
     const elapsed = previous === null ? 0 : (time - previous) / 1000
@@ -119,6 +130,8 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       if (bloomEnabled) bloom.render()
       else renderer.render(planet.scene, planet.camera)
     })
+    // Le tampon n'est lisible que juste après le dessin.
+    for (const done of captures.splice(0)) canvas.toBlob(done, 'image/png')
     options.onFrame(time)
   })
 
@@ -144,6 +157,18 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     setPreferences: (preferences) => rig.setPreferences(preferences),
     select: (id) => rig.select(id),
     approach: () => rig.approach(),
+    setView(view) {
+      frozen = view !== null
+      if (!view) return
+      planet.resetRotation()
+      rig.place(viewpointPosition(SUN_DIRECTION, view))
+    },
+    capture: () =>
+      new Promise((resolve, reject) => {
+        captures.push((blob) =>
+          blob ? resolve(blob) : reject(new Error('Capture vide')),
+        )
+      }),
     setAdaptive(enabled) {
       adaptive = enabled
       if (enabled || scale === 1) return

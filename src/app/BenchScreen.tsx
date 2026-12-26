@@ -8,10 +8,12 @@ import {
   GRAPHICS_PRESETS,
   type QualityLevel,
   type ToneMappingId,
+  type Viewpoint,
 } from '../config/index.ts'
 import { runJob } from '../jobs/jobs.ts'
 import { useSettings } from '../state/index.ts'
 import { BenchPanel, type BenchReport } from '../ui/BenchPanel.tsx'
+import { ComparePanel } from '../ui/ComparePanel.tsx'
 import { SelectionPanel } from '../ui/SelectionPanel.tsx'
 import { createFrameMeter } from './frameMeter.ts'
 import { logging } from './logging.ts'
@@ -47,6 +49,15 @@ function usePlanetMaps(width: number) {
   }, [width])
 
   return { maps, progress, failed }
+}
+
+function download(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  URL.revokeObjectURL(url)
 }
 
 interface Props {
@@ -89,6 +100,9 @@ function Bench3D({
   const [report, setReport] = useState<BenchReport>({ status: 'loading' })
   const container = useRef<HTMLDivElement>(null)
   const bench = useRef<Bench | null>(null)
+  const [view, setView] = useState<Viewpoint | null>(null)
+  const viewpointRef = useRef(view)
+  const [captureFailed, setCaptureFailed] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
   const selectedRef = useRef(selected)
   const lookRef = useRef({ toneMapping, automatic, compensation })
@@ -123,6 +137,24 @@ function Bench3D({
     viewRef.current = { sensitivity, fieldOfView }
     bench.current?.setPreferences(viewRef.current)
   }, [sensitivity, fieldOfView])
+
+  useEffect(() => {
+    viewpointRef.current = view
+    bench.current?.setView(view)
+  }, [view])
+
+  const capture = () => {
+    setCaptureFailed(false)
+    const current = bench.current
+    if (!current) return setCaptureFailed(true)
+    current.capture().then(
+      (blob) => download(blob, `nebula-${view?.id ?? 'libre'}.png`),
+      (error: unknown) => {
+        log.error('Capture impossible', error)
+        setCaptureFailed(true)
+      },
+    )
+  }
 
   useEffect(() => {
     selectedRef.current = selected
@@ -178,6 +210,7 @@ function Bench3D({
         value.setFlying(flyingRef.current)
         value.setPreferences(viewRef.current)
         value.select(selectedRef.current)
+        value.setView(viewpointRef.current)
       })
       .catch((error: unknown) => {
         log.error('Moteur de rendu non démarré', error)
@@ -222,6 +255,20 @@ function Bench3D({
         onRestart={() => setAttempt((count) => count + 1)}
         onBack={onBack}
         onOpenHelp={onOpenHelp}
+        compare={
+          <ComparePanel
+            view={view}
+            onView={(next) => {
+              setFlying(false)
+              bench.current?.setFlying(false)
+              setView(next)
+              // Choisir de nouveau la même vue y ramène.
+              bench.current?.setView(next)
+            }}
+            onCapture={capture}
+            captureFailed={captureFailed}
+          />
+        }
         selection={
           <SelectionPanel
             objects={BENCH_OBJECTS}

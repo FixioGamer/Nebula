@@ -317,3 +317,15 @@ test('l’interface s’efface au repos et revient au mouvement', async ({ page 
   await page.mouse.move(500, 300)
   await expect(actions).toHaveCSS('opacity', '1')
 })
+
+test('le banc propose des vues fixes et enregistre une capture', async ({ page }) => {
+  await page.goto('/#/banc')
+  const measures = page.getByRole('region', { name: 'Mesures' })
+  await expect(measures.getByText(/WebG/)).toBeVisible({ timeout: 45_000 })
+  await page.getByRole('button', { name: 'Comparer' }).click()
+  await page.getByLabel('Vue', { exact: true }).selectOption('croissant')
+  await expect(page.getByText('À juger', { exact: false })).toBeVisible()
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Enregistrer une capture' }).click()
+  expect((await download).suggestedFilename()).toBe('nebula-croissant.png')
+})

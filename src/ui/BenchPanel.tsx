@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { TONE_MAPPINGS, type ToneMappingId } from '../config/index.ts'
 
 export type BenchReport =
@@ -41,6 +41,8 @@ interface Props {
   readonly onRestart: () => void
   readonly onBack: () => void
   readonly onOpenHelp: () => void
+  /** Panneau de comparaison, ouvert par le bouton « Comparer ». */
+  readonly compare?: ReactNode
   /** Fiche de l'objet sélectionné. */
   readonly selection?: ReactNode
 }
@@ -59,6 +61,7 @@ const LABELS: Record<ToneMappingId, string> = {
 }
 
 export function BenchPanel(props: Props) {
+  const [comparing, setComparing] = useState(false)
   const { preparation, report, card, toneMapping, steps, automatic, compensation } = props
 
   return (
@@ -70,7 +73,18 @@ export function BenchPanel(props: Props) {
         <button type="button" className="secondary" onClick={props.onOpenHelp}>
           Commandes
         </button>
+        <button
+          type="button"
+          className="secondary"
+          aria-expanded={comparing}
+          onClick={() => setComparing(!comparing)}
+        >
+          Comparer
+        </button>
       </div>
+
+      {/* Masqué plutôt que retiré : la photo choisie reste en place. */}
+      <div hidden={!comparing}>{props.compare}</div>
 
       {props.selection}
 
@@ -125,7 +139,8 @@ export function BenchPanel(props: Props) {
           </p>
         </section>
 
-        <section className="readout" aria-label="Réglages du rendu">
+        {/* La comparaison prend la place des réglages : rien ne se chevauche. */}
+        <section className="readout" aria-label="Réglages du rendu" hidden={comparing}>
           <label htmlFor="steps">Finesse de l’atmosphère</label>
           <select
             id="steps"
