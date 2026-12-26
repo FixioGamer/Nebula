@@ -41,7 +41,7 @@ export function describeUniverse(
       {
         title: 'Simulation',
         properties: [
-          { label: 'Contenu', value: 'pas encore généré' },
+          { label: 'Contenu', value: 'aperçu orbital procédural' },
           { label: 'Temps simulé', value: simulatedTime },
         ],
       },

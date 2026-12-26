@@ -67,3 +67,6 @@
 
 - Étape 029 : mode photo du banc (pause de la rotation et des nuages, panneaux et marqueur masqués, pleine résolution du préréglage, capture PNG, retour au cadrage et aux réglages précédents). Reprise du projet sur la base de `main` et état des 440 étapes documenté.
 - Étape 030 — [Revue artistique en cinq vues](docs/revue-030/README.md). Tourbillons nuageux propres à chaque graine, transition des rivages, atténuation des reflets nocturnes et nouveaux cadrages du bord et des côtes.
+- Étape 031 — [Aperçu orbital](docs/orbite/README.md) déterministe dans chaque univers. Les textures sont calculées hors du fil principal et le compteur suit la boucle de rendu.
+- Étape 047 — Fiches de la planète et de son étoile. Les statistiques de surface tiennent compte de la latitude. Les géantes montrent une enveloppe atmosphérique sans terrain.
+- Étape 025, partielle — Sept matériaux procéduraux alimentent les cartes de couleur, de normales et de rugosité. Le banc conserve son profil fixe.

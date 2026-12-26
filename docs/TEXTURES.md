@@ -2,7 +2,7 @@
 
 ## État réel
 
-**Aucune texture n'est dans le dépôt.** Toutes les matières sont aujourd'hui calculées à partir de la graine. L'atelier de développement ne peut pas joindre les sites ci-dessous (réseau fermé) : rien n'a été téléchargé ni essayé.
+Sept matériaux procéduraux de surface sont calculés dans `src/rendering/textures/procedural.ts`. Un échantillon de roche, sable, sol, glace, neige, lave refroidie ou herbe fournit une couleur, une hauteur relative et une rugosité selon la graine et les coordonnées sur la sphère. Les cartes orbitales combinent ces échantillons avec le relief et le climat visuel. Les géantes utilisent leurs propres bandes et tourbillons. Voir les [six vues orbitales](orbite/README.md). Aucun fichier photographique externe ajouté.
 
 ## Sources retenues
 

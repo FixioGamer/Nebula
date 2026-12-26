@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSettings } from '../state/index.ts'
-import { UNIVERSE_OBJECTS } from '../rendering/scene/objects.ts'
+import type { PlanetMaps } from '../rendering/bench/planetMaps.ts'
+import { describeObjects } from '../rendering/scene/objects.ts'
 import { formatSimulatedTime } from '../ui/formatTime.ts'
 import { Hud } from '../ui/Hud.tsx'
 import { SelectionPanel } from '../ui/SelectionPanel.tsx'
@@ -19,10 +20,11 @@ interface Props {
 }
 
 export function UniverseScreen(props: Props) {
+  const [coverage, setCoverage] = useState<PlanetMaps['coverage'] | null>(null)
   const [openedAt] = useState(() => Date.now())
   const time = useClock(props.universe.id)
   const [scene, setScene] = useState<SceneStatus>(() => 'loading')
-  const frameRate = useFrameRate()
+  const { frameRate, onFrame } = useFrameRate()
   const fades = useSettings((state) => state.fadeInterface)
   const [recenter, setRecenter] = useState(0)
   const [flying, setFlying] = useState(false)
@@ -32,6 +34,9 @@ export function UniverseScreen(props: Props) {
   return (
     <>
       <UniverseScene
+        seed={props.universe.seed}
+        onCoverage={setCoverage}
+        onFrame={onFrame}
         onStatus={setScene}
         recenter={recenter}
         flying={flying}
@@ -43,7 +48,7 @@ export function UniverseScreen(props: Props) {
         {...props}
         selection={
           <SelectionPanel
-            objects={UNIVERSE_OBJECTS}
+            objects={describeObjects(coverage)}
             selected={selected}
             onClear={() => setSelected(null)}
           />

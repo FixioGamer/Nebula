@@ -2,7 +2,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 43 terminées, 10 partielles, 387 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
+État mesuré sur le code : 45 terminées, 8 partielles, 387 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
 
 ## Phase 01 — Architecture et consolidation
 
@@ -51,33 +51,33 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 
 ## Phase 04 — Moteur graphique 3D
 
-| Étape | Titre                                 | État      |
-| ----- | ------------------------------------- | --------- |
-| 031   | Scène principale et boucle de rendu   | partielle |
-| 032   | Choix WebGL2 ou WebGPU                | terminée  |
-| 033   | Pipeline HDR linéaire et tone mapping | terminée  |
-| 034   | Exposition physique                   | terminée  |
-| 035   | Matériaux PBR                         | terminée  |
-| 036   | Organisation des shaders              | terminée  |
-| 037   | Ombres                                | terminée  |
-| 038   | Post-traitement mesuré                | terminée  |
-| 039   | Ressources GPU et cycle de vie        | terminée  |
-| 040   | Qualité adaptée au matériel           | terminée  |
+| Étape | Titre                                 | État     |
+| ----- | ------------------------------------- | -------- |
+| 031   | Scène principale et boucle de rendu   | terminée |
+| 032   | Choix WebGL2 ou WebGPU                | terminée |
+| 033   | Pipeline HDR linéaire et tone mapping | terminée |
+| 034   | Exposition physique                   | terminée |
+| 035   | Matériaux PBR                         | terminée |
+| 036   | Organisation des shaders              | terminée |
+| 037   | Ombres                                | terminée |
+| 038   | Post-traitement mesuré                | terminée |
+| 039   | Ressources GPU et cycle de vie        | terminée |
+| 040   | Qualité adaptée au matériel           | terminée |
 
 ## Phase 05 — Caméras, échelles et navigation
 
-| Étape | Titre                      | État      |
-| ----- | -------------------------- | --------- |
-| 041   | Caméra orbitale            | terminée  |
-| 042   | Zoom continu               | terminée  |
-| 043   | Vol libre                  | terminée  |
-| 044   | Approche d'une cible       | terminée  |
-| 045   | Inertie et confort         | terminée  |
-| 046   | Champ de vision naturel    | terminée  |
-| 047   | Sélection d'objets         | partielle |
-| 048   | Changement d'échelle       | à faire   |
-| 049   | Clavier, souris et manette | à faire   |
-| 050   | Repères de distance        | à faire   |
+| Étape | Titre                      | État     |
+| ----- | -------------------------- | -------- |
+| 041   | Caméra orbitale            | terminée |
+| 042   | Zoom continu               | terminée |
+| 043   | Vol libre                  | terminée |
+| 044   | Approche d'une cible       | terminée |
+| 045   | Inertie et confort         | terminée |
+| 046   | Champ de vision naturel    | terminée |
+| 047   | Sélection d'objets         | terminée |
+| 048   | Changement d'échelle       | à faire  |
+| 049   | Clavier, souris et manette | à faire  |
+| 050   | Repères de distance        | à faire  |
 
 ## Phase 06 — Coordonnées et distances extrêmes
 

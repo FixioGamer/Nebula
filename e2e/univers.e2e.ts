@@ -39,7 +39,9 @@ test('un univers créé est retrouvé après rechargement et rouvert', async ({ 
   ).toBeVisible()
   await expect(page.getByText('graine-e2e')).toBeVisible()
   // La scène principale a réellement dessiné une image.
-  await expect(page.getByText('Scène de travail', { exact: false })).toBeVisible()
+  await expect(page.getByText('Aperçu orbital', { exact: false })).toBeVisible({
+    timeout: 45000,
+  })
   await expect(page.locator('canvas')).toHaveCount(1)
 })
 
@@ -104,7 +106,7 @@ test('la scène d’univers repart après une perte de la carte graphique', asyn
   await page.getByLabel('Nom').fill('Panne')
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Panne' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
 
   // Sans effet si la scène tourne en WebGPU : le test est alors sans objet.
   const lost = await page.evaluate(`(() => {
@@ -123,18 +125,21 @@ test('la scène d’univers repart après une perte de la carte graphique', asyn
 })
 
 test('la caméra tourne autour de la scène et se recentre', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 960, height: 600 })
   // Sans animations, deux vues identiques donnent la même image.
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/creer')
   await page.getByLabel('Nom').fill('Orbite')
+  await page.getByLabel('Graine').fill('aurore')
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Orbite' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
   await page.getByRole('button', { name: 'Masquer les informations' }).click()
 
   // Une bande au centre, loin des boutons et de l'horloge.
   const view = () =>
-    page.screenshot({ clip: { x: 340, y: 160, width: 600, height: 300 } })
+    page.screenshot({ clip: { x: 310, y: 170, width: 350, height: 175 } })
   // Sur une machine lente, la première image tarde : on attend une vue stable.
   let start = await view()
   await expect
@@ -174,7 +179,7 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
   await expect.poll(moved).toBe(true)
   await page.getByRole('button', { name: 'Recentrer la vue' }).click()
   await expect.poll(moved).toBe(false)
-  await page.mouse.dblclick(655, 345)
+  await page.mouse.dblclick(495, 285)
   await expect.poll(moved).toBe(true)
   // Le double-clic a aussi sélectionné l'objet : on retire le cercle.
   await page.evaluate('document.activeElement.blur()')
@@ -184,8 +189,12 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
 
   // Vol libre : avancer au clavier, regarder à la souris, puis tout annuler.
   await page.getByRole('button', { name: 'Vol libre' }).click()
+  await expect(page.getByRole('button', { name: 'Revenir en orbite' })).toBeVisible()
+  // Laisser passer un rendu de vol puis arrêter avant la capture.
   await page.keyboard.down('KeyW')
-  await page.waitForTimeout(800)
+  await page.evaluate(
+    'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
+  )
   await page.keyboard.up('KeyW')
   await expect.poll(moved).toBe(true)
   await page.getByRole('button', { name: 'Recentrer la vue' }).click()
@@ -204,9 +213,10 @@ test('un objet se sélectionne au clic ou au clavier', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/creer')
   await page.getByLabel('Nom').fill('Choix')
+  await page.getByLabel('Graine').fill('aurore')
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Choix' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
   await page.getByRole('button', { name: 'Masquer les informations' }).click()
   const panel = page.getByRole('region', { name: 'Sélection' })
   const marker = page.locator('.selection-marker')
@@ -214,7 +224,8 @@ test('un objet se sélectionne au clic ou au clavier', async ({ page }) => {
   const centre = { x: size.width / 2, y: size.height / 2 }
 
   await page.mouse.click(centre.x, centre.y)
-  await expect(panel.getByRole('heading', { name: 'Objet témoin' })).toBeVisible()
+  await expect(panel.getByRole('heading', { name: 'Planète rocheuse' })).toBeVisible()
+  await expect(panel.getByText('Océans libres de glace')).toBeVisible()
   await expect(marker).toBeVisible()
   // Glisser fait tourner la vue sans toucher à la sélection.
   await page.mouse.move(centre.x, 120)
@@ -275,7 +286,7 @@ test('les vues 3D passent le contrôle d’accessibilité', async ({ page }) => 
   test.setTimeout(180_000)
   await createUniverse(page, 'Vue', '1')
   await page.getByRole('button', { name: 'Ouvrir Vue' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
   expect(await problems(page)).toEqual([])
 
   await page.evaluate('document.activeElement.blur()')
@@ -311,7 +322,7 @@ test('l’interface s’efface au repos et revient au mouvement', async ({ page 
   await page.getByLabel('Nom').fill('Repos')
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Repos' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
   const actions = page.locator('main.hud > .actions')
   await expect(actions).toHaveCSS('opacity', '0', { timeout: 15_000 })
   await page.mouse.move(500, 300)

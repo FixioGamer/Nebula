@@ -41,9 +41,8 @@ function texture(maps: PlanetMaps, data: Uint8Array<ArrayBuffer>, srgb = false) 
 }
 
 /** Étoiles faibles : face à une planète éclairée, l'œil les distingue à peine. */
-function stars() {
-  const noise = createNoise('ciel')
-  const count = 2500
+function stars(seed: string, count: number) {
+  const noise = createNoise(seed)
   const positions = new Float32Array(count * 3)
   for (let i = 0; i < count; i++) {
     const y = 1 - (2 * (i + 0.5)) / count
@@ -78,7 +77,12 @@ function sunDisk() {
 const CLOUD_RADIUS = 1.006
 
 /** La même scène pour les deux moteurs : seul le ciel change d'écriture. */
-export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
+export function createPlanetScene(
+  maps: PlanetMaps,
+  atmosphere: Material,
+  skySeed = 'ciel',
+  count = 2500,
+) {
   const scene = new Scene()
   // Fond opaque : sur un fond transparent, le halo disparaît avec le moteur récent.
   scene.background = new Color(0x000000)
@@ -87,7 +91,7 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
 
   const sun = new DirectionalLight(LIGHT.sunColor, SUN_INTENSITY)
   sun.position.set(...SUN_DIRECTION)
-  scene.add(sun, stars(), sunDisk())
+  scene.add(sun, stars(skySeed, count), sunDisk())
 
   const textures = {
     map: texture(maps, maps.color, true),

@@ -81,6 +81,8 @@ export function createCameraRig(
   const offset = new Vector3()
   const spherical = new Spherical()
   const initialNear = camera.near
+  const homePosition = camera.position.clone()
+  const homeOrientation = camera.quaternion.clone()
 
   const altitude = () => camera.position.length() - options.surfaceRadius
   const fitNear = () => {
@@ -332,6 +334,11 @@ export function createCameraRig(
       setFlying(false)
       orbit.reset()
       zoom.reset()
+      // Évite les écarts numériques après les conversions sphériques du vol.
+      camera.position.copy(homePosition)
+      camera.quaternion.copy(homeOrientation)
+      fitNear()
+      onChange()
     },
     dispose() {
       window.removeEventListener('keydown', onKeyDown)

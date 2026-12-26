@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BENCH_OBJECTS } from '../rendering/bench/objects.ts'
 import type { Bench } from '../rendering/bench/createBench.ts'
-import type { PlanetMaps } from '../rendering/bench/planetMaps.ts'
-import type { PlanetRequest } from '../rendering/bench/planetWorker.ts'
+import { usePlanetMaps } from './usePlanetMaps.ts'
 import {
   DEFAULT_TONE_MAPPING,
   GRAPHICS_PRESETS,
@@ -10,7 +9,6 @@ import {
   type ToneMappingId,
   type Viewpoint,
 } from '../config/index.ts'
-import { runJob } from '../jobs/jobs.ts'
 import { useSettings } from '../state/index.ts'
 import { BenchPanel, type BenchReport } from '../ui/BenchPanel.tsx'
 import { ComparePanel } from '../ui/ComparePanel.tsx'
@@ -24,33 +22,6 @@ const log = logging.logger('banc')
 
 /** Toujours la même planète, pour comparer les réglages. */
 const SEED = 'banc-d-essai'
-
-/** Calcule les textures dans un fil séparé pour garder l'écran réactif. */
-function usePlanetMaps(width: number) {
-  const [maps, setMaps] = useState<PlanetMaps | null>(null)
-  const [progress, setProgress] = useState(0)
-  const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    const controller = new AbortController()
-    runJob<PlanetRequest, PlanetMaps>(
-      () =>
-        new Worker(new URL('../rendering/bench/planetWorker.ts', import.meta.url), {
-          type: 'module',
-        }),
-      { seed: SEED, width },
-      { onProgress: setProgress, signal: controller.signal },
-    ).then(setMaps, (error: unknown) => {
-      // Quitter l'écran annule le calcul : ce n'est pas une panne.
-      if (controller.signal.aborted) return
-      log.error('Textures non calculées', error)
-      setFailed(true)
-    })
-    return () => controller.abort()
-  }, [width])
-
-  return { maps, progress, failed }
-}
 
 function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob)
@@ -81,7 +52,7 @@ function Bench3D({
   // La qualité choisie dans les paramètres fixe les réglages de départ.
   const preset = GRAPHICS_PRESETS[quality]
   const { maxPixelRatio, antialias, budget } = preset
-  const { maps, progress, failed } = usePlanetMaps(preset.textureWidth)
+  const { maps, progress, failed } = usePlanetMaps(SEED, preset.textureWidth)
   const [toneMapping, setToneMapping] = useState<ToneMappingId>(DEFAULT_TONE_MAPPING)
   const [steps, setSteps] = useState<number>(preset.atmosphereSteps)
   const [shadows, setShadows] = useState(preset.shadows)

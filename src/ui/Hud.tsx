@@ -30,8 +30,7 @@ const dateFormat = new Intl.DateTimeFormat('fr-FR', {
 
 const SCENE_NOTES = {
   loading: 'Préparation de la scène 3D…',
-  ready:
-    'Scène de travail : l’objet central est un témoin, l’univers n’est pas encore généré.',
+  ready: 'Aperçu orbital · Planète issue de la graine. Évolution cosmique à venir.',
   unavailable: 'La 3D est indisponible sur ce navigateur.',
 }
 
@@ -121,7 +120,7 @@ export function Hud({
               <dt>Créé le</dt>
               <dd>{dateFormat.format(universe.createdAt)}</dd>
               <dt>Images par seconde</dt>
-              <dd>{frameRate ?? 'mesure en cours'}</dd>
+              <dd>{sceneStatus === 'ready' ? (frameRate ?? '—') : '—'}</dd>
             </dl>
             <p className="muted">{SCENE_NOTES[sceneStatus]}</p>
             {sceneStatus === 'ready' && flying && (

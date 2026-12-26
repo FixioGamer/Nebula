@@ -21,7 +21,7 @@ Avant : « Pull origin », `npm install`, `npm run dev`.
 - [ ] Sensibilité et champ de vision dans Paramètres, Caméra.
 - [ ] Bouton « Commandes » et touche `?`.
 
-- [ ] Objet témoin : lumière blanche, face à la nuit presque noire. Trop sombre ?
+- [ ] Univers : comparer les graines aurore et poussière, sélectionner la planète et vérifier la fiche au retour.
 
 ## Menus
 
