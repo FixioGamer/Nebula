@@ -223,3 +223,7 @@ L'interface s'efface après 4 secondes sans geste, sauf la fiche, la sélection 
 ## Comparaison visuelle (étape 027)
 
 Vues fixes avec la planète arrêtée plutôt qu'une note automatique : le jugement reste à l'œil. La photo de référence vient de l'ordinateur et n'est ni envoyée ni copiée dans le dépôt. La validation de 026 est le « Continue » du porteur du projet.
+
+## Budgets de qualité (étape 028)
+
+Faible à Élevée visent 60 images par seconde ; Ultra accepte 30 pour garder plus de finesse. La validation de 027 est le « continue » du porteur du projet.

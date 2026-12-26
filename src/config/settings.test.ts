@@ -15,6 +15,8 @@ describe('réglages', () => {
     const presets = QUALITY_LEVELS.map((level) => GRAPHICS_PRESETS[level])
     for (let i = 1; i < presets.length; i++) {
       for (const [key, value] of Object.entries(presets[i]!)) {
+        // Le budget n'est pas un réglage : « Ultra » se permet 30 images par seconde.
+        if (key === 'budget') continue
         const before = presets[i - 1]![key as keyof (typeof presets)[number]]
         expect(Number(value)).toBeGreaterThanOrEqual(Number(before))
       }

@@ -78,7 +78,7 @@ function Bench3D({
 }: Props & { readonly quality: QualityLevel }) {
   // La qualité choisie dans les paramètres fixe les réglages de départ.
   const preset = GRAPHICS_PRESETS[quality]
-  const { maxPixelRatio, antialias } = preset
+  const { maxPixelRatio, antialias, budget } = preset
   const { maps, progress, failed } = usePlanetMaps(preset.textureWidth)
   const [toneMapping, setToneMapping] = useState<ToneMappingId>(DEFAULT_TONE_MAPPING)
   const [steps, setSteps] = useState<number>(preset.atmosphereSteps)
@@ -177,6 +177,7 @@ function Bench3D({
           steps,
           maxPixelRatio,
           antialias,
+          budget,
           moving: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           look: lookRef.current,
           onSelect: setSelected,
@@ -222,7 +223,7 @@ function Bench3D({
       created?.dispose()
       bench.current = null
     }
-  }, [maps, steps, maxPixelRatio, antialias, attempt])
+  }, [maps, steps, maxPixelRatio, antialias, budget, attempt])
 
   return (
     <>
@@ -231,6 +232,7 @@ function Bench3D({
         preparation={failed ? 'failed' : maps ? null : progress}
         report={report}
         card={card}
+        budget={budget}
         toneMapping={toneMapping}
         steps={steps}
         shadows={shadows}

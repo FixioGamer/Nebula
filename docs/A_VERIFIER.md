@@ -45,3 +45,7 @@ Avant : « Pull origin », `npm install`, `npm run dev`.
 
 - [ ] Banc, « Comparer » : passer les cinq vues à côté d’une photo de la Terre, noter les deux plus gros défauts.
 - [ ] « Enregistrer une capture » : le fichier PNG s’ouvre-t-il et montre-t-il la planète (en WebGPU) ?
+
+## Budgets
+
+- [ ] Banc, en « Élevée » puis en « Ultra » : la ligne « Budget » dit-elle « tenu » ?

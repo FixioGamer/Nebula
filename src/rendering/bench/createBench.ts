@@ -2,6 +2,7 @@ import { Vector2 } from 'three'
 import {
   viewpointPosition,
   type CameraPreferences,
+  type PerformanceBudget,
   type Viewpoint,
 } from '../../config/index.ts'
 import { createCameraRig } from '../camera/rig.ts'
@@ -27,6 +28,8 @@ export interface BenchOptions {
   readonly maps: PlanetMaps
   readonly steps: number
   readonly maxPixelRatio: number
+  /** La résolution automatique vise ce budget. */
+  readonly budget: PerformanceBudget
   readonly antialias: boolean
   readonly moving: boolean
   readonly look: CameraLook
@@ -177,7 +180,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     },
     adapt(framesPerSecond) {
       if (!adaptive) return
-      const next = nextScale(scale, gpu.milliseconds, framesPerSecond)
+      const next = nextScale(scale, gpu.milliseconds, framesPerSecond, options.budget)
       // Un changement infime ne vaut pas de recréer les images internes.
       if (next === scale || (Math.abs(next - scale) < 0.03 && next !== 1)) return
       scale = next

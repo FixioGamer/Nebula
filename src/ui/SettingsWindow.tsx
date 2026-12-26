@@ -71,6 +71,7 @@ export function SettingsWindow({
           {count.format(preset.universeStars)} dans un univers, lissage des bords :{' '}
           {yesNo(preset.antialias)}.
         </p>
+        <p className="muted">Vise {preset.budget.framesPerSecond} images par seconde.</p>
         <p className="muted">
           Banc d’essai : textures de {preset.textureWidth} points, atmosphère en{' '}
           {preset.atmosphereSteps} pas, ombres : {yesNo(preset.shadows)}, éclat :{' '}

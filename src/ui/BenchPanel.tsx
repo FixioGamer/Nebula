@@ -1,5 +1,10 @@
 import { useState, type ReactNode } from 'react'
-import { TONE_MAPPINGS, type ToneMappingId } from '../config/index.ts'
+import {
+  budgetMet,
+  TONE_MAPPINGS,
+  type PerformanceBudget,
+  type ToneMappingId,
+} from '../config/index.ts'
 
 export type BenchReport =
   | { readonly status: 'loading' }
@@ -21,6 +26,8 @@ interface Props {
   readonly preparation: number | 'failed' | null
   readonly report: BenchReport
   readonly card: string
+  /** Budget du niveau de qualité choisi. */
+  readonly budget: PerformanceBudget
   readonly toneMapping: ToneMappingId
   readonly steps: number
   readonly shadows: boolean
@@ -115,6 +122,13 @@ export function BenchPanel(props: Props) {
             <dl>
               <dt>Images par seconde</dt>
               <dd>{report.frameRate}</dd>
+              <dt>Budget</dt>
+              <dd>
+                {props.budget.framesPerSecond} images/s, {props.budget.gpuMs} ms :{' '}
+                {budgetMet(props.budget, report.frameRate, report.gpuTime)
+                  ? 'tenu'
+                  : 'dépassé'}
+              </dd>
               <dt>Temps carte graphique</dt>
               <dd>
                 {report.gpuTime === null

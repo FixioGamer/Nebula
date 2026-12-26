@@ -63,3 +63,4 @@
 - Étape 025 : sources de textures CC0, bibliothèque déclarée et contrôlée par un test ; aucune texture encore ajoutée.
 - Étape 026 : dans un univers, l’interface s’estompe au repos (réglable) ; boutons plus discrets, aide d’orbite renvoyée à la fenêtre « Commandes ».
 - Étape 027 : dans le banc, « Comparer » : cinq vues fixes, capture PNG, photo de référence affichée à côté.
+- Étape 028 : budget de performance par niveau, verdict dans le banc, résolution automatique réglée sur ce budget (docs/BUDGETS.md).

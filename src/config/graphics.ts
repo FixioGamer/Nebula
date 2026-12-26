@@ -2,7 +2,29 @@ export const QUALITY_LEVELS = ['low', 'medium', 'high', 'ultra'] as const
 
 export type QualityLevel = (typeof QUALITY_LEVELS)[number]
 
+/** Ce qu'un niveau de qualité a le droit de coûter. */
+export interface PerformanceBudget {
+  readonly framesPerSecond: number
+  /** Temps de dessin maximal par la carte graphique, en millisecondes. */
+  readonly gpuMs: number
+}
+
+/** 60 images par seconde avec marge ; « Ultra » préfère la finesse, à 30. */
+const SMOOTH: PerformanceBudget = { framesPerSecond: 60, gpuMs: 14 }
+const FINE: PerformanceBudget = { framesPerSecond: 30, gpuMs: 28 }
+
+/** Vrai si la mesure tient dans le budget. La cadence tolère 8 % d'écart. */
+export function budgetMet(
+  budget: PerformanceBudget,
+  framesPerSecond: number,
+  gpuMs: number | null,
+): boolean {
+  if (gpuMs !== null && gpuMs > budget.gpuMs) return false
+  return framesPerSecond >= budget.framesPerSecond * 0.92
+}
+
 export interface GraphicsSettings {
+  readonly budget: PerformanceBudget
   /** Densité de pixels maximale du rendu. */
   readonly maxPixelRatio: number
   readonly antialias: boolean
@@ -19,6 +41,7 @@ export interface GraphicsSettings {
 
 export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> = {
   low: {
+    budget: SMOOTH,
     maxPixelRatio: 1,
     antialias: false,
     shadows: false,
@@ -29,6 +52,7 @@ export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> 
     introStars: 30_000,
   },
   medium: {
+    budget: SMOOTH,
     maxPixelRatio: 1,
     antialias: true,
     shadows: false,
@@ -39,6 +63,7 @@ export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> 
     introStars: 70_000,
   },
   high: {
+    budget: SMOOTH,
     maxPixelRatio: 1.5,
     antialias: true,
     shadows: true,
@@ -49,6 +74,7 @@ export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> 
     introStars: 160_000,
   },
   ultra: {
+    budget: FINE,
     maxPixelRatio: 2,
     antialias: true,
     shadows: true,

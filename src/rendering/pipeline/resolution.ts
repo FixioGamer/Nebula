@@ -3,30 +3,34 @@
  * peine, et on revient à la pleine finesse quand elle a de la marge.
  */
 
+import type { PerformanceBudget } from '../../config/index.ts'
+
 export const MIN_SCALE = 0.5
 
-/** Temps de dessin visé, en millisecondes : 60 images par seconde avec marge. */
-const SLOW_MS = 14
-const AIM_MS = 12
-const FAST_MS = 9
-/** Repli quand le temps de la carte n'est pas mesurable. */
-const SLOW_FPS = 50
-const FAST_FPS = 58
+/** Parts du budget : au-delà on réduit (vers AIM), en deçà de FAST on affine. */
+const AIM = 12 / 14
+const FAST = 9 / 14
+/** Repli quand le temps de la carte n'est pas mesurable : parts de la cadence visée. */
+const SLOW_RATE = 50 / 60
+const FAST_RATE = 58 / 60
+const DEFAULT_BUDGET: PerformanceBudget = { framesPerSecond: 60, gpuMs: 14 }
 
 /** Nouvelle échelle (1 : pleine résolution) après une mesure d'environ 1 s. */
 export function nextScale(
   scale: number,
   gpuMs: number | null,
   framesPerSecond: number,
+  budget: PerformanceBudget = DEFAULT_BUDGET,
 ): number {
   let next = scale
   if (gpuMs !== null) {
     // Le coût suit le nombre de points, donc le carré de l'échelle.
-    if (gpuMs > SLOW_MS) next = scale * Math.max(0.7, Math.sqrt(AIM_MS / gpuMs))
-    else if (gpuMs < FAST_MS) next = scale * 1.08
-  } else if (framesPerSecond < SLOW_FPS) {
+    if (gpuMs > budget.gpuMs) {
+      next = scale * Math.max(0.7, Math.sqrt((budget.gpuMs * AIM) / gpuMs))
+    } else if (gpuMs < budget.gpuMs * FAST) next = scale * 1.08
+  } else if (framesPerSecond < budget.framesPerSecond * SLOW_RATE) {
     next = scale * 0.85
-  } else if (framesPerSecond >= FAST_FPS) {
+  } else if (framesPerSecond >= budget.framesPerSecond * FAST_RATE) {
     next = scale * 1.05
   }
   return Math.min(1, Math.max(MIN_SCALE, next))
