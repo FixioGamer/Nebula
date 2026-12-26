@@ -135,8 +135,17 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
   // Une bande au centre, loin des boutons et de l'horloge.
   const view = () =>
     page.screenshot({ clip: { x: 340, y: 160, width: 600, height: 300 } })
-  await page.waitForTimeout(1000)
-  const start = await view()
+  // Sur une machine lente, la première image tarde : on attend une vue stable.
+  let start = await view()
+  await expect
+    .poll(async () => {
+      await page.waitForTimeout(500)
+      const next = await view()
+      const stable = next.equals(start)
+      start = next
+      return stable
+    })
+    .toBe(true)
   const moved = async () => !(await view()).equals(start)
 
   await page.mouse.move(400, 300)

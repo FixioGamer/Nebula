@@ -3,19 +3,17 @@
  * lumière réelle (HDR) de la scène, puis on s'y adapte progressivement.
  * Les valeurs sont en « crans » : un cran de plus double la lumière.
  */
+import { LIGHT } from '../../config/index.ts'
 
-/** Luminance que l'on veut obtenir pour la moyenne des zones éclairées. */
-export const KEY_VALUE = 0.18
-
-/** Les parties claires (98e centile) ne doivent pas être poussées au-delà. */
-export const HIGHLIGHT_LIMIT = 1.4
+const { keyValue, highlightLimit, minStops, maxStops } = LIGHT
+export const KEY_VALUE: number = keyValue
+export const HIGHLIGHT_LIMIT: number = highlightLimit
 
 /** En dessous, c'est le vide de l'espace : il ne doit pas compter. */
 const BLACK = 0.002
 
-/** Bornes : la nuit reste la nuit, et le jour ne devient pas gris. */
-export const MIN_STOPS = -2
-export const MAX_STOPS = 2.5
+export const MIN_STOPS: number = minStops
+export const MAX_STOPS: number = maxStops
 
 /** Vitesses d'adaptation par seconde : l'œil s'habitue plus vite à la lumière. */
 const TO_BRIGHT = 3

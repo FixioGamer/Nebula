@@ -21,6 +21,7 @@ import {
   type Material,
 } from 'three'
 import { MeshPhysicalNodeMaterial } from 'three/webgpu'
+import { LIGHT } from '../../config/index.ts'
 import { createNoise } from '../../simulation/index.ts'
 import { createPlanetShadows } from '../shaders/planetShadows.ts'
 import { ATMOSPHERE, SUN_DIRECTION, SUN_INTENSITY } from '../shaders/atmosphereModel.ts'
@@ -61,15 +62,12 @@ function stars() {
   )
 }
 
-/** Bien plus lumineux que tout le reste : c'est lui qui provoque l'éclat. */
-const SUN_DISK_LUMINANCE = 60
-
 /** Le Soleil visible dans le ciel ; la planète le cache quand il passe derrière. */
 function sunDisk() {
   const disk = new Mesh(
     new SphereGeometry(SUN.radius, 32, 16),
     new MeshBasicMaterial({
-      color: new Color(1, 0.96, 0.92).multiplyScalar(SUN_DISK_LUMINANCE),
+      color: new Color(LIGHT.sunColor).multiplyScalar(LIGHT.sunDiskLuminance),
     }),
   )
   disk.position.set(...SUN.center)
@@ -87,7 +85,7 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
   const camera = new PerspectiveCamera(40, 1, 0.01, 200)
   camera.position.set(0.5, 0.6, 3.7)
 
-  const sun = new DirectionalLight(0xffffff, SUN_INTENSITY)
+  const sun = new DirectionalLight(LIGHT.sunColor, SUN_INTENSITY)
   sun.position.set(...SUN_DIRECTION)
   scene.add(sun, stars(), sunDisk())
 

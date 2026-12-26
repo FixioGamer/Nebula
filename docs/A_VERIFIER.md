@@ -21,6 +21,8 @@ Avant : « Pull origin », `npm install`, `npm run dev`.
 - [ ] Sensibilité et champ de vision dans Paramètres, Caméra.
 - [ ] Bouton « Commandes » et touche `?`.
 
+- [ ] Objet témoin : lumière blanche, face à la nuit presque noire. Trop sombre ?
+
 ## Menus
 
 - [ ] Encadré « Bienvenue » et « Revoir la présentation ».

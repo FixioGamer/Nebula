@@ -207,3 +207,7 @@ Un encadré sur l'accueil plutôt qu'une fenêtre bloquante ou une visite guidé
 ## Références visuelles (étape 023)
 
 Des liens et des critères, aucune image copiée. La validation de 020 est le message du porteur du projet demandant de continuer.
+
+## Charte de lumière (étape 024)
+
+La scène d'univers avait une lumière chaude et un fort éclairage ambiant, sans raison physique : elle suit désormais la charte (Soleil blanc, même intensité que le banc, ambiance presque nulle). Le disque du Soleil du banc devient blanc. La validation de 023 est le « Continue » du porteur du projet.

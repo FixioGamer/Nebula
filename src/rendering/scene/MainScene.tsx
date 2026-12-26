@@ -10,6 +10,7 @@ import {
 import {
   DEFAULT_TONE_MAPPING,
   GRAPHICS_PRESETS,
+  LIGHT,
   type CameraPreferences,
   type QualityLevel,
 } from '../../config/index.ts'
@@ -158,8 +159,12 @@ export default function MainScene({
       frameloop={moving ? 'always' : 'demand'}
     >
       <color attach="background" args={['#05071a']} />
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[6, 4, 3]} intensity={2.4} color="#fff1dc" />
+      <ambientLight intensity={LIGHT.spaceAmbient} />
+      <directionalLight
+        position={[6, 4, 3]}
+        intensity={LIGHT.sunIntensity}
+        color={LIGHT.sunColor}
+      />
       <Starfield count={GRAPHICS_PRESETS[quality].universeStars} />
       <Rings />
       <Witness moving={moving} />

@@ -1,3 +1,5 @@
+import { LIGHT } from '../../config/index.ts'
+
 /*
  * Diffusion simple de Rayleigh et Mie. Le rayon de la planète vaut 1.
  * Les épaisseurs sont exagérées environ trois fois pour rester visibles ;
@@ -14,6 +16,6 @@ export const ATMOSPHERE = {
 }
 
 /** Éclairement du soleil, partagé par la surface et le ciel. */
-export const SUN_INTENSITY = 4.5
+export const SUN_INTENSITY: number = LIGHT.sunIntensity
 
 export const SUN_DIRECTION = [-0.75, 0.25, 0.6] as const
