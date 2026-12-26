@@ -1,0 +1,32 @@
+# À vérifier sur la machine cible
+
+Liste remplie au fil du rattrapage (étapes 006 à 030), à donner en une fois à la fin. Noter pour chaque point : bien, ou ce qui gêne.
+
+Avant : « Pull origin », `npm install`, `npm run dev`.
+
+## Banc d'essai (`#/banc`), à noter avec une capture
+
+- [ ] Technique affichée : WebGPU.
+- [ ] Images par seconde et temps de la carte graphique, avec la finesse « Très fine », fenêtre en plein écran.
+- [ ] Les mêmes, avec la qualité « Ultra » choisie dans les Paramètres.
+- [ ] Images par seconde en s'approchant au plus près de la planète.
+- [ ] Cases « Ombres » et « Éclat lumineux » : différence visible ?
+- [ ] Clic sur la planète, puis deux fois Entrée pour la fiche du Soleil.
+
+## Univers
+
+- [ ] Images par seconde affichées en bas à gauche.
+- [ ] Glisser, molette, double-clic : fluides ?
+- [ ] Vol libre (Z Q S D, Espace, C, Maj) : agréable ou trop rapide ?
+- [ ] Sensibilité et champ de vision dans Paramètres, Caméra.
+- [ ] Bouton « Commandes » et touche `?`.
+
+## Menus
+
+- [ ] Encadré « Bienvenue » et « Revoir la présentation ».
+- [ ] Bibliothèque : recherche, vignettes, « Renommer ».
+- [ ] Paramètres : « Revenir aux réglages d'origine ».
+
+## Rendu, à comparer aux photos
+
+- [ ] Les huit critères de [REFERENCES_VISUELLES.md](REFERENCES_VISUELLES.md) : lesquels sont les plus faux ?

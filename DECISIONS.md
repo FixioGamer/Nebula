@@ -203,3 +203,7 @@ La liste des commandes est écrite dans ui/CommandsWindow.tsx et doit suivre ren
 ## Première visite (étape 020)
 
 Un encadré sur l'accueil plutôt qu'une fenêtre bloquante ou une visite guidée : il n'y a encore que trois choses à faire. Le choix de le fermer est gardé à part des réglages. La validation de 019 est le « Continue » du porteur du projet.
+
+## Références visuelles (étape 023)
+
+Des liens et des critères, aucune image copiée. La validation de 020 est le message du porteur du projet demandant de continuer.

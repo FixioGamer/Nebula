@@ -5,11 +5,11 @@ L'ancien cahier (100 étapes) reste dans docs/CAHIER_DES_CHARGES.md.
 
 ## Étape actuelle
 
-020 — Expérience de première visite : livrée le 2026-12-26, à vérifier sur la machine cible.
+023 — Références astronomiques et photographiques : livrée le 2026-12-26, à vérifier sur la machine cible.
 
 ## Avancement
 
-35 étapes terminées, 10 partielles (dont 020 et 047), 395 à faire, sur 440 (détail dans MASTER_ROADMAP.md).
+36 étapes terminées, 10 partielles (dont 023 et 047), 394 à faire, sur 440 (détail dans MASTER_ROADMAP.md).
 
 ## Fonctionnalités opérationnelles
 
@@ -51,4 +51,4 @@ Dépôt : FixioGamer/Nebula (branche main). Machine cible : Windows, RTX 4060, 3
 
 ## Prochaine étape autorisée
 
-Après validation de 020 : 023 (références astronomiques et photographiques), puis jusqu'à la 030, les autres étapes laissées de côté, avant 048. Voir aussi docs/VISION.md. Ordre des numéros.
+Après validation de 023 : 024 (charte de lumière, couleur et exposition), puis jusqu'à la 030 (liste des essais dans docs/A_VERIFIER.md), les autres étapes laissées de côté, avant 048. Voir aussi docs/VISION.md. Ordre des numéros.

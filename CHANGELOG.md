@@ -58,3 +58,4 @@
 - Étape 018 : recherche (nom ou graine), vignettes tirées de la graine et renommage dans la bibliothèque.
 - Étape 019 : fenêtre des commandes, sélection annoncée, vue 3D déclarée comme zone de la page, contrôle automatique d'accessibilité.
 - Étape 020 : présentation d'accueil à la première visite, à fermer et à revoir.
+- Étape 023 : références visuelles, droits des sources et critères de comparaison ; liste des essais sur la machine cible.
