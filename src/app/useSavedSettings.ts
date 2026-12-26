@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { UserSettings } from '../config/index.ts'
+import { parseSettings, type UserSettings } from '../config/index.ts'
 import { settingsStore, useSettings } from '../state/index.ts'
 import { logging } from './logging.ts'
 import { storage } from './storage.ts'
@@ -11,6 +11,7 @@ export function useSavedSettings() {
   const quality = useSettings((state) => state.quality)
   const sensitivity = useSettings((state) => state.sensitivity)
   const fieldOfView = useSettings((state) => state.fieldOfView)
+  const fadeInterface = useSettings((state) => state.fadeInterface)
   const [ready, setReady] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
 
@@ -23,8 +24,7 @@ export function useSavedSettings() {
 
   const change = useCallback((changes: Partial<UserSettings>) => {
     settingsStore.getState().update(changes)
-    const { quality, sensitivity, fieldOfView } = settingsStore.getState()
-    saveSettings(storage, { quality, sensitivity, fieldOfView }).then(
+    saveSettings(storage, parseSettings(settingsStore.getState())).then(
       () => setSaveFailed(false),
       (error: unknown) => {
         log.error('Réglages non enregistrés', error)
@@ -33,5 +33,5 @@ export function useSavedSettings() {
     )
   }, [])
 
-  return { quality, sensitivity, fieldOfView, ready, saveFailed, change }
+  return { quality, sensitivity, fieldOfView, fadeInterface, ready, saveFailed, change }
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSettings } from '../state/index.ts'
 import { UNIVERSE_OBJECTS } from '../rendering/scene/objects.ts'
 import { formatSimulatedTime } from '../ui/formatTime.ts'
 import { Hud } from '../ui/Hud.tsx'
@@ -22,6 +23,7 @@ export function UniverseScreen(props: Props) {
   const time = useClock(props.universe.id)
   const [scene, setScene] = useState<SceneStatus>(() => 'loading')
   const frameRate = useFrameRate()
+  const fades = useSettings((state) => state.fadeInterface)
   const [recenter, setRecenter] = useState(0)
   const [flying, setFlying] = useState(false)
   const [approach, setApproach] = useState(0)
@@ -47,6 +49,7 @@ export function UniverseScreen(props: Props) {
           />
         }
         sceneStatus={scene}
+        fades={fades}
         frameRate={frameRate}
         onRecenter={() => {
           setFlying(false)

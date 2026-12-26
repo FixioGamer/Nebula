@@ -9,12 +9,19 @@ describe('réglages enregistrés', () => {
       quality: 'high',
       sensitivity: 1,
       fieldOfView: 40,
+      fadeInterface: true,
     })
-    await saveSettings(storage, { quality: 'ultra', sensitivity: 1.5, fieldOfView: 55 })
+    await saveSettings(storage, {
+      quality: 'ultra',
+      sensitivity: 1.5,
+      fieldOfView: 55,
+      fadeInterface: false,
+    })
     expect(await loadSettings(storage)).toEqual({
       quality: 'ultra',
       sensitivity: 1.5,
       fieldOfView: 55,
+      fadeInterface: false,
     })
   })
 })

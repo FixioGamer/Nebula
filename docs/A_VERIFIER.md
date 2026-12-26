@@ -36,3 +36,7 @@ Avant : « Pull origin », `npm install`, `npm run dev`.
 ## Textures (facultatif)
 
 - [ ] Choisir un ensemble CC0 2K de roche sur ambientCG ou Poly Haven et le ranger selon [TEXTURES.md](TEXTURES.md).
+
+## Interface
+
+- [ ] Dans un univers, ne plus bouger 4 secondes : l’interface s’efface ; souris ou Tab : elle revient. Délai agréable ?

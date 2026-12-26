@@ -215,3 +215,7 @@ La scène d'univers avait une lumière chaude et un fort éclairage ambiant, san
 ## Textures (étape 025)
 
 Seules les textures CC0 sont acceptées, pour pouvoir les publier avec le dépôt. Aucune n'est ajoutée : les sites sont injoignables depuis l'atelier et aucune surface ne sait encore les afficher. La validation de 024 est le « Continue » du porteur du projet.
+
+## Interface discrète (étape 026)
+
+L'interface s'efface après 4 secondes sans geste, sauf la fiche, la sélection et le parcours au clavier. Les touches de vol ne la réveillent pas. Une case des Paramètres désactive cet effet. Le banc d'essai garde ses panneaux, qui sont son objet. La validation de 025 est le « Continue » du porteur du projet.

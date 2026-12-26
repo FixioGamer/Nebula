@@ -305,3 +305,15 @@ test('la présentation d’accueil se ferme pour de bon et se revoit', async ({ 
   await page.getByRole('button', { name: 'Revoir la présentation' }).click()
   await expect(welcome).toBeVisible()
 })
+
+test('l’interface s’efface au repos et revient au mouvement', async ({ page }) => {
+  await page.goto('/#/creer')
+  await page.getByLabel('Nom').fill('Repos')
+  await page.getByRole('button', { name: 'Créer l’univers' }).click()
+  await page.getByRole('button', { name: 'Ouvrir Repos' }).click()
+  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  const actions = page.locator('main.hud > .actions')
+  await expect(actions).toHaveCSS('opacity', '0', { timeout: 15_000 })
+  await page.mouse.move(500, 300)
+  await expect(actions).toHaveCSS('opacity', '1')
+})

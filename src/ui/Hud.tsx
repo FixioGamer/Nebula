@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import type { UniverseDefinition } from '../simulation/index.ts'
 import { Inspector, type Inspection } from './Inspector.tsx'
+import { useQuiet } from './useQuiet.ts'
 
 interface Props {
   readonly universe: UniverseDefinition
@@ -16,6 +17,8 @@ interface Props {
   readonly onApproach: () => void
   /** Contrôles affichés en bas, même quand les informations sont masquées. */
   readonly children?: ReactNode
+  /** L'interface s'estompe quand on ne bouge plus. */
+  readonly fades?: boolean
   /** Fiche de l'objet sélectionné. */
   readonly selection?: ReactNode
 }
@@ -47,12 +50,15 @@ export function Hud({
   onApproach,
   children,
   selection,
+  fades = false,
 }: Props) {
   const [visible, setVisible] = useState(true)
   const [inspecting, setInspecting] = useState(false)
+  // Sans scène à regarder, il n'y a rien à découvrir derrière l'interface.
+  const quiet = useQuiet(fades && sceneStatus === 'ready')
 
   return (
-    <main className="hud">
+    <main className={quiet ? 'hud quiet' : 'hud'}>
       <div className="actions">
         <button type="button" className="secondary" onClick={onBack}>
           Retour à la bibliothèque
@@ -118,11 +124,11 @@ export function Hud({
               <dd>{frameRate ?? 'mesure en cours'}</dd>
             </dl>
             <p className="muted">{SCENE_NOTES[sceneStatus]}</p>
-            {sceneStatus === 'ready' && (
+            {sceneStatus === 'ready' && flying && (
               <p className="muted">
-                {flying
-                  ? 'Vol : ZQSD ou flèches pour avancer, Espace et C pour monter ou descendre, Maj pour accélérer, glisser pour regarder.'
-                  : 'Glisser ou flèches pour tourner, molette ou + et − pour zoomer, double-clic pour s’approcher d’un point, clic (ou Entrée) pour sélectionner.'}
+                {
+                  'Vol : ZQSD ou flèches pour avancer, Espace et C pour monter ou descendre, Maj pour accélérer, glisser pour regarder.'
+                }
               </p>
             )}
           </section>

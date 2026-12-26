@@ -67,6 +67,8 @@ function App() {
           onSensitivityChange={(sensitivity) => settings.change({ sensitivity })}
           fieldOfView={settings.fieldOfView}
           onFieldOfViewChange={(fieldOfView) => settings.change({ fieldOfView })}
+          fadeInterface={settings.fadeInterface}
+          onFadeInterfaceChange={(fadeInterface) => settings.change({ fadeInterface })}
           onReset={() => settings.change(DEFAULT_SETTINGS)}
           onClose={() => setSettingsHash(null)}
         />

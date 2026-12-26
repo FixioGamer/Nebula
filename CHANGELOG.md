@@ -61,3 +61,4 @@
 - Étape 023 : références visuelles, droits des sources et critères de comparaison ; liste des essais sur la machine cible.
 - Étape 024 : charte de lumière ; valeurs réunies dans config/light.ts ; lumière blanche et nuit sombre dans la scène d'univers.
 - Étape 025 : sources de textures CC0, bibliothèque déclarée et contrôlée par un test ; aucune texture encore ajoutée.
+- Étape 026 : dans un univers, l’interface s’estompe au repos (réglable) ; boutons plus discrets, aide d’orbite renvoyée à la fenêtre « Commandes ».

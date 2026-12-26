@@ -506,3 +506,35 @@ main:focus {
 .hud-bottom > * {
   pointer-events: auto;
 }
+
+/* Devant l'image : des boutons plus discrets, et tout s'efface au repos. */
+main.hud > .actions button.secondary {
+  background: rgb(11 16 38 / 55%);
+  font-size: var(--text-small);
+}
+
+main.hud > .actions,
+main.hud > .hud-bottom {
+  transition: opacity 0.6s;
+}
+
+/* La fiche, la sélection et le parcours au clavier restent visibles. */
+main.hud.quiet:not(:has(:focus-visible)) > .actions,
+main.hud.quiet:not(:has(:focus-visible)) > .hud-bottom {
+  opacity: 0;
+}
+
+/* Au doigt, un bouton invisible ne doit pas pouvoir être touché par hasard. */
+@media (pointer: coarse) {
+  main.hud.quiet:not(:has(:focus-visible)) > .actions,
+  main.hud.quiet:not(:has(:focus-visible)) > .hud-bottom * {
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.hud > .actions,
+  main.hud > .hud-bottom {
+    transition: none;
+  }
+}

@@ -26,6 +26,8 @@ interface Props {
   readonly onSensitivityChange: (sensitivity: number) => void
   readonly fieldOfView: number
   readonly onFieldOfViewChange: (fieldOfView: number) => void
+  readonly fadeInterface: boolean
+  readonly onFadeInterfaceChange: (fade: boolean) => void
   readonly onReset: () => void
   readonly onClose: () => void
 }
@@ -39,6 +41,8 @@ export function SettingsWindow({
   onSensitivityChange,
   fieldOfView,
   onFieldOfViewChange,
+  fadeInterface,
+  onFadeInterfaceChange,
   onReset,
   onClose,
 }: Props) {
@@ -102,6 +106,20 @@ export function SettingsWindow({
           onChange={(event) => onFieldOfViewChange(Number(event.target.value))}
         />
         <p className="muted">40° est proche de la vision. Plus large : on voit plus.</p>
+      </Panel>
+      <Panel title="Interface">
+        <label>
+          <input
+            type="checkbox"
+            checked={fadeInterface}
+            onChange={(event) => onFadeInterfaceChange(event.target.checked)}
+          />
+          Estomper l’interface quand je ne bouge pas
+        </label>
+        <p className="muted">
+          Dans un univers, après quelques secondes. Elle revient au moindre mouvement de
+          souris, au toucher ou avec la touche Tab.
+        </p>
       </Panel>
       <button type="button" className="secondary" onClick={onReset}>
         Revenir aux réglages d’origine

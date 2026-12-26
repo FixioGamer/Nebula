@@ -9,12 +9,15 @@ export interface UserSettings {
   readonly quality: QualityLevel
   readonly sensitivity: number
   readonly fieldOfView: number
+  /** L'interface s'estompe quand on ne bouge plus. */
+  readonly fadeInterface: boolean
 }
 
 export const DEFAULT_SETTINGS: UserSettings = {
   quality: DEFAULT_QUALITY,
   sensitivity: SENSITIVITY.default,
   fieldOfView: FIELD_OF_VIEW.default,
+  fadeInterface: true,
 }
 
 /** Relit des réglages d'origine inconnue : chaque valeur invalide est remplacée. */
@@ -24,5 +27,6 @@ export function parseSettings(value: unknown): UserSettings {
     quality: toQualityLevel(data.quality),
     sensitivity: toSensitivity(data.sensitivity),
     fieldOfView: toFieldOfView(data.fieldOfView),
+    fadeInterface: data.fadeInterface !== false,
   }
 }

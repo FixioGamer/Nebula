@@ -32,6 +32,8 @@ describe('fenêtre des paramètres', () => {
         onQualityChange={onQualityChange}
         onClose={onClose}
         onReset={onReset}
+        fadeInterface
+        onFadeInterfaceChange={() => undefined}
       />,
     )
     expect(screen.getByLabelText<HTMLInputElement>('Élevée').checked).toBe(true)
