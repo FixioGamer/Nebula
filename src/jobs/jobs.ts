@@ -66,6 +66,9 @@ export function runJob<Request, Result>(
     const worker = createWorker()
     const end = () => {
       signal?.removeEventListener('abort', abort)
+      // Un message déjà en route ne doit plus rien déclencher.
+      worker.onmessage = null
+      worker.onerror = null
       worker.terminate()
     }
     const fail = (error: Error) => {
