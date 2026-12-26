@@ -72,3 +72,7 @@ createRenderer et applyLook (src/rendering/pipeline) sont utilisés par la scèn
 ## Shaders
 
 `rendering/shaders/` : voir son README.md.
+
+## Contrat des moteurs (étape 006)
+
+src/simulation/engine/contract.ts : `Engine`, `generate` et `generationSignature`. Tout nouveau moteur de génération passe par ce contrat (voir le README du dossier).

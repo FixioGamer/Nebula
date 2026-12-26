@@ -171,3 +171,7 @@ L'élan de l'orbite dépend désormais du temps et non du nombre d'images : à 1
 ## Sélection d'objets (étape 047)
 
 Chaque scène déclare ses objets sélectionnables (nom, description, sphère englobante). Un clic est un appui sans glissement de plus de 5 points. Un petit objet visible accepte un clic à 14 points près. Entrée passe à l'objet suivant, Échap ou un clic dans le vide annule. La sélection ne déplace pas la caméra ; l'approche et l'orbite restent centrées sur la planète ou le témoin. Les étoiles et les cercles de repère ne sont pas sélectionnables : ce ne sont pas des objets. La validation de 046 est le « Continu » du porteur du projet.
+
+## Contrats entre moteurs (étape 006)
+
+Un moteur calcule une donnée simple à partir de la graine, d'une adresse et des moteurs qu'il déclare. Les dépendances sont des références directes : les types suivent et une boucle est impossible. Les résultats ne sont gardés que le temps d'une demande ; un cache durable attendra une mesure. La signature des versions n'est pas encore enregistrée avec les univers, faute de moteur réel.

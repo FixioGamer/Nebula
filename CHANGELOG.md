@@ -50,3 +50,4 @@
 - Étape 045 : inertie en orbite et en vol, sensibilité de la souris réglable et enregistrée.
 - Étape 046 : champ de vision réglable (28 à 70°, 40° par défaut), élargi sur les fenêtres en hauteur, enregistré.
 - Étape 047 : sélection d'objets au clic ou au clavier, cercle de repérage et fiche.
+- Étape 006 : contrat commun des moteurs de génération (déterminisme, dépendances déclarées, versions).
