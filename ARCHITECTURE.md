@@ -80,3 +80,7 @@ src/simulation/engine/contract.ts : `Engine`, `generate` et `generationSignature
 ## Physique partagée (étape 007)
 
 src/simulation/physics : units.ts (constantes), laws.ts (lois pour des sphères), format.ts (texte affiché). Les moteurs s'en servent au lieu de recopier des constantes.
+
+## Calculs en arrière-plan (étape 008)
+
+src/jobs : `serveJob` côté worker, `runJob` côté page. Sans dépendance, utilisable par rendering et app.

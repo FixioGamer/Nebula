@@ -43,6 +43,7 @@ export default defineConfig([
   forbidLayers('persistence', 'app|ui|rendering|state'),
   forbidLayers('config', 'app|ui|rendering|persistence|simulation|state'),
   forbidLayers('logging', 'app|ui|rendering|persistence|simulation|state'),
+  forbidLayers('jobs', 'app|ui|rendering|persistence|simulation|state'),
   forbidLayers('state', 'app|ui|rendering|persistence'),
   {
     // Les messages passent par le journal.

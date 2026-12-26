@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { BENCH_OBJECTS } from '../rendering/bench/objects.ts'
 import type { Bench } from '../rendering/bench/createBench.ts'
 import type { PlanetMaps } from '../rendering/bench/planetMaps.ts'
-import type { PlanetMessage, PlanetRequest } from '../rendering/bench/planetWorker.ts'
+import type { PlanetRequest } from '../rendering/bench/planetWorker.ts'
 import {
   DEFAULT_TONE_MAPPING,
   GRAPHICS_PRESETS,
   type QualityLevel,
   type ToneMappingId,
 } from '../config/index.ts'
+import { runJob } from '../jobs/jobs.ts'
 import { useSettings } from '../state/index.ts'
 import { BenchPanel, type BenchReport } from '../ui/BenchPanel.tsx'
 import { SelectionPanel } from '../ui/SelectionPanel.tsx'
@@ -28,21 +29,21 @@ function usePlanetMaps(width: number) {
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    const worker = new Worker(
-      new URL('../rendering/bench/planetWorker.ts', import.meta.url),
-      { type: 'module' },
-    )
-    worker.onmessage = ({ data }: MessageEvent<PlanetMessage>) => {
-      if (data.type === 'progress') setProgress(data.fraction)
-      else setMaps(data.maps)
-    }
-    worker.onerror = (event) => {
-      log.error('Textures non calculées', event.message)
+    const controller = new AbortController()
+    runJob<PlanetRequest, PlanetMaps>(
+      () =>
+        new Worker(new URL('../rendering/bench/planetWorker.ts', import.meta.url), {
+          type: 'module',
+        }),
+      { seed: SEED, width },
+      { onProgress: setProgress, signal: controller.signal },
+    ).then(setMaps, (error: unknown) => {
+      // Quitter l'écran annule le calcul : ce n'est pas une panne.
+      if (controller.signal.aborted) return
+      log.error('Textures non calculées', error)
       setFailed(true)
-    }
-    const request: PlanetRequest = { seed: SEED, width }
-    worker.postMessage(request)
-    return () => worker.terminate()
+    })
+    return () => controller.abort()
   }, [width])
 
   return { maps, progress, failed }

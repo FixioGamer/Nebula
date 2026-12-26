@@ -52,3 +52,4 @@
 - Étape 047 : sélection d'objets au clic ou au clavier, cercle de repérage et fiche.
 - Étape 006 : contrat commun des moteurs de génération (déterminisme, dépendances déclarées, versions).
 - Étape 007 : unités SI, valeurs de référence, lois partagées et affichage ; valeurs réelles dans la fiche du Soleil.
+- Étape 008 : système commun de calculs en Web Worker (avancement, erreurs, annulation), utilisé pour les textures de la planète d'essai.

@@ -179,3 +179,7 @@ Un moteur calcule une donnée simple à partir de la graine, d'une adresse et de
 ## Unités et grandeurs physiques (étape 007)
 
 La simulation compte en unités SI, sans types spéciaux par unité : les noms et les commentaires disent l'unité, et les fonctions refusent les valeurs impossibles. Conversions à l'affichage seulement. Constantes : CODATA 2018 et valeurs nominales de l'UAI. La validation de 006 est le « Continue » du porteur du projet. Limite : sous environ 750 points de haut, la fiche du Soleil fait défiler le banc (étape 017).
+
+## Calculs en Web Workers (étape 008)
+
+Un worker par calcul, arrêté à la fin ou à l'annulation (un calcul synchrone ne s'interrompt pas autrement). Pas de réserve de workers tant qu'un seul calcul long existe : elle viendra avec les terrains, après mesure. La couche src/jobs ne dépend de rien. La validation de 007 est le « Continue » du porteur du projet.
