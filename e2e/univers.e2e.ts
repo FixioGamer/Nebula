@@ -247,7 +247,9 @@ async function problems(page: Page) {
   )
 }
 
-test('les écrans passent le contrôle d’accessibilité', async ({ page }) => {
+test('les menus passent le contrôle d’accessibilité', async ({ page }) => {
+  // Sans animations : la 3D logicielle de GitHub est lente.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   test.setTimeout(120_000)
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Créer un univers' })).toBeVisible()
@@ -257,7 +259,13 @@ test('les écrans passent le contrôle d’accessibilité', async ({ page }) => 
 
   await createUniverse(page, 'Accès', '1')
   expect(await problems(page)).toEqual([])
-  await page.getByRole('button', { name: 'Ouvrir Accès' }).click()
+})
+
+test('les vues 3D passent le contrôle d’accessibilité', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  test.setTimeout(180_000)
+  await createUniverse(page, 'Vue', '1')
+  await page.getByRole('button', { name: 'Ouvrir Vue' }).click()
   await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
   expect(await problems(page)).toEqual([])
 
