@@ -1,8 +1,8 @@
 # Atmosphère
 
-Composition, pression, météo.
+Composition, pression, météo et nuages.
 
 TypeScript pur : ni React, ni Three.js, ni navigateur.
 
-Développé à partir de : l’étape 66.
+Feuille de route : Phases 24 à 26.
 Aucun code pour le moment.

@@ -54,3 +54,4 @@
 - Étape 007 : unités SI, valeurs de référence, lois partagées et affichage ; valeurs réelles dans la fiche du Soleil.
 - Étape 008 : système commun de calculs en Web Worker (avancement, erreurs, annulation), utilisé pour les textures de la planète d'essai.
 - Étape 009 : réglages déclarés en un seul endroit, préréglages complets, détail de chaque qualité et retour aux réglages d'origine.
+- Étape 010 : ordre des dépendances entre domaines de la simulation, vérifié ; documentation d'architecture réécrite.

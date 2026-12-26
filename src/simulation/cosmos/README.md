@@ -1,8 +1,8 @@
 # Cosmos
 
-Histoire cosmique et grandes structures.
+Naissance, expansion et grandes structures.
 
 TypeScript pur : ni React, ni Three.js, ni navigateur.
 
-Développé à partir de : l’étape 31.
+Feuille de route : Phases 08 à 10.
 Aucun code pour le moment.

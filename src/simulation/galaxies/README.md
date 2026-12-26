@@ -1,8 +1,8 @@
 # Galaxies
 
-Galaxies, amas, nébuleuses.
+Galaxies, nébuleuses et milieu interstellaire.
 
 TypeScript pur : ni React, ni Three.js, ni navigateur.
 
-Développé à partir de : l’étape 41.
+Feuille de route : Phases 11 et 12.
 Aucun code pour le moment.

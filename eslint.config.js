@@ -1,3 +1,4 @@
+import domains from './src/simulation/domains.json' with { type: 'json' }
 import js from '@eslint/js'
 import prettier from 'eslint-config-prettier'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -18,6 +19,34 @@ const forbidLayers = (folder, layers) => ({
     ],
   },
 })
+
+const simulationPatterns = [
+  { regex: '^[^.]', message: 'La simulation n’utilise aucune bibliothèque.' },
+  {
+    regex: '(^|/)(app|ui|rendering|persistence|state|jobs)(/|$)',
+    message: 'La simulation ne dépend d’aucune autre couche.',
+  },
+]
+
+// Un domaine ne dépend que de ceux qui le précèdent dans domains.json.
+const domainRules = domains.map((domain, index) => ({
+  files: [`src/simulation/${domain}/**/*.ts`],
+  ignores: ['**/*.test.ts'],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: [
+          ...simulationPatterns,
+          {
+            regex: `^(\\.\\./)+(${['index', ...domains.slice(index + 1)].join('|')})(\\.ts$|/|$)`,
+            message: `« ${domain} » ne peut pas dépendre d’un domaine qui le suit.`,
+          },
+        ],
+      },
+    ],
+  },
+}))
 
 export default defineConfig([
   globalIgnores(['dist', 'test-results', 'playwright-report']),
@@ -81,18 +110,7 @@ export default defineConfig([
     files: ['src/simulation/**/*.ts'],
     ignores: ['**/*.test.ts'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            { regex: '^[^.]', message: 'La simulation n’utilise aucune bibliothèque.' },
-            {
-              regex: '(^|/)(app|ui|rendering|persistence|state)(/|$)',
-              message: 'La simulation ne dépend d’aucune autre couche.',
-            },
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', { patterns: simulationPatterns }],
       'no-restricted-properties': [
         'error',
         { object: 'Math', property: 'random', message: 'Utiliser une graine.' },
@@ -100,4 +118,5 @@ export default defineConfig([
       ],
     },
   },
+  ...domainRules,
 ])

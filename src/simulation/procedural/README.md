@@ -1,8 +1,8 @@
 # Génération procédurale
 
-Graines déterministes.
+Graines, hasard, bruit et adresses des objets.
 
 TypeScript pur : ni React, ni Three.js, ni navigateur.
 
-Développé à partir de : l’étape 32.
-Aucun code pour le moment.
+Feuille de route : Phase 07.
+Code : `random.ts`, `noise.ts`, `address.ts`.

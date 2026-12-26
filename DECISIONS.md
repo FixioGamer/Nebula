@@ -187,3 +187,7 @@ Un worker par calcul, arrêté à la fin ou à l'annulation (un calcul synchrone
 ## Configuration et préréglages (étape 009)
 
 config/settings.ts déclare chaque réglage avec sa valeur d'origine et son contrôle. Les nombres d'étoiles rejoignent les préréglages ; un test refuse qu'une qualité supérieure en retire. Les cases du banc d'essai restent temporaires : elles servent à comparer. La validation de 008 est le « Continue » du porteur du projet.
+
+## Architecture des moteurs (étape 010)
+
+Les domaines de la simulation forment une liste ordonnée (domains.json) : un domaine n'importe que ses prédécesseurs, ce qui interdit les boucles. Si une influence va dans l'autre sens (l'atmosphère érode le relief), elle passera par un moteur placé plus loin, pas par un import inverse. @react-three/drei reste installé sans être encore utilisé. La validation de 009 est le « Continue » du porteur du projet.

@@ -1,8 +1,8 @@
 # Exploration
 
-Déplacement, gravité, collisions.
+Déplacement, gravité, collisions et analyses.
 
 TypeScript pur : ni React, ni Three.js, ni navigateur.
 
-Développé à partir de : l’étape 81.
+Feuille de route : Phases 33 à 35.
 Aucun code pour le moment.

@@ -1,8 +1,8 @@
 # Terrain
 
-Relief sur la sphère.
+Relief sur la sphère, géologie et volcans.
 
 TypeScript pur : ni React, ni Three.js, ni navigateur.
 
-Développé à partir de : l’étape 62.
+Feuille de route : Phases 20 à 22.
 Aucun code pour le moment.
