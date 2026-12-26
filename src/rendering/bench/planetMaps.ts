@@ -1,4 +1,5 @@
 import { createNoise, fbm } from '../../simulation/index.ts'
+import { createCloudCover } from './clouds.ts'
 import {
   ENGINE_F0,
   MATERIALS,
@@ -36,7 +37,7 @@ const mix = (a: Rgb, b: Rgb, t: number): Rgb => [
 
 // Teintes sobres, proches de ce qu'on photographie depuis l'orbite (sRGB).
 const DEEP: Rgb = [5, 16, 34]
-const SHALLOW: Rgb = [20, 58, 76]
+const SHALLOW: Rgb = [22, 72, 81]
 const FOREST: Rgb = [34, 48, 26]
 const GRASS: Rgb = [82, 86, 50]
 const DESERT: Rgb = [156, 128, 90]
@@ -54,7 +55,7 @@ export function generatePlanetMaps(
   const height = width / 2
   const terrain = createNoise(seed)
   const climate = createNoise(`${seed}/climat`)
-  const sky = createNoise(`${seed}/nuages`)
+  const sky = createCloudCover(seed)
   const elevation = new Float32Array(width * height)
   const color = new Uint8Array(width * height * 4)
   const normal = new Uint8Array(width * height * 4)
@@ -104,7 +105,7 @@ export function generatePlanetMaps(
       let rgb: Rgb
       let matter: SurfaceMaterial
       if (h <= 0) {
-        rgb = mix(DEEP, SHALLOW, smooth(-0.07, 0, h))
+        rgb = mix(DEEP, SHALLOW, smooth(-0.045, 0, h))
         // Le vent ride l'eau par endroits : le reflet du soleil n'est pas uniforme.
         const wind = fbm(climate, wx * 9 + 3, wy * 14, wz * 9, 3)
         matter = {
@@ -120,6 +121,18 @@ export function generatePlanetMaps(
         matter = mixMaterials(MATERIALS.grass, MATERIALS.forest, smooth(0.4, 0.65, wet))
         matter = mixMaterials(matter, MATERIALS.sand, dry)
         matter = mixMaterials(matter, MATERIALS.rock, stony)
+      }
+      // Adoucir la rupture de couleur et de rugosité au rivage. La largeur
+      // suit la résolution de la carte, sans déplacer le niveau de la mer.
+      const shore = Math.min(0.012, 12 / width)
+      if (Math.abs(h) < shore) {
+        const beach = smooth(shore, 0, Math.abs(h))
+        rgb = mix(rgb, [68, 84, 70], beach)
+        matter = mixMaterials(
+          matter,
+          h <= 0 ? MATERIALS.sand : MATERIALS.water,
+          beach * 0.5,
+        )
       }
       const ice = smooth(0.14, 0.02, heat + grain * 0.12)
       rgb = mix(rgb, SNOW, ice)
@@ -137,10 +150,9 @@ export function generatePlanetMaps(
       roughness.fill(matter.roughness * 255, offset, offset + 4)
       specular.fill((reflectance(matter.ior) / ENGINE_F0) * 255, offset, offset + 4)
 
-      const swirl = fbm(sky, x * 2.5, y * 6, z * 2.5, 4) * 0.9
-      const cover = fbm(sky, wx * 3.2 + swirl, wy * 5 + swirl, wz * 3.2 - swirl, 7)
-      clouds.fill(255, offset, offset + 3)
-      clouds[offset + 3] = smooth(0.0, 0.42, cover) * 235
+      const cover = sky(x, y, z)
+      clouds.fill(215 + 40 * cover, offset, offset + 3)
+      clouds[offset + 3] = cover * 240
     }
     if (j % 32 === 31) onProgress((j + 1) / height)
   }

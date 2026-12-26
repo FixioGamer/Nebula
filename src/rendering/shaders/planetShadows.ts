@@ -2,6 +2,7 @@ import { Vector2, Vector3, type Texture } from 'three'
 import {
   acos,
   atan,
+  dot,
   float,
   Fn,
   length,
@@ -11,6 +12,7 @@ import {
   normalize,
   output,
   positionLocal,
+  smoothstep,
   texture,
   uniform,
   vec2,
@@ -76,7 +78,10 @@ export function createPlanetShadows(options: {
     const cover = texture(options.clouds, sphereUv(inClouds)).level(float(1)).a
     const sky = float(1).sub(cover.mul(CLOUD_DIMMING))
 
-    return mix(float(1), terrain.mul(sky), strength)
+    // Une normale locale peut encore faire face au Soleil côté nuit.
+    // La planète occulte le disque, même sans les ombres détaillées.
+    const daylight = smoothstep(-0.005, 0.095, dot(point, sun))
+    return mix(float(1), terrain.mul(sky), strength).mul(daylight)
   })
 
   return {

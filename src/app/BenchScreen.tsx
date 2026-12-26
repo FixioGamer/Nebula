@@ -14,6 +14,7 @@ import { runJob } from '../jobs/jobs.ts'
 import { useSettings } from '../state/index.ts'
 import { BenchPanel, type BenchReport } from '../ui/BenchPanel.tsx'
 import { ComparePanel } from '../ui/ComparePanel.tsx'
+import { PhotoPanel } from '../ui/PhotoPanel.tsx'
 import { SelectionPanel } from '../ui/SelectionPanel.tsx'
 import { createFrameMeter } from './frameMeter.ts'
 import { logging } from './logging.ts'
@@ -57,7 +58,8 @@ function download(blob: Blob, name: string) {
   link.href = url
   link.download = name
   link.click()
-  URL.revokeObjectURL(url)
+  // Le navigateur peut ouvrir le flux après le retour de click().
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000)
 }
 
 interface Props {
@@ -103,6 +105,10 @@ function Bench3D({
   const [view, setView] = useState<Viewpoint | null>(null)
   const viewpointRef = useRef(view)
   const [captureFailed, setCaptureFailed] = useState(false)
+  const [capturing, setCapturing] = useState(false)
+  const capturingRef = useRef(false)
+  const [photoMode, setPhotoMode] = useState(false)
+  const photoRef = useRef(photoMode)
   const [selected, setSelected] = useState<string | null>(null)
   const selectedRef = useRef(selected)
   const lookRef = useRef({ toneMapping, automatic, compensation })
@@ -144,17 +150,45 @@ function Bench3D({
   }, [view])
 
   const capture = () => {
+    if (capturingRef.current) return
     setCaptureFailed(false)
     const current = bench.current
     if (!current) return setCaptureFailed(true)
-    current.capture().then(
-      (blob) => download(blob, `nebula-${view?.id ?? 'libre'}.png`),
-      (error: unknown) => {
+    capturingRef.current = true
+    setCapturing(true)
+    void current
+      .capture()
+      .then((blob) => download(blob, `nebula-${view?.id ?? 'libre'}.png`))
+      .catch((error: unknown) => {
         log.error('Capture impossible', error)
         setCaptureFailed(true)
-      },
-    )
+      })
+      .finally(() => {
+        capturingRef.current = false
+        setCapturing(false)
+      })
   }
+
+  useEffect(() => {
+    photoRef.current = photoMode
+    bench.current?.setPhotoMode(photoMode)
+  }, [photoMode])
+
+  useEffect(() => {
+    if (!photoMode) return
+    const leave = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      setPhotoMode(false)
+    }
+    // Quitter le mode photo ne doit pas annuler la sélection de l’objet.
+    window.addEventListener('keydown', leave, true)
+    return () => {
+      window.removeEventListener('keydown', leave, true)
+      document.getElementById('open-photo-mode')?.focus()
+    }
+  }, [photoMode])
 
   useEffect(() => {
     selectedRef.current = selected
@@ -185,6 +219,7 @@ function Bench3D({
             log.error('Carte graphique réinitialisée')
             created?.dispose()
             created = bench.current = null
+            setPhotoMode(false)
             setReport({ status: 'lost' })
           },
           onFrame(time) {
@@ -212,6 +247,7 @@ function Bench3D({
         value.setPreferences(viewRef.current)
         value.select(selectedRef.current)
         value.setView(viewpointRef.current)
+        value.setPhotoMode(photoRef.current)
       })
       .catch((error: unknown) => {
         log.error('Moteur de rendu non démarré', error)
@@ -227,7 +263,11 @@ function Bench3D({
 
   return (
     <>
-      <section ref={container} className="scenery" aria-label="Vue 3D" />
+      <section
+        ref={container}
+        className={photoMode ? 'scenery photo-mode' : 'scenery'}
+        aria-label="Vue 3D"
+      />
       <BenchPanel
         preparation={failed ? 'failed' : maps ? null : progress}
         report={report}
@@ -257,6 +297,8 @@ function Bench3D({
         onRestart={() => setAttempt((count) => count + 1)}
         onBack={onBack}
         onOpenHelp={onOpenHelp}
+        photoMode={photoMode}
+        onPhotoMode={() => setPhotoMode(true)}
         compare={
           <ComparePanel
             view={view}
@@ -279,6 +321,14 @@ function Bench3D({
           />
         }
       />
+      {photoMode && (
+        <PhotoPanel
+          capturing={capturing}
+          failed={captureFailed}
+          onCapture={capture}
+          onClose={() => setPhotoMode(false)}
+        />
+      )}
     </>
   )
 }

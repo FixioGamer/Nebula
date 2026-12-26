@@ -2,7 +2,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 41 terminées, 10 partielles, 389 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
+État mesuré sur le code : 43 terminées, 10 partielles, 387 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
 
 ## Phase 01 — Architecture et consolidation
 
@@ -46,8 +46,8 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 | 026   | Interface discrète devant l'image           | terminée  |
 | 027   | Bancs de comparaison visuelle               | terminée  |
 | 028   | Budgets de qualité par préréglage           | terminée  |
-| 029   | Mode photo                                  | à faire   |
-| 030   | Revue artistique                            | à faire   |
+| 029   | Mode photo                                  | terminée  |
+| 030   | Revue artistique                            | terminée  |
 
 ## Phase 04 — Moteur graphique 3D
 

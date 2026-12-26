@@ -49,3 +49,9 @@ Avant : « Pull origin », `npm install`, `npm run dev`.
 ## Budgets
 
 - [ ] Banc, en « Élevée » puis en « Ultra » : la ligne « Budget » dit-elle « tenu » ?
+
+## Mode photo
+
+- [ ] Banc : ouvrir « Mode photo ». La planète et les nuages s’arrêtent, les panneaux et le cercle de sélection disparaissent ; l’orbite et le zoom restent utilisables.
+- [ ] « Capturer en PNG » : l’image s’ouvre, est nette et ne contient aucun panneau. La qualité choisie dans les Paramètres reste la limite de résolution (pas de réduction adaptative).
+- [ ] Quitter avec Échap ou le bouton : retrouver les mêmes réglages et la même vue ; si une vue fixe était choisie dans « Comparer », la planète reste arrêtée.

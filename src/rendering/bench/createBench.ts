@@ -55,6 +55,8 @@ export interface Bench {
   approach(): void
   /** Vue fixe (planète arrêtée), ou null pour reprendre la rotation. */
   setView(view: Viewpoint | null): void
+  /** Fige la rotation et rend à la pleine résolution du préréglage. */
+  setPhotoMode(enabled: boolean): void
   /** Image PNG de la vue, à la résolution affichée. */
   capture(): Promise<Blob>
   setAdaptive(enabled: boolean): void
@@ -96,21 +98,26 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   let disposed = false
   let previous: number | null = null
   let frozen = false
+  let photoMode = false
   const captures: ((blob: Blob | null) => void)[] = []
   const applyResolution = () => {
-    renderer.setPixelRatio(Math.min(devicePixelRatio, options.maxPixelRatio) * scale)
+    if (size.x <= 0 || size.y <= 0) return
+    renderer.setPixelRatio(
+      Math.min(devicePixelRatio, options.maxPixelRatio) * (photoMode ? 1 : scale),
+    )
     renderer.setSize(size.x, size.y)
   }
   let frame = requestAnimationFrame(function draw(time) {
     frame = requestAnimationFrame(draw)
     const { clientWidth: width, clientHeight: height } = container
+    if (width <= 0 || height <= 0) return
     if (width !== size.x || height !== size.y) {
       size.set(width, height)
       applyResolution()
       planet.camera.aspect = width / height
       planet.camera.updateProjectionMatrix()
     }
-    if (options.moving && !frozen && previous !== null) {
+    if (options.moving && !frozen && !photoMode && previous !== null) {
       planet.rotate(Math.min((time - previous) / 1000, 0.1))
     }
     const elapsed = previous === null ? 0 : (time - previous) / 1000
@@ -134,7 +141,13 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       else renderer.render(planet.scene, planet.camera)
     })
     // Le tampon n'est lisible que juste après le dessin.
-    for (const done of captures.splice(0)) canvas.toBlob(done, 'image/png')
+    for (const done of captures.splice(0)) {
+      try {
+        canvas.toBlob(done, 'image/png')
+      } catch {
+        done(null)
+      }
+    }
     options.onFrame(time)
   })
 
@@ -142,6 +155,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
   renderer.onDeviceLost = () => {
     if (disposed) return
     cancelAnimationFrame(frame)
+    for (const done of captures.splice(0)) done(null)
     options.onLost()
   }
 
@@ -166,8 +180,14 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       planet.resetRotation()
       rig.place(viewpointPosition(SUN_DIRECTION, view))
     },
+    setPhotoMode(enabled) {
+      if (photoMode === enabled) return
+      photoMode = enabled
+      applyResolution()
+    },
     capture: () =>
       new Promise((resolve, reject) => {
+        if (disposed) return reject(new Error('Rendu arrêté'))
         captures.push((blob) =>
           blob ? resolve(blob) : reject(new Error('Capture vide')),
         )
@@ -179,7 +199,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
       applyResolution()
     },
     adapt(framesPerSecond) {
-      if (!adaptive) return
+      if (!adaptive || photoMode) return
       const next = nextScale(scale, gpu.milliseconds, framesPerSecond, options.budget)
       // Un changement infime ne vaut pas de recréer les images internes.
       if (next === scale || (Math.abs(next - scale) < 0.03 && next !== 1)) return
@@ -192,6 +212,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     dispose() {
       if (disposed) return
       disposed = true
+      for (const done of captures.splice(0)) done(null)
       cancelAnimationFrame(frame)
       rig.dispose()
       meter.dispose()

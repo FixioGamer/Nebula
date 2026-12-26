@@ -58,3 +58,7 @@ Défaut déjà connu : les côtes sont en escalier et floues de près (critère 
 ## Comment comparer (étape 027)
 
 Dans le banc, « Comparer » propose cinq vues fixes (planète arrêtée, même position), une capture PNG et l'affichage d'une photo choisie sur l'ordinateur à côté du rendu. La photo n'est envoyée nulle part. Pour suivre un progrès : reprendre la même vue après un changement et comparer les deux captures, avec les mêmes réglages et la même taille de fenêtre, « Résolution automatique » décochée. Les réglages du rendu sont masqués tant que « Comparer » est ouvert.
+
+## Mode photo (étape 029)
+
+Après avoir choisi une vue et les réglages, ouvrir « Mode photo » : l’animation s’arrête sans replacer la caméra. Le cadrage reste libre, le HUD et les marqueurs sont masqués. La résolution adaptative est temporairement suspendue pour une capture à la pleine résolution du préréglage (dans la limite de la taille de la fenêtre et du rapport de pixels de l’écran). L’export PNG ne contient que le rendu. Quitter avec Échap ou le bouton restaure le comportement précédent, sans perdre les choix de comparaison.
