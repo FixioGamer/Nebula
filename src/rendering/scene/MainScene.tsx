@@ -22,13 +22,6 @@ import { OrbitCamera } from './OrbitCamera.tsx'
 /** Secondes pour un tour de l'objet témoin. */
 const TURN_DURATION = 30
 
-const STAR_COUNTS: Record<QualityLevel, number> = {
-  low: 2_000,
-  medium: 4_000,
-  high: 8_000,
-  ultra: 12_000,
-}
-
 /** Étoiles ponctuelles : leur éclat, parfois supérieur à 1, passe par la chaîne HDR. */
 function Starfield({ count }: { readonly count: number }) {
   const colors = useMemo(() => {
@@ -167,7 +160,7 @@ export default function MainScene({
       <color attach="background" args={['#05071a']} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[6, 4, 3]} intensity={2.4} color="#fff1dc" />
-      <Starfield count={STAR_COUNTS[quality]} />
+      <Starfield count={GRAPHICS_PRESETS[quality].universeStars} />
       <Rings />
       <Witness moving={moving} />
       <OrbitCamera

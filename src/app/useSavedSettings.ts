@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { QualityLevel } from '../config/index.ts'
+import type { UserSettings } from '../config/index.ts'
 import { settingsStore, useSettings } from '../state/index.ts'
 import { logging } from './logging.ts'
 import { storage } from './storage.ts'
@@ -16,16 +16,13 @@ export function useSavedSettings() {
 
   useEffect(() => {
     loadSettings(storage)
-      .then((saved) => {
-        settingsStore.getState().setQuality(saved.quality)
-        settingsStore.getState().setSensitivity(saved.sensitivity)
-        settingsStore.getState().setFieldOfView(saved.fieldOfView)
-      })
+      .then((saved) => settingsStore.getState().update(saved))
       .catch((error: unknown) => log.warn('Réglages illisibles', error))
       .finally(() => setReady(true))
   }, [])
 
-  const save = useCallback(() => {
+  const change = useCallback((changes: Partial<UserSettings>) => {
+    settingsStore.getState().update(changes)
     const { quality, sensitivity, fieldOfView } = settingsStore.getState()
     saveSettings(storage, { quality, sensitivity, fieldOfView }).then(
       () => setSaveFailed(false),
@@ -36,38 +33,5 @@ export function useSavedSettings() {
     )
   }, [])
 
-  const setQuality = useCallback(
-    (next: QualityLevel) => {
-      settingsStore.getState().setQuality(next)
-      save()
-    },
-    [save],
-  )
-
-  const setSensitivity = useCallback(
-    (next: number) => {
-      settingsStore.getState().setSensitivity(next)
-      save()
-    },
-    [save],
-  )
-
-  const setFieldOfView = useCallback(
-    (next: number) => {
-      settingsStore.getState().setFieldOfView(next)
-      save()
-    },
-    [save],
-  )
-
-  return {
-    quality,
-    sensitivity,
-    fieldOfView,
-    ready,
-    saveFailed,
-    setQuality,
-    setSensitivity,
-    setFieldOfView,
-  }
+  return { quality, sensitivity, fieldOfView, ready, saveFailed, change }
 }

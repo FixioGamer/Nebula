@@ -5,14 +5,14 @@ describe('store des réglages', () => {
   it('change la qualité sans toucher aux autres stores', () => {
     const store = createSettingsStore()
     const other = createSettingsStore()
-    store.getState().setQuality('ultra')
+    store.getState().update({ quality: 'ultra' })
     expect(store.getState().quality).toBe('ultra')
     expect(other.getState().quality).toBe('high')
   })
 
   it('refuse une valeur invalide', () => {
     const store = createSettingsStore()
-    store.getState().setQuality(42)
+    store.getState().update({ quality: 42 })
     expect(store.getState().quality).toBe('high')
   })
 })

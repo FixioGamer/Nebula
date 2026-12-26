@@ -1,5 +1,6 @@
 export * from './app.ts'
 export * from './graphics.ts'
+export * from './settings.ts'
 export {
   FIELD_OF_VIEW,
   SENSITIVITY,

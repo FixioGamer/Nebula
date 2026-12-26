@@ -12,6 +12,9 @@ export interface GraphicsSettings {
   readonly atmosphereSteps: 16 | 32 | 64
   /** Largeur des textures de planète, en points. */
   readonly textureWidth: 1024 | 2048
+  /** Étoiles de la scène d'univers et de la galaxie d'accueil. */
+  readonly universeStars: number
+  readonly introStars: number
 }
 
 export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> = {
@@ -22,6 +25,8 @@ export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> 
     bloom: false,
     atmosphereSteps: 16,
     textureWidth: 1024,
+    universeStars: 2_000,
+    introStars: 30_000,
   },
   medium: {
     maxPixelRatio: 1,
@@ -30,6 +35,8 @@ export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> 
     bloom: true,
     atmosphereSteps: 16,
     textureWidth: 2048,
+    universeStars: 4_000,
+    introStars: 70_000,
   },
   high: {
     maxPixelRatio: 1.5,
@@ -38,6 +45,8 @@ export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> 
     bloom: true,
     atmosphereSteps: 32,
     textureWidth: 2048,
+    universeStars: 8_000,
+    introStars: 160_000,
   },
   ultra: {
     maxPixelRatio: 2,
@@ -46,6 +55,8 @@ export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> 
     bloom: true,
     atmosphereSteps: 64,
     textureWidth: 2048,
+    universeStars: 12_000,
+    introStars: 260_000,
   },
 }
 

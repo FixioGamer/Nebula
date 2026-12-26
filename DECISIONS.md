@@ -183,3 +183,7 @@ La simulation compte en unités SI, sans types spéciaux par unité : les noms e
 ## Calculs en Web Workers (étape 008)
 
 Un worker par calcul, arrêté à la fin ou à l'annulation (un calcul synchrone ne s'interrompt pas autrement). Pas de réserve de workers tant qu'un seul calcul long existe : elle viendra avec les terrains, après mesure. La couche src/jobs ne dépend de rien. La validation de 007 est le « Continue » du porteur du projet.
+
+## Configuration et préréglages (étape 009)
+
+config/settings.ts déclare chaque réglage avec sa valeur d'origine et son contrôle. Les nombres d'étoiles rejoignent les préréglages ; un test refuse qu'une qualité supérieure en retire. Les cases du banc d'essai restent temporaires : elles servent à comparer. La validation de 008 est le « Continue » du porteur du projet.

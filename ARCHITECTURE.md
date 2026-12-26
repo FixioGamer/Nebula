@@ -84,3 +84,7 @@ src/simulation/physics : units.ts (constantes), laws.ts (lois pour des sphères)
 ## Calculs en arrière-plan (étape 008)
 
 src/jobs : `serveJob` côté worker, `runJob` côté page. Sans dépendance, utilisable par rendering et app.
+
+## Réglages (étape 009)
+
+config/settings.ts (réglages de la personne) et config/graphics.ts (préréglages). Un nouveau réglage se déclare là ; store et sauvegarde suivent.

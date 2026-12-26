@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer, useState } from 'react'
-import { APP_CONFIG } from '../config/index.ts'
+import { APP_CONFIG, DEFAULT_SETTINGS } from '../config/index.ts'
 import { BenchScreen } from './BenchScreen.tsx'
 import { Logo } from '../ui/Logo.tsx'
 import { SettingsWindow } from '../ui/SettingsWindow.tsx'
@@ -41,11 +41,12 @@ function App() {
           quality={settings.quality}
           version={APP_CONFIG.version}
           saveFailed={settings.saveFailed}
-          onQualityChange={settings.setQuality}
+          onQualityChange={(quality) => settings.change({ quality })}
           sensitivity={settings.sensitivity}
-          onSensitivityChange={settings.setSensitivity}
+          onSensitivityChange={(sensitivity) => settings.change({ sensitivity })}
           fieldOfView={settings.fieldOfView}
-          onFieldOfViewChange={settings.setFieldOfView}
+          onFieldOfViewChange={(fieldOfView) => settings.change({ fieldOfView })}
+          onReset={() => settings.change(DEFAULT_SETTINGS)}
           onClose={() => setSettingsHash(null)}
         />
       )}

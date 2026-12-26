@@ -19,6 +19,7 @@ describe('fenêtre des paramètres', () => {
   it('change la qualité et se ferme', () => {
     const onQualityChange = vi.fn()
     const onClose = vi.fn()
+    const onReset = vi.fn()
     render(
       <SettingsWindow
         sensitivity={1}
@@ -30,11 +31,17 @@ describe('fenêtre des paramètres', () => {
         saveFailed={false}
         onQualityChange={onQualityChange}
         onClose={onClose}
+        onReset={onReset}
       />,
     )
     expect(screen.getByLabelText<HTMLInputElement>('Élevée').checked).toBe(true)
     fireEvent.click(screen.getByLabelText('Faible'))
     expect(onQualityChange).toHaveBeenCalledWith('low')
+    expect(screen.getByText(/atmosphère en 32 pas/)).toBeDefined()
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Revenir aux réglages d’origine' }),
+    )
+    expect(onReset).toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
     expect(onClose).toHaveBeenCalled()
   })

@@ -1,5 +1,6 @@
 import {
   FIELD_OF_VIEW,
+  GRAPHICS_PRESETS,
   QUALITY_LEVELS,
   SENSITIVITY,
   type QualityLevel,
@@ -14,6 +15,8 @@ const LABELS: Record<QualityLevel, string> = {
   ultra: 'Ultra',
 }
 
+const count = new Intl.NumberFormat('fr-FR')
+
 interface Props {
   readonly quality: QualityLevel
   readonly version: string
@@ -23,6 +26,7 @@ interface Props {
   readonly onSensitivityChange: (sensitivity: number) => void
   readonly fieldOfView: number
   readonly onFieldOfViewChange: (fieldOfView: number) => void
+  readonly onReset: () => void
   readonly onClose: () => void
 }
 
@@ -35,8 +39,12 @@ export function SettingsWindow({
   onSensitivityChange,
   fieldOfView,
   onFieldOfViewChange,
+  onReset,
   onClose,
 }: Props) {
+  const preset = GRAPHICS_PRESETS[quality]
+  const yesNo = (value: boolean) => (value ? 'oui' : 'non')
+
   return (
     <Window title="Paramètres" onClose={onClose}>
       <Panel title="Graphismes" open>
@@ -54,6 +62,16 @@ export function SettingsWindow({
             </label>
           ))}
         </fieldset>
+        <p className="muted">
+          Partout : {count.format(preset.introStars)} étoiles à l’accueil,{' '}
+          {count.format(preset.universeStars)} dans un univers, lissage des bords :{' '}
+          {yesNo(preset.antialias)}.
+        </p>
+        <p className="muted">
+          Banc d’essai : textures de {preset.textureWidth} points, atmosphère en{' '}
+          {preset.atmosphereSteps} pas, ombres : {yesNo(preset.shadows)}, éclat :{' '}
+          {yesNo(preset.bloom)}.
+        </p>
         {saveFailed && (
           <p role="alert" className="error">
             Ce choix n’a pas pu être enregistré. Il sera perdu à la fermeture.
@@ -85,6 +103,9 @@ export function SettingsWindow({
         />
         <p className="muted">40° est proche de la vision. Plus large : on voit plus.</p>
       </Panel>
+      <button type="button" className="secondary" onClick={onReset}>
+        Revenir aux réglages d’origine
+      </button>
       <Panel title="À propos">
         <p>Version {version}</p>
       </Panel>

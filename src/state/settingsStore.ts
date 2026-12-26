@@ -1,33 +1,17 @@
 import { useStore } from 'zustand'
 import { createStore } from 'zustand/vanilla'
-import {
-  DEFAULT_QUALITY,
-  FIELD_OF_VIEW,
-  toFieldOfView,
-  SENSITIVITY,
-  toQualityLevel,
-  toSensitivity,
-  type QualityLevel,
-} from '../config/index.ts'
+import { DEFAULT_SETTINGS, parseSettings, type UserSettings } from '../config/index.ts'
 
-export interface SettingsState {
-  readonly quality: QualityLevel
-  setQuality: (quality: unknown) => void
-  readonly sensitivity: number
-  setSensitivity: (sensitivity: unknown) => void
-  readonly fieldOfView: number
-  setFieldOfView: (fieldOfView: unknown) => void
+export interface SettingsState extends UserSettings {
+  /** Change certains réglages ; les valeurs invalides sont corrigées. */
+  update: (changes: Partial<Record<keyof UserSettings, unknown>>) => void
 }
 
 /** Fabrique un store isolé, utile pour les tests. */
 export function createSettingsStore() {
   return createStore<SettingsState>()((set) => ({
-    quality: DEFAULT_QUALITY,
-    setQuality: (quality) => set({ quality: toQualityLevel(quality) }),
-    sensitivity: SENSITIVITY.default,
-    setSensitivity: (value) => set({ sensitivity: toSensitivity(value) }),
-    fieldOfView: FIELD_OF_VIEW.default,
-    setFieldOfView: (value) => set({ fieldOfView: toFieldOfView(value) }),
+    ...DEFAULT_SETTINGS,
+    update: (changes) => set((state) => parseSettings({ ...state, ...changes })),
   }))
 }
 

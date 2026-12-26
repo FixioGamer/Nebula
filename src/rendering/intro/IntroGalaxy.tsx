@@ -16,13 +16,6 @@ import {
 } from './galaxyData.ts'
 import { galaxyFragmentShader, galaxyVertexShader } from '../shaders/galaxyGlsl.ts'
 
-const STAR_COUNTS: Record<QualityLevel, number> = {
-  low: 30_000,
-  medium: 70_000,
-  high: 160_000,
-  ultra: 260_000,
-}
-
 /** Secondes pour un tour complet. */
 const TURN_DURATION = 100
 
@@ -216,7 +209,7 @@ export default function IntroGalaxy({ quality, onProgress, onReady }: IntroGalax
     () => window.matchMedia(reducedMotion).matches,
   )
   const settings = GRAPHICS_PRESETS[quality]
-  const data = useGalaxyData(STAR_COUNTS[quality], onProgress)
+  const data = useGalaxyData(GRAPHICS_PRESETS[quality].introStars, onProgress)
 
   if (!data) return null
 
