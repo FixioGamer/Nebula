@@ -18,10 +18,19 @@ interface Props {
   readonly recenter: number
   readonly flying: boolean
   readonly approach: number
+  readonly selected: string | null
+  readonly onSelect: (id: string | null) => void
 }
 
 /** Charge la scène principale à la demande et rend compte de son état. */
-export function UniverseScene({ onStatus, recenter, flying, approach }: Props) {
+export function UniverseScene({
+  onStatus,
+  recenter,
+  flying,
+  approach,
+  selected,
+  onSelect,
+}: Props) {
   const quality = useSettings((state) => state.quality)
   const sensitivity = useSettings((state) => state.sensitivity)
   const fieldOfView = useSettings((state) => state.fieldOfView)
@@ -63,6 +72,8 @@ export function UniverseScene({ onStatus, recenter, flying, approach }: Props) {
             flying={flying}
             approach={approach}
             view={view}
+            selected={selected}
+            onSelect={onSelect}
           />
         </Suspense>
       </OptionalScenery>

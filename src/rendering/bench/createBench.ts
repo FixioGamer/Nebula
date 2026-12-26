@@ -13,6 +13,7 @@ import {
 import { nextScale } from '../pipeline/resolution.ts'
 import { createBloom } from '../shaders/bloom.ts'
 import { createAtmosphereMaterial } from '../shaders/atmosphere.ts'
+import { BENCH_OBJECTS } from './objects.ts'
 import type { PlanetMaps } from './planetMaps.ts'
 import { createPlanetScene } from './planetScene.ts'
 
@@ -27,6 +28,7 @@ export interface BenchOptions {
   readonly onFrame: (time: number) => void
   /** La carte graphique a été réinitialisée : ce banc ne dessinera plus. */
   readonly onLost: () => void
+  readonly onSelect: (id: string | null) => void
 }
 
 export interface Bench {
@@ -40,6 +42,7 @@ export interface Bench {
   setBloom(enabled: boolean): void
   setFlying(flying: boolean): void
   setPreferences(preferences: CameraPreferences): void
+  select(id: string | null): void
   /** Voyage jusqu'au-dessus de la région vue. */
   approach(): void
   setAdaptive(enabled: boolean): void
@@ -73,6 +76,8 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     minAltitude: 0.15,
     maxAltitude: 30,
     smooth: options.moving,
+    objects: BENCH_OBJECTS,
+    onSelect: options.onSelect,
   })
 
   const size = new Vector2()
@@ -137,6 +142,7 @@ export async function createBench(options: BenchOptions): Promise<Bench> {
     setBloom: (enabled) => (bloomEnabled = enabled),
     setFlying: (flying) => rig.setFlying(flying),
     setPreferences: (preferences) => rig.setPreferences(preferences),
+    select: (id) => rig.select(id),
     approach: () => rig.approach(),
     setAdaptive(enabled) {
       adaptive = enabled

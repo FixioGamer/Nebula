@@ -166,6 +166,9 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
   await expect.poll(moved).toBe(false)
   await page.mouse.dblclick(655, 345)
   await expect.poll(moved).toBe(true)
+  // Le double-clic a aussi sélectionné l'objet : on retire le cercle.
+  await page.evaluate('document.activeElement.blur()')
+  await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Recentrer la vue' }).click()
   await expect.poll(moved).toBe(false)
 
@@ -185,4 +188,38 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
   await expect.poll(moved).toBe(true)
   await page.getByRole('button', { name: 'Revenir en orbite' }).click()
   await expect.poll(moved).toBe(false)
+})
+
+test('un objet se sélectionne au clic ou au clavier', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/creer')
+  await page.getByLabel('Nom').fill('Choix')
+  await page.getByRole('button', { name: 'Créer l’univers' }).click()
+  await page.getByRole('button', { name: 'Ouvrir Choix' }).click()
+  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await page.getByRole('button', { name: 'Masquer les informations' }).click()
+  const panel = page.getByRole('region', { name: 'Sélection' })
+  const marker = page.locator('.selection-marker')
+  const size = page.viewportSize()!
+  const centre = { x: size.width / 2, y: size.height / 2 }
+
+  await page.mouse.click(centre.x, centre.y)
+  await expect(panel.getByRole('heading', { name: 'Objet témoin' })).toBeVisible()
+  await expect(marker).toBeVisible()
+  // Glisser fait tourner la vue sans toucher à la sélection.
+  await page.mouse.move(centre.x, 120)
+  await page.mouse.down()
+  await page.mouse.move(centre.x + 150, 140, { steps: 5 })
+  await page.mouse.up()
+  await expect(panel).toBeVisible()
+  // Un clic dans le vide l'annule.
+  await page.mouse.click(40, size.height / 2)
+  await expect(panel).toHaveCount(0)
+  await expect(marker).toBeHidden()
+
+  await page.evaluate('document.activeElement.blur()')
+  await page.keyboard.press('Enter')
+  await expect(panel).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(panel).toHaveCount(0)
 })

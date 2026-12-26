@@ -24,6 +24,7 @@ import { MeshPhysicalNodeMaterial } from 'three/webgpu'
 import { createNoise } from '../../simulation/index.ts'
 import { createPlanetShadows } from '../shaders/planetShadows.ts'
 import { ATMOSPHERE, SUN_DIRECTION, SUN_INTENSITY } from '../shaders/atmosphereModel.ts'
+import { SUN } from './objects.ts'
 import type { PlanetMaps } from './planetMaps.ts'
 
 function texture(maps: PlanetMaps, data: Uint8Array<ArrayBuffer>, srgb = false) {
@@ -60,21 +61,18 @@ function stars() {
   )
 }
 
-/** Demi-diamètre apparent du Soleil vu de la Terre, en radians. */
-const SUN_ANGULAR_RADIUS = 0.00465
 /** Bien plus lumineux que tout le reste : c'est lui qui provoque l'éclat. */
 const SUN_DISK_LUMINANCE = 60
-const SUN_DISTANCE = 100
 
 /** Le Soleil visible dans le ciel ; la planète le cache quand il passe derrière. */
 function sunDisk() {
   const disk = new Mesh(
-    new SphereGeometry(SUN_DISTANCE * SUN_ANGULAR_RADIUS, 32, 16),
+    new SphereGeometry(SUN.radius, 32, 16),
     new MeshBasicMaterial({
       color: new Color(1, 0.96, 0.92).multiplyScalar(SUN_DISK_LUMINANCE),
     }),
   )
-  disk.position.set(...SUN_DIRECTION).setLength(SUN_DISTANCE)
+  disk.position.set(...SUN.center)
   return disk
 }
 

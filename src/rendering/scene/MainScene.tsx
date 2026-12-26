@@ -16,6 +16,7 @@ import {
 import { generateBackdrop } from '../intro/galaxyData.ts'
 import { applyLook, createRenderer } from '../pipeline/renderer.ts'
 import { RING_RADII, ringPositions } from './layout.ts'
+import { WITNESS_RADIUS } from './objects.ts'
 import { OrbitCamera } from './OrbitCamera.tsx'
 
 /** Secondes pour un tour de l'objet témoin. */
@@ -80,7 +81,7 @@ function Witness({ moving }: { readonly moving: boolean }) {
 
   return (
     <mesh ref={mesh}>
-      <icosahedronGeometry args={[1.1, 1]} />
+      <icosahedronGeometry args={[WITNESS_RADIUS, 1]} />
       <meshStandardMaterial
         color="#8fa2e8"
         roughness={0.55}
@@ -122,6 +123,8 @@ interface Props {
   readonly flying: boolean
   readonly approach: number
   readonly view: CameraPreferences
+  readonly selected: string | null
+  readonly onSelect: (id: string | null) => void
 }
 
 /** La scène 3D d'un univers : le socle du moteur graphique. */
@@ -133,6 +136,8 @@ export default function MainScene({
   flying,
   approach,
   view,
+  selected,
+  onSelect,
 }: Props) {
   const moving = !useSyncExternalStore(
     subscribeMotion,
@@ -171,6 +176,8 @@ export default function MainScene({
         recenter={recenter}
         approach={approach}
         view={view}
+        selected={selected}
+        onSelect={onSelect}
       />
       <FirstFrame onReady={onReady} />
     </Canvas>

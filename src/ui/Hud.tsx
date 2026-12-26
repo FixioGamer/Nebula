@@ -15,6 +15,8 @@ interface Props {
   readonly onApproach: () => void
   /** Contrôles affichés en bas, même quand les informations sont masquées. */
   readonly children?: ReactNode
+  /** Fiche de l'objet sélectionné. */
+  readonly selection?: ReactNode
 }
 
 const dateFormat = new Intl.DateTimeFormat('fr-FR', {
@@ -42,6 +44,7 @@ export function Hud({
   onToggleFlight,
   onApproach,
   children,
+  selection,
 }: Props) {
   const [visible, setVisible] = useState(true)
   const [inspecting, setInspecting] = useState(false)
@@ -95,6 +98,8 @@ export function Hud({
         <Inspector inspection={inspection} onClose={() => setInspecting(false)} />
       )}
 
+      {selection}
+
       <div className="hud-bottom">
         {visible && (
           <section className="readout" aria-label="Informations">
@@ -112,7 +117,7 @@ export function Hud({
               <p className="muted">
                 {flying
                   ? 'Vol : ZQSD ou flèches pour avancer, Espace et C pour monter ou descendre, Maj pour accélérer, glisser pour regarder.'
-                  : 'Glisser ou flèches pour tourner, molette ou + et − pour zoomer, double-clic pour s’approcher d’un point.'}
+                  : 'Glisser ou flèches pour tourner, molette ou + et − pour zoomer, double-clic pour s’approcher d’un point, clic (ou Entrée) pour sélectionner.'}
               </p>
             )}
           </section>

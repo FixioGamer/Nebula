@@ -18,6 +18,8 @@ import {
 } from './flight.ts'
 import { verticalFov } from './fov.ts'
 import { orbitFromKey, zoomFromKey } from './orbit.ts'
+import type { Selectable } from './pick.ts'
+import { createSelection } from './selection.ts'
 import { hitSphere, planTravel } from './travel.ts'
 import type { ZoomRange } from './zoom.ts'
 import type { CameraPreferences } from '../../config/index.ts'
@@ -34,6 +36,9 @@ interface Options extends ZoomRange {
   readonly smooth: boolean
   /** Appelé quand une image doit être redessinée. */
   readonly onChange?: () => void
+  /** Objets sélectionnables de la scène. */
+  readonly objects?: readonly Selectable[]
+  readonly onSelect?: (id: string | null) => void
 }
 
 /** Les touches ne vont à la caméra que si aucun contrôle n'a le focus. */
@@ -182,10 +187,17 @@ export function createCameraRig(
     onChange()
   }
 
+  const selection = createSelection(camera, element, {
+    objects: options.objects ?? [],
+    onSelect: (id) => options.onSelect?.(id),
+    onChange,
+  })
+
   const onKeyDown = (event: KeyboardEvent) => {
     // Ctrl et + reste le zoom de la page.
     if (event.ctrlKey || event.metaKey || event.altKey) return
     if (!isForScene(event.target)) return
+    if (selection.handleKey(event.key)) return event.preventDefault()
     stopTravel()
     if (flying) {
       boost = event.shiftKey
@@ -249,6 +261,39 @@ export function createCameraRig(
   element.addEventListener('pointerup', onPointerEnd)
   element.addEventListener('pointercancel', onPointerEnd)
 
+  const step = (seconds: number) => {
+    fitFov()
+    if (travel) {
+      travel.elapsed += seconds
+      const t = travel.elapsed / travel.plan.seconds
+      follow(Math.min(1, t))
+      if (t >= 1) stopTravel()
+      return
+    }
+    if (!flying) {
+      zoom.update(seconds)
+      if (!options.smooth) return
+      // Même inertie à 60 ou 180 images par seconde.
+      orbit.dampingFactor = 1 - Math.exp(-ORBIT_BRAKE * seconds)
+      orbit.update()
+      return
+    }
+    const wanted = flightDirection(pressed) ?? [0, 0, 0]
+    velocity = options.smooth ? easeVelocity(velocity, wanted, seconds) : wanted
+    if (Math.hypot(...velocity) === 0) return
+    offset.set(...velocity).applyQuaternion(camera.quaternion)
+    const next = flyStep(
+      camera.position.toArray(),
+      offset.toArray(),
+      seconds,
+      boost,
+      options,
+    )
+    camera.position.set(...next)
+    fitNear()
+    onChange()
+  }
+
   return {
     setFlying,
     setPreferences(preferences: CameraPreferences) {
@@ -261,38 +306,11 @@ export function createCameraRig(
     approach() {
       travelTo(camera.position.clone(), ARRIVAL * options.surfaceRadius)
     },
+    select: selection.select,
     /** À appeler à chaque image, avec le temps écoulé. */
     update(seconds: number) {
-      fitFov()
-      if (travel) {
-        travel.elapsed += seconds
-        const t = travel.elapsed / travel.plan.seconds
-        follow(Math.min(1, t))
-        if (t >= 1) stopTravel()
-        return
-      }
-      if (!flying) {
-        zoom.update(seconds)
-        if (!options.smooth) return
-        // Même inertie à 60 ou 180 images par seconde.
-        orbit.dampingFactor = 1 - Math.exp(-ORBIT_BRAKE * seconds)
-        orbit.update()
-        return
-      }
-      const wanted = flightDirection(pressed) ?? [0, 0, 0]
-      velocity = options.smooth ? easeVelocity(velocity, wanted, seconds) : wanted
-      if (Math.hypot(...velocity) === 0) return
-      offset.set(...velocity).applyQuaternion(camera.quaternion)
-      const next = flyStep(
-        camera.position.toArray(),
-        offset.toArray(),
-        seconds,
-        boost,
-        options,
-      )
-      camera.position.set(...next)
-      fitNear()
-      onChange()
+      step(seconds)
+      selection.update()
     },
     /** Retour à la vue de départ, en orbite. */
     reset() {
@@ -313,6 +331,7 @@ export function createCameraRig(
       element.removeEventListener('pointerup', onPointerEnd)
       element.removeEventListener('pointercancel', onPointerEnd)
       orbit.removeEventListener('change', onChange)
+      selection.dispose()
       zoom.dispose()
       orbit.dispose()
     },

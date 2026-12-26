@@ -167,3 +167,7 @@ L'élan de l'orbite dépend désormais du temps et non du nombre d'images : à 1
 ## Champ de vision naturel (étape 046)
 
 40° d'angle vertical par défaut (la scène d'univers était à 45°, le banc à 35°), proche de la vision et sans bords déformés. Sur une fenêtre plus haute que large, l'angle s'ouvre pour voir aussi large que l'angle choisi, sans dépasser 80°. La validation de 045 est le « Continue » du porteur du projet.
+
+## Sélection d'objets (étape 047)
+
+Chaque scène déclare ses objets sélectionnables (nom, description, sphère englobante). Un clic est un appui sans glissement de plus de 5 points. Un petit objet visible accepte un clic à 14 points près. Entrée passe à l'objet suivant, Échap ou un clic dans le vide annule. La sélection ne déplace pas la caméra ; l'approche et l'orbite restent centrées sur la planète ou le témoin. Les étoiles et les cercles de repère ne sont pas sélectionnables : ce ne sont pas des objets. La validation de 046 est le « Continu » du porteur du projet.

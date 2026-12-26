@@ -69,6 +69,27 @@ button {
 .scenery {
   position: fixed;
   inset: 0;
+  overflow: hidden;
+}
+
+/* La fiche reste en haut à droite, sans cacher l'objet au centre. */
+.readout.selection {
+  align-self: flex-end;
+  margin-bottom: auto;
+}
+
+.selection h2 {
+  margin-top: 0;
+}
+
+/* Cercle autour de l'objet sélectionné, dessiné par-dessus la vue 3D. */
+.selection-marker {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.5px solid var(--color-oxygen);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 /* Écran de démarrage : un voile garde le texte lisible sur la galaxie. */

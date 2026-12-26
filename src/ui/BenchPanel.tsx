@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { TONE_MAPPINGS, type ToneMappingId } from '../config/index.ts'
 
 export type BenchReport =
@@ -39,6 +40,8 @@ interface Props {
   readonly onCompensation: (compensation: number) => void
   readonly onRestart: () => void
   readonly onBack: () => void
+  /** Fiche de l'objet sélectionné. */
+  readonly selection?: ReactNode
 }
 
 const msFormat = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 })
@@ -64,6 +67,8 @@ export function BenchPanel(props: Props) {
           Retour à l’accueil
         </button>
       </div>
+
+      {props.selection}
 
       <div className="hud-bottom">
         <section className="readout" aria-label="Mesures">
@@ -112,7 +117,7 @@ export function BenchPanel(props: Props) {
             Planète d’essai, pas encore un monde simulé.{' '}
             {props.flying
               ? 'Vol : ZQSD ou flèches, Espace et C, Maj pour accélérer, glisser pour regarder.'
-              : 'Glisser pour tourner, molette pour zoomer, double-clic sur un lieu pour y aller.'}
+              : 'Glisser pour tourner, molette pour zoomer, double-clic sur un lieu pour y aller, clic (ou Entrée) pour sélectionner.'}
           </p>
         </section>
 

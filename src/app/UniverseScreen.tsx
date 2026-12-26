@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { UNIVERSE_OBJECTS } from '../rendering/scene/objects.ts'
 import { formatSimulatedTime } from '../ui/formatTime.ts'
 import { Hud } from '../ui/Hud.tsx'
+import { SelectionPanel } from '../ui/SelectionPanel.tsx'
 import { TimeControls } from '../ui/TimeControls.tsx'
 import { describeUniverse } from './inspectors/describeUniverse.ts'
 import type { StoredUniverse } from './universeRepository.ts'
@@ -22,6 +24,7 @@ export function UniverseScreen(props: Props) {
   const [recenter, setRecenter] = useState(0)
   const [flying, setFlying] = useState(false)
   const [approach, setApproach] = useState(0)
+  const [selected, setSelected] = useState<string | null>(null)
 
   return (
     <>
@@ -30,9 +33,18 @@ export function UniverseScreen(props: Props) {
         recenter={recenter}
         flying={flying}
         approach={approach}
+        selected={selected}
+        onSelect={setSelected}
       />
       <Hud
         {...props}
+        selection={
+          <SelectionPanel
+            objects={UNIVERSE_OBJECTS}
+            selected={selected}
+            onClear={() => setSelected(null)}
+          />
+        }
         sceneStatus={scene}
         frameRate={frameRate}
         onRecenter={() => {

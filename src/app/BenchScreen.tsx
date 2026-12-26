@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { BENCH_OBJECTS } from '../rendering/bench/objects.ts'
 import type { Bench } from '../rendering/bench/createBench.ts'
 import type { PlanetMaps } from '../rendering/bench/planetMaps.ts'
 import type { PlanetMessage, PlanetRequest } from '../rendering/bench/planetWorker.ts'
@@ -10,6 +11,7 @@ import {
 } from '../config/index.ts'
 import { useSettings } from '../state/index.ts'
 import { BenchPanel, type BenchReport } from '../ui/BenchPanel.tsx'
+import { SelectionPanel } from '../ui/SelectionPanel.tsx'
 import { createFrameMeter } from './frameMeter.ts'
 import { logging } from './logging.ts'
 import { graphicsCardName } from './webgl.ts'
@@ -81,6 +83,8 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
   const [report, setReport] = useState<BenchReport>({ status: 'loading' })
   const container = useRef<HTMLDivElement>(null)
   const bench = useRef<Bench | null>(null)
+  const [selected, setSelected] = useState<string | null>(null)
+  const selectedRef = useRef(selected)
   const lookRef = useRef({ toneMapping, automatic, compensation })
   const [card] = useState(graphicsCardName)
 
@@ -115,6 +119,11 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
   }, [sensitivity, fieldOfView])
 
   useEffect(() => {
+    selectedRef.current = selected
+    bench.current?.select(selected)
+  }, [selected])
+
+  useEffect(() => {
     const element = container.current
     if (!maps || !element) return
     let cancelled = false
@@ -132,6 +141,7 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
           antialias,
           moving: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           look: lookRef.current,
+          onSelect: setSelected,
           onLost() {
             log.error('Carte graphique réinitialisée')
             created?.dispose()
@@ -161,6 +171,7 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
         value.setAdaptive(adaptiveRef.current)
         value.setFlying(flyingRef.current)
         value.setPreferences(viewRef.current)
+        value.select(selectedRef.current)
       })
       .catch((error: unknown) => {
         log.error('Moteur de rendu non démarré', error)
@@ -204,6 +215,13 @@ function Bench3D({ onBack, quality }: Props & { readonly quality: QualityLevel }
         onCompensation={setCompensation}
         onRestart={() => setAttempt((count) => count + 1)}
         onBack={onBack}
+        selection={
+          <SelectionPanel
+            objects={BENCH_OBJECTS}
+            selected={selected}
+            onClear={() => setSelected(null)}
+          />
+        }
       />
     </>
   )

@@ -4,6 +4,7 @@ import type { PerspectiveCamera } from 'three'
 import type { CameraPreferences } from '../../config/index.ts'
 import { UNIVERSE_ZOOM } from '../camera/orbit.ts'
 import { createCameraRig, type CameraRig } from '../camera/rig.ts'
+import { UNIVERSE_OBJECTS } from './objects.ts'
 
 interface Props {
   /** Inertie ; coupée quand le système demande moins d'animations. */
@@ -14,9 +15,19 @@ interface Props {
   /** Chaque nouvelle valeur lance un voyage vers l'objet. */
   readonly approach: number
   readonly view: CameraPreferences
+  readonly selected: string | null
+  readonly onSelect: (id: string | null) => void
 }
 
-export function OrbitCamera({ smooth, flying, recenter, approach, view }: Props) {
+export function OrbitCamera({
+  smooth,
+  flying,
+  recenter,
+  approach,
+  view,
+  selected,
+  onSelect,
+}: Props) {
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
@@ -27,13 +38,19 @@ export function OrbitCamera({ smooth, flying, recenter, approach, view }: Props)
       ...UNIVERSE_ZOOM,
       smooth,
       onChange: () => invalidate(),
+      objects: UNIVERSE_OBJECTS,
+      onSelect,
     })
     rig.current = created
     return () => {
       created.dispose()
       rig.current = null
     }
-  }, [camera, canvas, invalidate, smooth])
+  }, [camera, canvas, invalidate, smooth, onSelect])
+
+  useEffect(() => {
+    rig.current?.select(selected)
+  }, [selected, camera, canvas, smooth])
 
   useEffect(() => {
     if (recenter > 0) rig.current?.reset()
