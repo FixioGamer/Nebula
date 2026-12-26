@@ -32,3 +32,7 @@ Avant : « Pull origin », `npm install`, `npm run dev`.
 ## Rendu, à comparer aux photos
 
 - [ ] Les huit critères de [REFERENCES_VISUELLES.md](REFERENCES_VISUELLES.md) : lesquels sont les plus faux ?
+
+## Textures (facultatif)
+
+- [ ] Choisir un ensemble CC0 2K de roche sur ambientCG ou Poly Haven et le ranger selon [TEXTURES.md](TEXTURES.md).

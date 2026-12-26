@@ -211,3 +211,7 @@ Des liens et des critères, aucune image copiée. La validation de 020 est le me
 ## Charte de lumière (étape 024)
 
 La scène d'univers avait une lumière chaude et un fort éclairage ambiant, sans raison physique : elle suit désormais la charte (Soleil blanc, même intensité que le banc, ambiance presque nulle). Le disque du Soleil du banc devient blanc. La validation de 023 est le « Continue » du porteur du projet.
+
+## Textures (étape 025)
+
+Seules les textures CC0 sont acceptées, pour pouvoir les publier avec le dépôt. Aucune n'est ajoutée : les sites sont injoignables depuis l'atelier et aucune surface ne sait encore les afficher. La validation de 024 est le « Continue » du porteur du projet.
