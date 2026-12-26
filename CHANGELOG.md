@@ -64,3 +64,5 @@
 - Étape 026 : dans un univers, l’interface s’estompe au repos (réglable) ; boutons plus discrets, aide d’orbite renvoyée à la fenêtre « Commandes ».
 - Étape 027 : dans le banc, « Comparer » : cinq vues fixes, capture PNG, photo de référence affichée à côté.
 - Étape 028 : budget de performance par niveau, verdict dans le banc, résolution automatique réglée sur ce budget (docs/BUDGETS.md).
+
+- Étape 029 : mode photo du banc (pause de la rotation et des nuages, panneaux et marqueur masqués, pleine résolution du préréglage, capture PNG, retour au cadrage et aux réglages précédents). Reprise du projet sur la base de `main` et état des 440 étapes documenté.

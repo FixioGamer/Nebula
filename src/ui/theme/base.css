@@ -559,3 +559,25 @@ main.hud.quiet:not(:has(:focus-visible)) > .hud-bottom {
 .readout[hidden] {
   display: none;
 }
+
+/* Mode photo : ni panneaux ni cercle de sélection devant le rendu. */
+main.hud[hidden],
+.scenery.photo-mode .selection-marker {
+  display: none;
+}
+
+main.photo-hud {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.photo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: var(--space-1);
+  background: rgb(11 16 38 / 72%);
+  border-radius: var(--radius-control);
+  font-size: var(--text-small);
+}

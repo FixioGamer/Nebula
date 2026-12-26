@@ -329,3 +329,35 @@ test('le banc propose des vues fixes et enregistre une capture', async ({ page }
   await page.getByRole('button', { name: 'Enregistrer une capture' }).click()
   expect((await download).suggestedFilename()).toBe('nebula-croissant.png')
 })
+
+test('le mode photo masque les panneaux, garde le cadrage et exporte un PNG', async ({
+  page,
+}) => {
+  await page.goto('/#/banc')
+  const measures = page.getByRole('region', { name: 'Mesures' })
+  await expect(measures.getByText(/WebG/)).toBeVisible({ timeout: 45_000 })
+  await page.getByRole('button', { name: 'Comparer' }).click()
+  await page.getByLabel('Vue', { exact: true }).selectOption('croissant')
+  const canvas = page.locator('canvas')
+  await page.getByRole('button', { name: 'Mode photo', exact: true }).click()
+  const photo = page.getByRole('main', { name: 'Mode photo' })
+  await expect(photo).toBeVisible()
+  await expect(measures).toBeHidden()
+  await expect(page.getByRole('region', { name: 'Comparaison' })).toBeHidden()
+  await expect(page.locator('.scenery')).toHaveClass(/photo-mode/)
+  // La résolution revient au maximum du préréglage sans recréer la caméra.
+  await expect(canvas).toHaveCount(1)
+  expect(Number(await canvas.getAttribute('width'))).toBeGreaterThan(0)
+  expect(Number(await canvas.getAttribute('height'))).toBeGreaterThan(0)
+  const download = page.waitForEvent('download')
+  await photo.getByRole('button', { name: 'Capturer en PNG' }).click()
+  expect((await download).suggestedFilename()).toBe('nebula-croissant.png')
+  await page.keyboard.press('Escape')
+  await expect(photo).toBeHidden()
+  await expect(measures).toBeVisible()
+  await expect(page.getByLabel('Vue', { exact: true })).toHaveValue('croissant')
+  await expect(
+    page.getByRole('button', { name: 'Mode photo', exact: true }),
+  ).toBeFocused()
+  await expect(canvas).toHaveCount(1)
+})

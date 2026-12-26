@@ -48,6 +48,8 @@ interface Props {
   readonly onRestart: () => void
   readonly onBack: () => void
   readonly onOpenHelp: () => void
+  readonly photoMode: boolean
+  readonly onPhotoMode: () => void
   /** Panneau de comparaison, ouvert par le bouton « Comparer ». */
   readonly compare?: ReactNode
   /** Fiche de l'objet sélectionné. */
@@ -72,7 +74,7 @@ export function BenchPanel(props: Props) {
   const { preparation, report, card, toneMapping, steps, automatic, compensation } = props
 
   return (
-    <main className="hud">
+    <main className="hud" hidden={props.photoMode}>
       <div className="actions">
         <button type="button" className="secondary" onClick={props.onBack}>
           Retour à l’accueil
@@ -88,6 +90,16 @@ export function BenchPanel(props: Props) {
         >
           Comparer
         </button>
+        {report.status === 'ready' && (
+          <button
+            id="open-photo-mode"
+            type="button"
+            className="secondary"
+            onClick={props.onPhotoMode}
+          >
+            Mode photo
+          </button>
+        )}
       </div>
 
       {/* Masqué plutôt que retiré : la photo choisie reste en place. */}
