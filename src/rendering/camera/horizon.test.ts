@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
 import { it, expect } from 'vitest'
-import { horizonDip, twilightView } from './horizon.ts'
+import { horizonDip, twilightView, moonView } from './horizon.ts'
 import { pickObject } from './pick.ts'
 import { UNIVERSE_OBJECTS } from '../scene/objects.ts'
 import { SUN_DIRECTION } from '../shaders/atmosphereModel.ts'
@@ -33,4 +33,21 @@ it('conserve la direction de sélection de l’étoile et son occultation', () =
   expect(
     pickObject(sun.clone().multiplyScalar(-3).toArray(), ray, UNIVERSE_OBJECTS, 0)?.id,
   ).toBe('planet')
+})
+
+it('cadre la lune depuis la caméra décentrée et conserve sa parallaxe', () => {
+  for (const center of [
+    new Vector3(12, -5, 46),
+    sun.clone().multiplyScalar(50),
+    sun.clone().multiplyScalar(-50),
+  ]) {
+    const { up, orientation } = moonView(center, sun, 1.012)
+    const eye = up.clone().multiplyScalar(1.012)
+    const direction = center.clone().sub(eye).normalize()
+    expect(direction.dot(up)).toBeGreaterThan(0)
+    expect(direction.angleTo(center)).toBeGreaterThan(0.015)
+    expect(
+      new Vector3(0, 0, -1).applyQuaternion(orientation).distanceTo(direction),
+    ).toBeLessThan(1e-10)
+  }
 })

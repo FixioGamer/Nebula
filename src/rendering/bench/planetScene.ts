@@ -19,6 +19,8 @@ import {
   Vector3,
   type Material,
 } from 'three'
+import type { SatelliteOrbit } from '../../simulation/index.ts'
+import { createMoon } from '../scene/satellite.ts'
 import { localClouds, localSurface } from '../shaders/localDetail.ts'
 import { MeshStandardNodeMaterial, MeshPhysicalNodeMaterial } from 'three/webgpu'
 import { LIGHT } from '../../config/index.ts'
@@ -82,7 +84,7 @@ export function createPlanetScene(
   atmosphere: Material,
   skySeed = 'ciel',
   count = 2500,
-  detail?: { seed: string; levels: number },
+  detail?: { seed: string; levels: number; orbit: SatelliteOrbit },
 ) {
   const scene = new Scene()
   // Fond opaque : sur un fond transparent, le halo disparaît avec le moteur récent.
@@ -95,6 +97,11 @@ export function createPlanetScene(
   const background = stars(skySeed, count)
   const disk = sunDisk()
   scene.add(sun, background, disk)
+  const moon = detail ? createMoon(detail.seed, detail.orbit) : null
+  if (moon) {
+    background.scale.setScalar(2)
+    scene.add(moon)
+  }
 
   const textures = {
     map: texture(maps, maps.color, true),
@@ -155,6 +162,11 @@ export function createPlanetScene(
   return {
     scene,
     camera,
+    placeMoon(center: Vector3) {
+      if (!moon) return
+      moon.position.copy(center)
+      moon.lookAt(0, 0, 0)
+    },
     // Enveloppe céleste à l’infini pour la scène d’univers.
     alignSky(observer: Vector3) {
       background.position.copy(observer)

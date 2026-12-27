@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { satelliteOrbit } from '../simulation/index.ts'
+import { familyOf } from '../rendering/bench/families.ts'
+import { useMemo, useState } from 'react'
 import { useSettings } from '../state/index.ts'
 import type { PlanetMaps } from '../rendering/bench/planetMaps.ts'
 import { describeObjects } from '../rendering/scene/objects.ts'
@@ -20,6 +22,8 @@ interface Props {
 }
 
 export function UniverseScreen(props: Props) {
+  const seed = props.universe.seed
+  const orbit = useMemo(() => satelliteOrbit(seed, familyOf(seed)), [seed])
   const [resolution, setResolution] = useState(0)
   const [coverage, setCoverage] = useState<PlanetMaps['coverage'] | null>(null)
   const [openedAt] = useState(() => Date.now())
@@ -29,6 +33,7 @@ export function UniverseScreen(props: Props) {
   const fades = useSettings((state) => state.fadeInterface)
   const [recenter, setRecenter] = useState(0)
   const [flying, setFlying] = useState(false)
+  const [moon, setMoon] = useState(0)
   const [horizon, setHorizon] = useState(0)
   const [approach, setApproach] = useState(0)
   const [selected, setSelected] = useState<string | null>(null)
@@ -36,7 +41,8 @@ export function UniverseScreen(props: Props) {
   return (
     <>
       <UniverseScene
-        seed={props.universe.seed}
+        seed={seed}
+        orbit={orbit}
         onResolution={setResolution}
         onCoverage={setCoverage}
         onFrame={onFrame}
@@ -45,6 +51,8 @@ export function UniverseScreen(props: Props) {
         flying={flying}
         approach={approach}
         horizon={horizon}
+        moon={moon}
+        clock={time.clock}
         onFlight={setFlying}
         selected={selected}
         onSelect={setSelected}
@@ -68,6 +76,11 @@ export function UniverseScreen(props: Props) {
         }}
         flying={flying}
         onToggleFlight={() => setFlying((value) => !value)}
+        onMoon={() => {
+          setFlying(false)
+          setSelected(null)
+          setMoon((n) => n + 1)
+        }}
         onHorizon={() => {
           setFlying(false)
           setSelected(null)
@@ -81,6 +94,7 @@ export function UniverseScreen(props: Props) {
           props.universe,
           openedAt,
           formatSimulatedTime(time.clock),
+          orbit,
         )}
       >
         <TimeControls

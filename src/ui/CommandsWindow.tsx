@@ -22,6 +22,10 @@ const SECTIONS = [
   {
     title: 'Vol libre',
     commands: [
+      [
+        'Cadrer le satellite dans un univers',
+        'Voir la lune, de préférence en pause à grande vitesse',
+      ],
       ['Avancer, reculer, aller de côté', 'Z Q S D, ou les flèches'],
       ['Monter, descendre', 'Espace, C'],
       ['Accélérer', 'Maj'],

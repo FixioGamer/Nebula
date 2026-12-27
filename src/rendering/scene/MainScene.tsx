@@ -1,3 +1,5 @@
+import { type SatelliteOrbit } from '../../simulation/index.ts'
+import { moonCenter } from './satellite.ts'
 import { previewRate } from '../camera/zoom.ts'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
@@ -16,13 +18,16 @@ import { OrbitCamera } from './OrbitCamera.tsx'
 import { createBloom } from '../shaders/bloom.ts'
 import type { WebGPURenderer } from 'three/webgpu'
 function OrbitalView({
+  clock,
+  orbit,
   quality,
   seed,
   maps,
   moving,
   onFrame,
   onReady,
-}: Pick<Props, 'quality' | 'seed' | 'maps' | 'onFrame' | 'onReady'> & {
+}: Pick<Props, 'quality' | 'seed' | 'maps' | 'clock' | 'onFrame' | 'onReady'> & {
+  readonly orbit: SatelliteOrbit
   readonly moving: boolean
 }) {
   const settings = GRAPHICS_PRESETS[quality]
@@ -32,17 +37,24 @@ function OrbitalView({
       createAtmosphereMaterial(settings.atmosphereSteps),
       seed + '/ciel',
       settings.universeStars,
-      { seed, levels: settings.detailLevels },
+      { seed, levels: settings.detailLevels, orbit },
     )
     body.setShadows(settings.shadows)
     return body
-  }, [maps, seed, settings])
+  }, [maps, seed, settings, orbit])
   useEffect(() => () => planet.dispose(), [planet])
   const camera = useThree((state) => state.camera)
   const invalidate = useThree((state) => state.invalidate)
   useEffect(() => {
     invalidate()
   }, [planet, invalidate])
+  const center = useMemo(() => moonCenter(orbit, clock), [orbit, clock])
+  // En rendu à la demande, ne pas redessiner pour un déplacement imperceptible.
+  const drawn = useRef(center)
+  useEffect(() => {
+    if (!moving && (clock.paused || drawn.current.distanceToSquared(center) > 0.000004))
+      invalidate()
+  }, [moving, clock.paused, center, invalidate])
   const renderer = useThree((state) => state.gl)
   const glow = useMemo(
     () =>
@@ -66,6 +78,8 @@ function OrbitalView({
       elapsed.current += seconds
       planet.rotate(seconds)
     }
+    drawn.current = center
+    planet.placeMoon(center)
     planet.alignSky(camera.position)
     if (glow) glow.render()
     else gl.render(planet.scene, camera)
@@ -98,6 +112,9 @@ interface Props {
   readonly recenter: number
   readonly flying: boolean
   readonly approach: number
+  readonly orbit: SatelliteOrbit
+  readonly clock: import('../../simulation/index.ts').ClockState
+  readonly moon: number
   readonly horizon: number
   readonly onFlight: (value: boolean) => void
   readonly view: CameraPreferences
@@ -116,6 +133,9 @@ export default function MainScene({
   recenter,
   flying,
   approach,
+  moon,
+  orbit,
+  clock,
   horizon,
   onFlight,
   view,
@@ -148,17 +168,22 @@ export default function MainScene({
       frameloop={moving ? 'always' : 'demand'}
     >
       <OrbitCamera
+        orbit={orbit}
         smooth={moving}
         flying={flying}
         recenter={recenter}
         approach={approach}
         horizon={horizon}
+        moon={moon}
+        clock={clock}
         onFlight={onFlight}
         view={view}
         selected={selected}
         onSelect={onSelect}
       />
       <OrbitalView
+        orbit={orbit}
+        clock={clock}
         quality={quality}
         seed={seed}
         maps={maps}

@@ -6,17 +6,22 @@ import { UNIVERSE_ZOOM } from '../camera/orbit.ts'
 import { createCameraRig, type CameraRig } from '../camera/rig.ts'
 import { UNIVERSE_OBJECTS } from './objects.ts'
 
-import { twilightView } from '../camera/horizon.ts'
+import type { SatelliteOrbit } from '../../simulation/index.ts'
+import { moonCenter } from './satellite.ts'
+import { moonView, twilightView } from '../camera/horizon.ts'
 import { SUN_DIRECTION } from '../shaders/atmosphereModel.ts'
 import { CLOUD_RADIUS } from '../bench/planetScene.ts'
 interface Props {
   /** Inertie ; coupée quand le système demande moins d'animations. */
+  readonly orbit: SatelliteOrbit
   readonly smooth: boolean
   readonly flying: boolean
   /** Chaque nouvelle valeur ramène la caméra à sa position de départ. */
   readonly recenter: number
   /** Chaque nouvelle valeur lance un voyage vers l'objet. */
   readonly approach: number
+  readonly clock: import('../../simulation/index.ts').ClockState
+  readonly moon: number
   readonly horizon: number
   readonly onFlight: (value: boolean) => void
   readonly view: CameraPreferences
@@ -25,10 +30,13 @@ interface Props {
 }
 
 export function OrbitCamera({
+  orbit,
   smooth,
   flying,
   recenter,
   approach,
+  moon,
+  clock,
   horizon,
   onFlight,
   view,
@@ -65,6 +73,11 @@ export function OrbitCamera({
 
   useEffect(() => {
     rig.current?.setFlying(flying)
+    const previous = canvas.style.cursor
+    if (flying) canvas.style.setProperty('cursor', 'grab')
+    return () => {
+      canvas.style.setProperty('cursor', previous)
+    }
   }, [flying, camera, canvas, smooth])
 
   // Après le changement de mode : un voyage se fait toujours en orbite.
@@ -76,6 +89,17 @@ export function OrbitCamera({
     rig.current?.setPreferences(view)
   }, [view, camera, canvas, smooth])
 
+  const lastMoon = useRef(moon)
+  useEffect(() => {
+    if (lastMoon.current === moon) return
+    lastMoon.current = moon
+    const { up, orientation } = moonView(
+      moonCenter(orbit, clock),
+      new Vector3(...SUN_DIRECTION),
+      UNIVERSE_ZOOM.surfaceRadius + UNIVERSE_ZOOM.minAltitude,
+    )
+    rig.current?.horizon(up, orientation, () => onFlight(true))
+  }, [moon, orbit, clock, onFlight])
   const lastHorizon = useRef(horizon)
   useEffect(() => {
     if (lastHorizon.current === horizon) return

@@ -135,6 +135,8 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Orbite' }).click()
   await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
+  // L'orbite de la lune évolue même quand les animations sont réduites.
+  await page.getByRole('button', { name: 'Pause' }).click()
   await page.getByRole('button', { name: 'Masquer les informations' }).click()
 
   // Une bande au centre, loin des boutons et de l'horloge.
@@ -189,6 +191,7 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
 
   // Vol libre : avancer au clavier, regarder à la souris, puis tout annuler.
   await page.getByRole('button', { name: 'Vol libre' }).click()
+  await expect(page.locator('canvas')).toHaveCSS('cursor', 'grab')
   await expect(page.getByRole('button', { name: 'Revenir en orbite' })).toBeVisible()
   // Laisser passer un rendu de vol puis arrêter avant la capture.
   await page.keyboard.down('KeyW')
@@ -200,6 +203,7 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
   await page.getByRole('button', { name: 'Recentrer la vue' }).click()
   await expect.poll(moved).toBe(false)
   await page.getByRole('button', { name: 'Vol libre' }).click()
+  await expect(page.locator('canvas')).toHaveCSS('cursor', 'grab')
   await page.mouse.move(400, 300)
   await page.mouse.down()
   await page.mouse.move(600, 300, { steps: 5 })
@@ -403,4 +407,25 @@ test('le crépuscule conserve le canevas et permet le retour en orbite', async (
   await page.getByRole('button', { name: 'Recentrer la vue' }).click()
   await expect(page.getByRole('button', { name: 'Vol libre' })).toBeVisible()
   await expect(page.locator('canvas#orbite')).toBeVisible()
+})
+
+test('la lune rejoint le champ de vision et sa fiche décrit l’orbite', async ({
+  page,
+}) => {
+  test.setTimeout(150000)
+  await page.setViewportSize({ width: 960, height: 600 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await createUniverse(page, 'Satellite', 'nebula')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Ouvrir Satellite').click()
+  await expect(button('Voir la lune')).toBeVisible({ timeout: 75000 })
+  await button('Pause').click()
+  await button('Voir la lune').click()
+  await expect(button('Revenir en orbite')).toBeVisible()
+  await expect(button('Reprendre')).toBeVisible()
+  await button('Inspecter').click()
+  await expect(page.getByText('Période orbitale')).toBeVisible()
+  await button('Fermer la fiche').click()
+  await button('Recentrer la vue').click()
+  await expect(button('Vol libre')).toBeVisible()
 })

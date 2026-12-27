@@ -15,6 +15,7 @@ interface Props {
   readonly onRecenter: () => void
   readonly flying: boolean
   readonly onToggleFlight: () => void
+  readonly onMoon?: () => void
   readonly onHorizon?: () => void
   readonly onApproach: () => void
   /** Contrôles affichés en bas, même quand les informations sont masquées. */
@@ -50,6 +51,7 @@ export function Hud({
   flying,
   onToggleFlight,
   onApproach,
+  onMoon,
   onHorizon,
   children,
   selection,
@@ -90,6 +92,18 @@ export function Hud({
         {sceneStatus === 'ready' && (
           <button type="button" className="secondary" onClick={onApproach}>
             Approcher l’objet
+          </button>
+        )}
+        {sceneStatus === 'ready' && onMoon && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={(event) => {
+              event.currentTarget.blur()
+              onMoon()
+            }}
+          >
+            Voir la lune
           </button>
         )}
         {sceneStatus === 'ready' && onHorizon && (

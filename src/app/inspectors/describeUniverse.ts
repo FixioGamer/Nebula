@@ -1,3 +1,4 @@
+import { formatLength, type SatelliteOrbit } from '../../simulation/index.ts'
 import type { Inspection } from '../../ui/Inspector.tsx'
 import type { StoredUniverse } from '../universeRepository.ts'
 
@@ -22,6 +23,7 @@ export function describeUniverse(
   universe: StoredUniverse,
   now: number,
   simulatedTime: string,
+  orbit?: SatelliteOrbit,
 ): Inspection {
   return {
     kind: 'Univers',
@@ -45,6 +47,27 @@ export function describeUniverse(
           { label: 'Temps simulé', value: simulatedTime },
         ],
       },
+      ...(orbit
+        ? [
+            {
+              title: 'Lune fictive · orbite circulaire',
+              properties: [
+                { label: 'Rayon de la lune', value: formatLength(orbit.radius) },
+                {
+                  label: 'Distance entre les centres',
+                  value: formatLength(orbit.distance),
+                },
+                {
+                  label: 'Période orbitale',
+                  value:
+                    (orbit.period / 86400).toLocaleString('fr-FR', {
+                      maximumFractionDigits: 2,
+                    }) + ' j',
+                },
+              ],
+            },
+          ]
+        : []),
       {
         title: 'Sauvegarde',
         properties: [{ label: 'Identifiant', value: universe.id }],

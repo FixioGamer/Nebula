@@ -32,3 +32,28 @@ export function twilightView(
   )
   return { up, orientation }
 }
+
+/** Vise le satellite depuis un point proche du terminateur. Le décalage entre
+ * l'observateur et le centre du monde intervient aussi dans le cadrage. */
+export function moonView(center: Vector3, light: Vector3, observerRadius: number) {
+  const axis = center.clone().normalize()
+  const side = axis.clone().cross(light)
+  if (side.lengthSq() < 1e-10)
+    side
+      .set(0, Math.abs(axis.y) < 0.9 ? 1 : 0, Math.abs(axis.y) < 0.9 ? 0 : 1)
+      .cross(axis)
+  // Privilégier le bord éclairé sans déplacer le satellite.
+  const day = light.clone().normalize()
+  day.addScaledVector(axis, -axis.dot(day))
+  const up = side
+    .normalize()
+    .addScaledVector(day, 0.72)
+    .normalize()
+    .addScaledVector(axis, 0.09)
+    .normalize()
+  const forward = center.clone().addScaledVector(up, -observerRadius).normalize()
+  const orientation = new Quaternion().setFromRotationMatrix(
+    new Matrix4().lookAt(new Vector3(), forward, up),
+  )
+  return { up, orientation }
+}
