@@ -1,3 +1,4 @@
+import type { Observation } from '../../simulation/index.ts'
 import { type SatelliteOrbit } from '../../simulation/index.ts'
 import { moonCenter } from './satellite.ts'
 import { previewRate } from '../camera/zoom.ts'
@@ -115,7 +116,7 @@ interface Props {
   readonly orbit: SatelliteOrbit
   readonly clock: import('../../simulation/index.ts').ClockState
   readonly flyover: number
-  readonly onAltitude: (height: number) => void
+  readonly onDistances: (reading: Observation) => void
   readonly moon: number
   readonly horizon: number
   readonly onFlight: (value: boolean) => void
@@ -136,7 +137,7 @@ export default function MainScene({
   flying,
   approach,
   flyover,
-  onAltitude,
+  onDistances,
   moon,
   orbit,
   clock,
@@ -180,7 +181,7 @@ export default function MainScene({
         approach={approach}
         horizon={horizon}
         flyover={flyover}
-        onAltitude={onAltitude}
+        onDistances={onDistances}
         moon={moon}
         clock={clock}
         onFlight={onFlight}

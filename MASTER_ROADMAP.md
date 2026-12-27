@@ -2,7 +2,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 45 terminées, 9 partielles, 386 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
+État mesuré sur le code : 49 terminées, 9 partielles, 382 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
 
 ## Phase 01 — Architecture et consolidation
 
@@ -66,33 +66,37 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 
 ## Phase 05 — Caméras, échelles et navigation
 
-| Étape | Titre                      | État      |
-| ----- | -------------------------- | --------- |
-| 041   | Caméra orbitale            | terminée  |
-| 042   | Zoom continu               | terminée  |
-| 043   | Vol libre                  | terminée  |
-| 044   | Approche d'une cible       | terminée  |
-| 045   | Inertie et confort         | terminée  |
-| 046   | Champ de vision naturel    | terminée  |
-| 047   | Sélection d'objets         | terminée  |
-| 048   | Changement d'échelle       | partielle |
-| 049   | Clavier, souris et manette | à faire   |
-| 050   | Repères de distance        | à faire   |
+La 048 couvre le changement d’échelle de l’aperçu orbital au survol. Le relief appartient aux étapes 191 à 200, l’atterrissage à la 315, la marche à la 322 et les collisions au sol à la 333. Voir [le périmètre et les limites](docs/orbite/048.md).
+
+| Étape | Titre                      | État     |
+| ----- | -------------------------- | -------- |
+| 041   | Caméra orbitale            | terminée |
+| 042   | Zoom continu               | terminée |
+| 043   | Vol libre                  | terminée |
+| 044   | Approche d'une cible       | terminée |
+| 045   | Inertie et confort         | terminée |
+| 046   | Champ de vision naturel    | terminée |
+| 047   | Sélection d'objets         | terminée |
+| 048   | Changement d'échelle       | terminée |
+| 049   | Clavier, souris et manette | terminée |
+| 050   | Repères de distance        | terminée |
 
 ## Phase 06 — Coordonnées et distances extrêmes
 
-| Étape | Titre                      | État    |
-| ----- | -------------------------- | ------- |
-| 051   | Unités astronomiques       | à faire |
-| 052   | Coordonnées hiérarchiques  | à faire |
-| 053   | Origine flottante          | à faire |
-| 054   | Profondeur logarithmique   | à faire |
-| 055   | Repères locaux             | à faire |
-| 056   | Précision dans les shaders | à faire |
-| 057   | Secteurs de l'espace       | à faire |
-| 058   | Transitions de repère      | à faire |
-| 059   | Orientation des corps      | à faire |
-| 060   | Validation de la précision | à faire |
+La 052 distingue [les adresses des mondes](docs/orbite/README.md) et leurs coordonnées physiques. Les adresses et les positions relatives dans le repère de la planète fonctionnent. Les positions communes à toutes les échelles restent à construire.
+
+| Étape | Titre                      | État      |
+| ----- | -------------------------- | --------- |
+| 051   | Unités astronomiques       | terminée  |
+| 052   | Coordonnées hiérarchiques  | partielle |
+| 053   | Origine flottante          | à faire   |
+| 054   | Profondeur logarithmique   | à faire   |
+| 055   | Repères locaux             | à faire   |
+| 056   | Précision dans les shaders | à faire   |
+| 057   | Secteurs de l'espace       | à faire   |
+| 058   | Transitions de repère      | à faire   |
+| 059   | Orientation des corps      | à faire   |
+| 060   | Validation de la précision | à faire   |
 
 ## Phase 07 — Génération procédurale et seeds
 

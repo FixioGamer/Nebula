@@ -8,6 +8,7 @@ import {
   type PerspectiveCamera,
 } from 'three'
 import { advanceFlyover, flyoverView } from './flyover.ts'
+import { watchPad, type PadInput } from './gamepad.ts'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createContinuousZoom } from './continuousZoom.ts'
 import {
@@ -285,7 +286,39 @@ export function createCameraRig(
   element.addEventListener('pointerup', onPointerEnd)
   element.addEventListener('pointercancel', onPointerEnd)
 
+  let pad: PadInput | null = null
+  const stopPad = watchPad((next) => {
+    if (next?.choose && !pad?.choose) selection.handleKey('Enter')
+    if (next?.cancel && !pad?.cancel) selection.handleKey('Escape')
+    pad = next
+    onChange()
+  })
+  const steer = (input: PadInput, dt: number) => {
+    const { x, y, turn, pitch, lift } = input
+    if (!(x || y || turn || pitch || lift)) return
+    stopTravel()
+    const rate = Math.min(0.1, dt) * sensitivity
+    if (flying) {
+      look.y -= turn * rate * 1.6
+      look.x = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, look.x - pitch * rate * 1.6))
+      camera.quaternion.setFromEuler(look).premultiply(flightBasis)
+    } else {
+      if (lift) zoom.zoomBy(Math.exp(-lift * rate * 2))
+      if (x || y || turn || pitch) {
+        spherical.setFromVector3(camera.position)
+        const speed = rate * Math.min(1, altitude() / options.surfaceRadius)
+        spherical.theta -= (turn + x) * speed
+        spherical.phi = Math.min(
+          Math.PI - 0.001,
+          Math.max(0.001, spherical.phi + (pitch + y) * speed),
+        )
+        camera.position.setFromSpherical(spherical)
+        orbit.update()
+      }
+    }
+  }
   const step = (seconds: number) => {
+    if (pad) steer(pad, seconds)
     fitFov()
     if (travel) {
       travel.elapsed += seconds
@@ -302,7 +335,15 @@ export function createCameraRig(
       orbit.update()
       return
     }
-    const wanted = flightDirection(pressed) ?? [0, 0, 0]
+    let wanted: Vec3 = flightDirection(pressed) ?? [0, 0, 0]
+    if (pad) {
+      offset.set(...wanted)
+      offset.x += pad.x
+      offset.y += pad.lift
+      offset.z += pad.y
+      wanted = offset.clampLength(0, 1).toArray()
+    }
+    const fast = boost || !!pad?.boost
     velocity = options.smooth ? easeVelocity(velocity, wanted, seconds) : wanted
     if (Math.hypot(...velocity) === 0) return
     if (local) {
@@ -312,7 +353,7 @@ export function createCameraRig(
         look.y,
         velocity,
         seconds,
-        boost,
+        fast,
         options,
       )
       camera.quaternion.setFromEuler(look).premultiply(flightBasis)
@@ -325,7 +366,7 @@ export function createCameraRig(
       camera.position.toArray(),
       offset.toArray(),
       seconds,
-      boost,
+      fast,
       options,
     )
     camera.position.set(...next)
@@ -403,6 +444,7 @@ export function createCameraRig(
       onChange()
     },
     dispose() {
+      stopPad()
       window.removeEventListener('keydown', onKeyDown)
       element.removeEventListener('wheel', stopTravel, { capture: true })
       element.removeEventListener('pointerdown', stopTravel, { capture: true })

@@ -1,3 +1,4 @@
+import type { Observation } from '../simulation/index.ts'
 import type { PlanetMaps } from '../rendering/bench/planetMaps.ts'
 import { lazy, Suspense, useEffect, useCallback, useMemo, useState } from 'react'
 import { GRAPHICS_PRESETS } from '../config/index.ts'
@@ -28,7 +29,7 @@ interface Props {
   readonly orbit: import('../simulation/index.ts').SatelliteOrbit
   readonly clock: import('../simulation/index.ts').ClockState
   readonly flyover: number
-  readonly onAltitude: (height: number) => void
+  readonly onDistances: (reading: Observation) => void
   readonly moon: number
   readonly horizon: number
   readonly onFlight: (value: boolean) => void
@@ -51,7 +52,7 @@ function SceneContent({
   flying,
   approach,
   flyover,
-  onAltitude,
+  onDistances,
   moon,
   orbit,
   clock,
@@ -117,7 +118,7 @@ function SceneContent({
             approach={approach}
             horizon={horizon}
             flyover={flyover}
-            onAltitude={onAltitude}
+            onDistances={onDistances}
             moon={moon}
             orbit={orbit}
             clock={clock}

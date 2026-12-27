@@ -27,6 +27,7 @@ export function UniverseRoute({ id, onOpenSettings, onOpenHelp, onBack }: Props)
   }
   return (
     <UniverseScreen
+      key={id}
       universe={universe}
       onOpenSettings={onOpenSettings}
       onOpenHelp={onOpenHelp}

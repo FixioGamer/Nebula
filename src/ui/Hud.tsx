@@ -18,6 +18,8 @@ interface Props {
   readonly altitude?: number | null
   readonly giant?: boolean
   readonly onFlyover?: () => void
+  readonly onWorlds?: () => void
+  readonly location?: string
   readonly onMoon?: () => void
   readonly onHorizon?: () => void
   readonly onApproach: () => void
@@ -57,6 +59,8 @@ export function Hud({
   altitude,
   giant,
   onFlyover,
+  onWorlds,
+  location,
   onMoon,
   onHorizon,
   children,
@@ -82,6 +86,11 @@ export function Hud({
         >
           Inspecter
         </button>
+        {onWorlds && (
+          <button type="button" className="secondary" onClick={onWorlds}>
+            Mondes
+          </button>
+        )}
         {sceneStatus === 'ready' && (
           <button
             type="button"
@@ -165,6 +174,12 @@ export function Hud({
             <dl>
               <dt>Graine</dt>
               <dd>{universe.seed}</dd>
+              {location && (
+                <>
+                  <dt>Destination</dt>
+                  <dd>{location}</dd>
+                </>
+              )}
               <dt>Créé le</dt>
               <dd>{dateFormat.format(universe.createdAt)}</dd>
               {textureWidth && sceneStatus === 'ready' ? (

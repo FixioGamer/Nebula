@@ -26,3 +26,17 @@ export const EARTH_REFERENCE = {
   radius: 6.371e6,
   albedo: 0.306,
 } as const
+
+/** Les positions restent en mètres dans la simulation. */
+const LENGTH_SCALES = {
+  m: 1,
+  km: 1000,
+  au: ASTRONOMICAL_UNIT,
+  al: LIGHT_YEAR,
+  pc: PARSEC,
+}
+export type LengthUnit = keyof typeof LENGTH_SCALES
+export function convertLength(value: number, from: LengthUnit, to: LengthUnit) {
+  if (!Number.isFinite(value)) throw new RangeError('Longueur non finie')
+  return value * (LENGTH_SCALES[from] / LENGTH_SCALES[to])
+}

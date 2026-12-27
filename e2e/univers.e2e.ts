@@ -425,6 +425,8 @@ test('la lune rejoint le champ de vision et sa fiche décrit l’orbite', async 
   await expect(button('Reprendre')).toBeVisible()
   await button('Inspecter').click()
   await expect(page.getByText('Période orbitale')).toBeVisible()
+  await expect(page.getByText('Disque dégagé')).toBeVisible()
+  await expect(page.getByText('Diamètre apparent')).toBeVisible()
   await button('Fermer la fiche').click()
   await button('Recentrer la vue').click()
   await expect(button('Vol libre')).toBeVisible()
@@ -462,3 +464,66 @@ for (const [seed, command, altitude] of [
     await expect(button('Vol libre')).toBeVisible()
   })
 }
+
+test('les mondes partagent l’horloge et retrouvent leur adresse', async ({ page }) => {
+  test.setTimeout(300000)
+  await page.setViewportSize({ width: 960, height: 680 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await createUniverse(page, 'Voyage', 'nebula')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Ouvrir Voyage').click()
+  const ready = async (name: string) =>
+    expect(button(name)).toBeVisible({ timeout: 90000 })
+  await ready('Survoler la surface')
+  await button('Pause').click()
+  const date = await page.locator('.time-value').innerText()
+  await button('Mondes').click()
+  await button('Système suivant').click()
+  await expect(page.getByText('Système 2', { exact: true })).toBeVisible()
+  await button('Système précédent').click()
+  await page.getByRole('button', { name: /Planète 7 · Géante gazeuse/ }).click()
+  await ready('Survoler les nuages')
+  await expect(page.locator('.time-value')).toHaveText(date)
+  await button('Inspecter').click()
+  await expect(page.getByText('Caméra → centre lunaire')).toBeVisible()
+  await button('Fermer la fiche').click()
+  await button('Mondes').click()
+  await page.getByRole('button', { name: /Planète 1 · Monde désertique/ }).click()
+  await ready('Survoler la surface')
+  await expect(page.locator('.time-value')).toHaveText(date)
+  await expect(page.getByText('G1 · S1 · P1 · Monde désertique')).toBeVisible()
+})
+
+test('une manette standard sélectionne un monde puis le désélectionne', async ({
+  page,
+}) => {
+  test.setTimeout(150000)
+  await page.setViewportSize({ width: 900, height: 630 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await createUniverse(page, 'Manette', 'nebula')
+  await page.getByRole('button', { name: 'Ouvrir Manette' }).click()
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 75000 })
+  await page.evaluate(`(() => {
+    Object.defineProperty(navigator, 'getGamepads', {
+      configurable: true,
+      value: () => [
+        {
+          connected: true,
+          mapping: 'standard',
+          axes: [0, 0, 0, 0],
+          buttons: [0, 1].map((i) => ({
+            value: document.body.dataset.pad === String(i) ? 1 : 0,
+          })),
+        },
+      ],
+    })
+    document.body.dataset.pad = '0'
+    window.dispatchEvent(new Event('gamepadconnected'))
+  })()`)
+  const panel = page.getByRole('region', { name: 'Sélection' })
+  await expect(panel).toBeVisible()
+  await page.evaluate(`(() => {
+    document.body.dataset.pad = '1'
+  })()`)
+  await expect(panel).toBeHidden()
+})

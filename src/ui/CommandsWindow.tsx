@@ -37,6 +37,17 @@ const SECTIONS = [
     ],
   },
   {
+    title: 'Manette standard',
+    commands: [
+      ['Tourner en orbite', 'stick gauche ou droit'],
+      ['Avancer et se déplacer en vol', 'stick gauche'],
+      ['Regarder en vol', 'stick droit'],
+      ['Zoomer en orbite, monter ou descendre en vol', 'gâchettes droite et gauche'],
+      ['Accélérer en vol', 'bouton supérieur droit'],
+      ['Sélection suivante, annuler', 'bouton du bas, bouton de droite'],
+    ],
+  },
+  {
     title: 'Partout',
     commands: [
       ['Afficher cette aide (univers et banc)', '?'],
@@ -51,7 +62,7 @@ export function CommandsWindow({ onClose }: { readonly onClose: () => void }) {
     <Window title="Commandes" onClose={onClose}>
       <p className="muted">
         Les touches agissent sur la vue quand aucun bouton n’est sélectionné : cliquez
-        d’abord dans la vue. La manette n’est pas encore gérée.
+        d’abord dans la vue. Pour activer une manette standard, appuyer sur un bouton.
       </p>
       {SECTIONS.map(({ title, commands }) => (
         <section key={title} aria-label={title}>

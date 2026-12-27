@@ -77,3 +77,5 @@
 - [Étape 048.4](docs/orbite/048.md#survol-rapproché) — Approches successives, rotation de présentation ralentie en survol et détails locaux progressifs des matières et des nuages. Comparaison avant et après sur un désert.
 - [Étape 048.5](docs/orbite/048.md#observer-une-lune) — Première lune fictive liée à la date de l’univers. Orbite circulaire à deux corps, parallaxe en vol libre, phases et commande « Voir la lune ». La fiche indique la période et les dimensions.
 - [Étape 048.6a](docs/orbite/048.md#survol-à-altitude-constante) — Survol avec transport du repère tangent, altimètre et limites de descente par famille. Grain des surfaces, nuages visibles depuis le dessous et filaments des géantes.
+- Étapes 049 à 052 — Manette standard, distances à la lune, conversions astronomiques et [navigation par adresse](docs/orbite/README.md). La hiérarchie spatiale de la 052 reste partielle.
+- Étape 052 — Repères locaux reliés par translations en mètres. La fiche lunaire indique le diamètre apparent, la hauteur et le masquage par la planète.

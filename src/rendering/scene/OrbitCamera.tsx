@@ -1,3 +1,4 @@
+import type { Observation } from '../../simulation/index.ts'
 import { useFrame, useThree } from '@react-three/fiber'
 import type { Family } from '../bench/families.ts'
 import { flyoverProfile, CLOUD_HEIGHT } from '../camera/flyover.ts'
@@ -8,7 +9,7 @@ import { UNIVERSE_ZOOM } from '../camera/orbit.ts'
 import { createCameraRig, type CameraRig } from '../camera/rig.ts'
 import { UNIVERSE_OBJECTS } from './objects.ts'
 
-import type { SatelliteOrbit } from '../../simulation/index.ts'
+import { localObservation, type SatelliteOrbit } from '../../simulation/index.ts'
 import { moonCenter } from './satellite.ts'
 import { moonView, twilightView } from '../camera/horizon.ts'
 import { SUN_DIRECTION } from '../shaders/atmosphereModel.ts'
@@ -25,7 +26,7 @@ interface Props {
   readonly approach: number
   readonly clock: import('../../simulation/index.ts').ClockState
   readonly flyover: number
-  readonly onAltitude: (height: number) => void
+  readonly onDistances: (reading: Observation) => void
   readonly moon: number
   readonly horizon: number
   readonly onFlight: (value: boolean) => void
@@ -42,7 +43,7 @@ export function OrbitCamera({
   recenter,
   approach,
   flyover,
-  onAltitude,
+  onDistances,
   moon,
   clock,
   horizon,
@@ -130,7 +131,6 @@ export function OrbitCamera({
   }, [horizon, camera, onFlight])
 
   // Le pas est borné : pas de saut au retour d'un onglet caché.
-  const previousHeight = useRef(-1)
   const readoutDelay = useRef(0)
   useFrame((_, delta) => {
     rig.current?.update(Math.min(delta, 0.1))
@@ -140,14 +140,12 @@ export function OrbitCamera({
       if (readoutDelay.current > 0) return
       readoutDelay.current = 0.1
     }
-    const h = camera.position.length() - profile.surfaceRadius
-    const metres = Math.round(
-      (h - (profile.giant ? CLOUD_HEIGHT : 0)) * orbit.host.radius,
-    )
-    if (metres !== previousHeight.current) {
-      previousHeight.current = metres
-      onAltitude(metres)
-    }
+    const radius = orbit.host.radius
+    const position = camera.position.clone().multiplyScalar(radius).toArray()
+    const reference =
+      radius * (profile.surfaceRadius + (profile.giant ? CLOUD_HEIGHT : 0))
+    const observation = localObservation(orbit, clock, position, reference)
+    onDistances(observation)
   })
 
   return null
