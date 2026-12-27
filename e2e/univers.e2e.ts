@@ -566,3 +566,29 @@ test('Chronologie du Big Bang aux archives futures', async ({ page }) => {
   await button('Reculer').click()
   await expect(button('Avancer')).toBeEnabled()
 })
+
+test('Surface rocheuse et niveaux de détail', async ({ page }) => {
+  test.setTimeout(200_000)
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.text().includes('Shader Error')) errors.push(message.text())
+  })
+  await page.goto('/#/surface')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await expect(button('Ultra')).toHaveAttribute('aria-pressed', 'true', {
+    timeout: 60000,
+  })
+  await button('Au ras du sol').click()
+  const width = await page.locator('canvas').getAttribute('width')
+  await button('Standard').click()
+  await expect(page.locator('canvas')).not.toHaveAttribute('width', width!)
+  await button('Élevé').click()
+  await button('Ultra').click()
+  await expect(page.locator('canvas')).toHaveAttribute('width', width!)
+  await button('Masquer').click()
+  await page.keyboard.press('Escape')
+  await button('Debout').click()
+  await page.getByText('← Accueil').click()
+  await expect(button('Explorer le sol')).toBeVisible()
+  expect(errors).toEqual([])
+})

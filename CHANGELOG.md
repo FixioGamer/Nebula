@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 2026-12-27 — Aster
+
+- [Essai au sol](docs/VOYAGE_TEMPS.md) avec deux hauteurs de caméra et trois niveaux de détail sur un même site rocheux fictif.
+
 ## 2026-12-27 — Voyage dans le temps
 
 - Frise narrative à vingt chapitres, lecture réversible et comparaison graphique à exposition fixe. [Plan détaillé](docs/VOYAGE_TEMPS.md).

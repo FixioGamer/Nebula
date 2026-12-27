@@ -2,6 +2,22 @@
 
 Ces 180 sous-étapes précisent l’ordre de réalisation de la vision temporelle et visuelle. Elles complètent les 440 étapes techniques. Une case signale une fonctionnalité livrée dans ce parcours. Les systèmes existants serviront de base aux autres étapes.
 
+## Comparer les détails au sol
+
+Depuis l’accueil, **Explorer le sol** ouvre Aster, un site rocheux fictif généré à partir d’une graine fixe. Choisir **Debout** (1,62 m) ou **Au ras du sol** (22 cm). Chaque bouton replace la caméra au point de départ. Le changement de qualité conserve le cadrage et la lumière.
+
+| Réglage  | Géométrie et matière                                       | Résolution par rapport aux pixels CSS |
+| -------- | ---------------------------------------------------------- | ------------------------------------- |
+| Standard | Relief, sable et 520 blocs                                 | 75 % par axe                          |
+| Élevé    | 1 700 pierres supplémentaires et perturbation des normales | 100 %                                 |
+| Ultra    | 17 000 graviers supplémentaires et grain fin               | 100 à 200 % selon l’écran             |
+
+Marcher avec les flèches ou ZQSD sur clavier français, glisser pour regarder et utiliser la molette pour zoomer. Masquer les commandes puis appuyer sur Échap pour les retrouver.
+
+![Aster en vue debout et au ras du sol](orbite/aster.jpg)
+
+Cette scène locale WebGL 2 sert à juger les matières. Le déplacement horizontal est limité à 12 mètres du point de départ. La caméra suit le maillage du terrain et peut traverser les pierres. Le ciel et la brume sont artistiques. Le site reste indépendant de l’atlas, du temps et des planètes enregistrées.
+
 ## Essayer la version actuelle
 
 Dans **Notre Univers → Voyage dans le temps**, choisir un chapitre ou saisir un nombre entier d’années par rapport à 2026. Essayer `-70000000`, `-776` puis `250`. Le repère du chapitre reste affiché pour distinguer sa date de la position de lecture. Les 20 textes sont écrits à l’avance et identiques à chaque visite. L’atlas orbital garde sa propre horloge.

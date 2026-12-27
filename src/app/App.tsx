@@ -1,3 +1,4 @@
+import { SurfaceScreen } from './SurfaceScreen.tsx'
 import { History } from '../ui/History.tsx'
 import { SolarAtlas } from '../ui/SolarAtlas.tsx'
 import { useCallback, useEffect, useReducer, useState } from 'react'
@@ -57,6 +58,7 @@ function App() {
       {/* On attend les réglages pour ne pas créer la galaxie deux fois. */}
       {settings.ready &&
         route.screen !== 'history' &&
+        route.screen !== 'surface' &&
         route.screen !== 'solar' &&
         route.screen !== 'universe' &&
         route.screen !== 'bench' && (
@@ -106,6 +108,7 @@ function App() {
         />
       )}
       {route.screen === 'history' && <History />}
+      {route.screen === 'surface' && <SurfaceScreen />}
       {route.screen === 'solar' && (
         <SolarAtlas onBack={() => navigate({ screen: 'start' })} />
       )}
@@ -119,6 +122,13 @@ function App() {
           <div className="actions">
             <button type="button" onClick={() => navigate({ screen: 'solar' })}>
               Notre Univers
+            </button>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => navigate({ screen: 'surface' })}
+            >
+              Explorer le sol
             </button>
             <button
               type="button"
