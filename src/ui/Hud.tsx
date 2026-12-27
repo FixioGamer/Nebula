@@ -15,6 +15,9 @@ interface Props {
   readonly onRecenter: () => void
   readonly flying: boolean
   readonly onToggleFlight: () => void
+  readonly altitude?: number | null
+  readonly giant?: boolean
+  readonly onFlyover?: () => void
   readonly onMoon?: () => void
   readonly onHorizon?: () => void
   readonly onApproach: () => void
@@ -51,6 +54,9 @@ export function Hud({
   flying,
   onToggleFlight,
   onApproach,
+  altitude,
+  giant,
+  onFlyover,
   onMoon,
   onHorizon,
   children,
@@ -92,6 +98,18 @@ export function Hud({
         {sceneStatus === 'ready' && (
           <button type="button" className="secondary" onClick={onApproach}>
             Approcher l’objet
+          </button>
+        )}
+        {sceneStatus === 'ready' && onFlyover && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={(event) => {
+              event.currentTarget.blur()
+              onFlyover()
+            }}
+          >
+            {giant ? 'Survoler les nuages' : 'Survoler la surface'}
           </button>
         )}
         {sceneStatus === 'ready' && onMoon && (
@@ -157,6 +175,17 @@ export function Hud({
                   </dd>
                 </>
               ) : null}
+              {sceneStatus === 'ready' && altitude != null && (
+                <>
+                  <dt>{giant ? 'Au-dessus des nuages' : 'Altitude de référence'}</dt>
+                  <dd>
+                    {(altitude / 1000).toLocaleString('fr-FR', {
+                      maximumFractionDigits: 2,
+                    })}{' '}
+                    km
+                  </dd>
+                </>
+              )}
               <dt>Images par seconde</dt>
               <dd>{sceneStatus === 'ready' ? (frameRate ?? '—') : '—'}</dd>
             </dl>

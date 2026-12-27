@@ -33,6 +33,9 @@ export function UniverseScreen(props: Props) {
   const fades = useSettings((state) => state.fadeInterface)
   const [recenter, setRecenter] = useState(0)
   const [flying, setFlying] = useState(false)
+  const [flyover, setFlyover] = useState(0)
+  const [altitude, setAltitude] = useState<number | null>(null)
+  const giant = coverage?.family === 'gas' || coverage?.family === 'neptune'
   const [moon, setMoon] = useState(0)
   const [horizon, setHorizon] = useState(0)
   const [approach, setApproach] = useState(0)
@@ -51,6 +54,8 @@ export function UniverseScreen(props: Props) {
         flying={flying}
         approach={approach}
         horizon={horizon}
+        flyover={flyover}
+        onAltitude={setAltitude}
         moon={moon}
         clock={time.clock}
         onFlight={setFlying}
@@ -76,6 +81,13 @@ export function UniverseScreen(props: Props) {
         }}
         flying={flying}
         onToggleFlight={() => setFlying((value) => !value)}
+        altitude={altitude}
+        giant={giant}
+        onFlyover={() => {
+          setFlying(false)
+          setSelected(null)
+          setFlyover((n) => n + 1)
+        }}
         onMoon={() => {
           setFlying(false)
           setSelected(null)

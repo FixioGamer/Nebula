@@ -27,6 +27,10 @@ const SECTIONS = [
         'Voir la lune, de préférence en pause à grande vitesse',
       ],
       ['Avancer, reculer, aller de côté', 'Z Q S D, ou les flèches'],
+      [
+        'Survoler la surface ou les nuages',
+        'Les flèches suivent la courbure à altitude constante, même si tu regardes vers le bas.',
+      ],
       ['Monter, descendre', 'Espace, C'],
       ['Accélérer', 'Maj'],
       ['Regarder', 'glisser'],

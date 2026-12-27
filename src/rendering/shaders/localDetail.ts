@@ -4,6 +4,8 @@ import {
   cross,
   dot,
   float,
+  frontFacing,
+  cameraPosition,
   Fn,
   If,
   length,
@@ -22,6 +24,7 @@ import {
 } from 'three/tsl'
 import type { Node } from 'three/webgpu'
 import { createRandom } from '../../simulation/index.ts'
+import { CLOUD_HEIGHT } from '../camera/flyover.ts'
 import type { Family } from '../bench/families.ts'
 
 /** Distances en rayons. Le niveau fin disparaît avant que le motif ne scintille. */
@@ -59,7 +62,13 @@ function field(seed: string, family: Family, levels: number, cloud: boolean) {
         const q = bands ? point.mul(vec3(0.38, 1, 0.38)) : point
         const n = mx_noise_float(q.add(sum.mul(bands ? 1.4 : 0.68))).toVar()
         let shape: Node<'float'> = n
-        if (!cloud && family === 'desert') {
+        if (giant && levels >= 2) {
+          // Les couches de gaz se cisaillent à des échelles différentes.
+          const curl = mx_noise_float(point.mul(0.61).add(n.mul(1.7)))
+          const jet = mx_noise_float(q.add(vec3(curl, n, curl.negate()).mul(2.1)))
+          const close = float(1).sub(smoothstep(0.013, 0.055, distance))
+          shape = mix(n, jet.mul(1.4).add(n.mul(0.55)), close)
+        } else if (!cloud && family === 'desert') {
           // Crêtes étirées suivant un vent constant dans le repère du monde.
           // La phase est déformée à basse fréquence pour éviter les stries droites.
           const phase = dot(point, wind)
@@ -89,7 +98,30 @@ export function localSurface(
   const giant = family === 'gas' || family === 'neptune'
   const land = smoothstep(0.47, 0.68, rough)
   const contrast = giant ? float(0.33) : mix(0.065, 0.48, land)
-  const colorNode = texture(maps.map).rgb.mul(detail.mul(contrast).add(1).max(0.3))
+  // Grain de la matière, filtré indépendamment du relief pour garder les reflets stables.
+  const grain = Fn(() => {
+    const value = float(0).toVar()
+    if (!giant && levels >= 2) {
+      const p = normalize(positionLocal).toVar()
+      const pixel = max(length(p.dFdx()), length(p.dFdy()))
+      const close = float(1).sub(smoothstep(0.0015, 0.006, length(positionView)))
+      const origin = vec3(detailOrigin(seed + '/grain'))
+      for (const frequency of [12000, 43000, 97000].slice(0, levels - 1)) {
+        const weight = close.mul(
+          float(1).sub(smoothstep(0.14, 0.41, pixel.mul(frequency))),
+        )
+        If(weight.greaterThan(0), () => {
+          const q = p.mul(frequency).add(origin)
+          const noise = mx_noise_float(q.add(detail.mul(1.9)))
+          value.addAssign(noise.mul(weight).mul(frequency === 12000 ? 0.34 : 0.21))
+        })
+      }
+    }
+    return value
+  })()
+  const colorNode = texture(maps.map).rgb.mul(
+    detail.add(grain).mul(contrast).add(1).max(0.3),
+  )
   const roughnessNode = rough.add(detail.mul(giant ? 0.02 : 0.105)).clamp(0.1, 1)
   // Gradient du relief en espace objet. Le relief de la carte globale reste présent.
   const normalNode = Fn(() => {
@@ -116,5 +148,18 @@ export function localClouds(seed: string, family: Family, levels: number, map: T
   const detail = field(seed + '/nuages', family, levels, true)
   const base = texture(map)
   const edge = base.a.mul(float(1).sub(base.a))
-  return vec4(base.rgb, base.a.add(edge.mul(detail).mul(1.6)).clamp(0, 1))
+  // Fondu à la traversée de la couche, pour ne pas couper la caméra avec une feuille opaque.
+  const transmission = smoothstep(0.0001, 0.0012, length(positionView))
+  const giant = family === 'gas' || family === 'neptune'
+  const inside = float(1).sub(
+    smoothstep(1 + CLOUD_HEIGHT - 0.001, 1 + CLOUD_HEIGHT, length(cameraPosition)),
+  )
+  const visible = giant ? float(1) : frontFacing.select(float(1), inside)
+  const close = giant
+    ? float(1).sub(smoothstep(0.005, 0.036, length(positionView)))
+    : float(0)
+  const opacity = base.a
+    .add(edge.mul(detail).mul(1.6))
+    .add(close.mul(smoothstep(0.02, 0.8, detail)).mul(0.55))
+  return vec4(base.rgb, opacity.clamp(0, 1).mul(transmission).mul(visible))
 }

@@ -4,6 +4,8 @@ import {
   Color,
   DataTexture,
   DirectionalLight,
+  DoubleSide,
+  FrontSide,
   LinearFilter,
   LinearMipmapLinearFilter,
   Mesh,
@@ -20,6 +22,7 @@ import {
   type Material,
 } from 'three'
 import type { SatelliteOrbit } from '../../simulation/index.ts'
+import { CLOUD_HEIGHT } from '../camera/flyover.ts'
 import { createMoon } from '../scene/satellite.ts'
 import { localClouds, localSurface } from '../shaders/localDetail.ts'
 import { MeshStandardNodeMaterial, MeshPhysicalNodeMaterial } from 'three/webgpu'
@@ -76,7 +79,7 @@ function sunDisk() {
 }
 
 /** Très exagéré, comme le relief, pour que les ombres se voient de l'orbite. */
-export const CLOUD_RADIUS = 1.006
+export const CLOUD_RADIUS = 1 + CLOUD_HEIGHT
 
 /** La même scène pour les deux moteurs : seul le ciel change d'écriture. */
 export function createPlanetScene(
@@ -138,6 +141,10 @@ export function createPlanetScene(
     new SphereGeometry(CLOUD_RADIUS, segments, segments / 2),
     new MeshStandardNodeMaterial({
       map: textures.clouds,
+      side:
+        detail && maps.coverage.family !== 'gas' && maps.coverage.family !== 'neptune'
+          ? DoubleSide
+          : FrontSide,
       transparent: true,
       depthWrite: false,
       roughness: 1,

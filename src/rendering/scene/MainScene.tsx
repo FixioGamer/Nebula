@@ -114,6 +114,8 @@ interface Props {
   readonly approach: number
   readonly orbit: SatelliteOrbit
   readonly clock: import('../../simulation/index.ts').ClockState
+  readonly flyover: number
+  readonly onAltitude: (height: number) => void
   readonly moon: number
   readonly horizon: number
   readonly onFlight: (value: boolean) => void
@@ -133,6 +135,8 @@ export default function MainScene({
   recenter,
   flying,
   approach,
+  flyover,
+  onAltitude,
   moon,
   orbit,
   clock,
@@ -168,12 +172,15 @@ export default function MainScene({
       frameloop={moving ? 'always' : 'demand'}
     >
       <OrbitCamera
+        family={maps.coverage.family}
         orbit={orbit}
         smooth={moving}
         flying={flying}
         recenter={recenter}
         approach={approach}
         horizon={horizon}
+        flyover={flyover}
+        onAltitude={onAltitude}
         moon={moon}
         clock={clock}
         onFlight={onFlight}

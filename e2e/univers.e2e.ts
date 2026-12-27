@@ -429,3 +429,36 @@ test('la lune rejoint le champ de vision et sa fiche décrit l’orbite', async 
   await button('Recentrer la vue').click()
   await expect(button('Vol libre')).toBeVisible()
 })
+
+for (const [seed, command, altitude] of [
+  ['nebula', 'Survoler la surface', '3,5 km'],
+  ['delta', 'Survoler les nuages', '105 km'],
+] as const) {
+  test('survol local · ' + seed, async ({ page }) => {
+    test.setTimeout(150000)
+    await page.setViewportSize({ width: 960, height: 600 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await createUniverse(page, 'Survol', seed)
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    await button('Ouvrir Survol').click()
+    await expect(button(command)).toBeVisible({ timeout: 75000 })
+    await button(command).click()
+    await expect(page.locator('canvas')).toHaveCSS('cursor', 'grab')
+    const reading = page.getByText(altitude, { exact: true })
+    await expect(reading).toBeVisible()
+    await page.keyboard.down('ArrowUp')
+    await page.evaluate(
+      'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
+    )
+    await page.keyboard.up('ArrowUp')
+    await expect(reading).toBeVisible()
+    await page.keyboard.down('Space')
+    try {
+      await expect(reading).toHaveCount(0)
+    } finally {
+      await page.keyboard.up('Space')
+    }
+    await button('Recentrer la vue').click()
+    await expect(button('Vol libre')).toBeVisible()
+  })
+}

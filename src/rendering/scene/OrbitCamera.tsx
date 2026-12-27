@@ -1,5 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useRef } from 'react'
+import type { Family } from '../bench/families.ts'
+import { flyoverProfile, CLOUD_HEIGHT } from '../camera/flyover.ts'
+import { useEffect, useMemo, useRef } from 'react'
 import { Vector3, type PerspectiveCamera } from 'three'
 import type { CameraPreferences } from '../../config/index.ts'
 import { UNIVERSE_ZOOM } from '../camera/orbit.ts'
@@ -12,6 +14,7 @@ import { moonView, twilightView } from '../camera/horizon.ts'
 import { SUN_DIRECTION } from '../shaders/atmosphereModel.ts'
 import { CLOUD_RADIUS } from '../bench/planetScene.ts'
 interface Props {
+  readonly family: Family
   /** Inertie ; coupée quand le système demande moins d'animations. */
   readonly orbit: SatelliteOrbit
   readonly smooth: boolean
@@ -21,6 +24,8 @@ interface Props {
   /** Chaque nouvelle valeur lance un voyage vers l'objet. */
   readonly approach: number
   readonly clock: import('../../simulation/index.ts').ClockState
+  readonly flyover: number
+  readonly onAltitude: (height: number) => void
   readonly moon: number
   readonly horizon: number
   readonly onFlight: (value: boolean) => void
@@ -30,11 +35,14 @@ interface Props {
 }
 
 export function OrbitCamera({
+  family,
   orbit,
   smooth,
   flying,
   recenter,
   approach,
+  flyover,
+  onAltitude,
   moon,
   clock,
   horizon,
@@ -43,6 +51,7 @@ export function OrbitCamera({
   selected,
   onSelect,
 }: Props) {
+  const profile = useMemo(() => flyoverProfile(family), [family])
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
@@ -50,7 +59,7 @@ export function OrbitCamera({
 
   useEffect(() => {
     const created = createCameraRig(camera as PerspectiveCamera, canvas, {
-      ...UNIVERSE_ZOOM,
+      ...profile,
       smooth,
       onChange: () => invalidate(),
       objects: UNIVERSE_OBJECTS,
@@ -61,7 +70,7 @@ export function OrbitCamera({
       created.dispose()
       rig.current = null
     }
-  }, [camera, canvas, invalidate, smooth, onSelect])
+  }, [camera, canvas, invalidate, smooth, onSelect, profile])
 
   useEffect(() => {
     rig.current?.select(selected)
@@ -89,6 +98,12 @@ export function OrbitCamera({
     rig.current?.setPreferences(view)
   }, [view, camera, canvas, smooth])
 
+  const lastFlyover = useRef(flyover)
+  useEffect(() => {
+    if (lastFlyover.current === flyover) return
+    lastFlyover.current = flyover
+    rig.current?.flyover(profile.arrival, () => onFlight(true))
+  }, [flyover, profile, onFlight])
   const lastMoon = useRef(moon)
   useEffect(() => {
     if (lastMoon.current === moon) return
@@ -98,7 +113,7 @@ export function OrbitCamera({
       new Vector3(...SUN_DIRECTION),
       UNIVERSE_ZOOM.surfaceRadius + UNIVERSE_ZOOM.minAltitude,
     )
-    rig.current?.horizon(up, orientation, () => onFlight(true))
+    rig.current?.horizon(up, orientation, () => onFlight(true), UNIVERSE_ZOOM.minAltitude)
   }, [moon, orbit, clock, onFlight])
   const lastHorizon = useRef(horizon)
   useEffect(() => {
@@ -111,11 +126,29 @@ export function OrbitCamera({
       UNIVERSE_ZOOM.minAltitude,
       CLOUD_RADIUS - 1,
     )
-    rig.current?.horizon(up, orientation, () => onFlight(true))
+    rig.current?.horizon(up, orientation, () => onFlight(true), UNIVERSE_ZOOM.minAltitude)
   }, [horizon, camera, onFlight])
 
   // Le pas est borné : pas de saut au retour d'un onglet caché.
-  useFrame((_, delta) => rig.current?.update(Math.min(delta, 0.1)))
+  const previousHeight = useRef(-1)
+  const readoutDelay = useRef(0)
+  useFrame((_, delta) => {
+    rig.current?.update(Math.min(delta, 0.1))
+    // La lecture de l’altimètre ne doit pas redessiner toute l’interface à chaque image.
+    if (smooth) {
+      readoutDelay.current -= delta
+      if (readoutDelay.current > 0) return
+      readoutDelay.current = 0.1
+    }
+    const h = camera.position.length() - profile.surfaceRadius
+    const metres = Math.round(
+      (h - (profile.giant ? CLOUD_HEIGHT : 0)) * orbit.host.radius,
+    )
+    if (metres !== previousHeight.current) {
+      previousHeight.current = metres
+      onAltitude(metres)
+    }
+  })
 
   return null
 }

@@ -7,6 +7,7 @@ import {
   Vector3,
   type PerspectiveCamera,
 } from 'three'
+import { advanceFlyover, flyoverView } from './flyover.ts'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createContinuousZoom } from './continuousZoom.ts'
 import {
@@ -50,6 +51,7 @@ export function createCameraRig(
   options: Options,
 ) {
   let flying = false
+  let local = false
   let sensitivity = 1
   let chosenFov = camera.fov
   const onChange = () => options.onChange?.()
@@ -194,6 +196,7 @@ export function createCameraRig(
     if (next === flying) return
     stopTravel()
     flying = next
+    local = false
     pressed.clear()
     velocity = [0, 0, 0]
     orbit.enabled = !flying
@@ -302,6 +305,21 @@ export function createCameraRig(
     const wanted = flightDirection(pressed) ?? [0, 0, 0]
     velocity = options.smooth ? easeVelocity(velocity, wanted, seconds) : wanted
     if (Math.hypot(...velocity) === 0) return
+    if (local) {
+      advanceFlyover(
+        camera.position,
+        flightBasis,
+        look.y,
+        velocity,
+        seconds,
+        boost,
+        options,
+      )
+      camera.quaternion.setFromEuler(look).premultiply(flightBasis)
+      fitNear()
+      onChange()
+      return
+    }
     offset.set(...velocity).applyQuaternion(camera.quaternion)
     const next = flyStep(
       camera.position.toArray(),
@@ -317,8 +335,30 @@ export function createCameraRig(
 
   return {
     setFlying,
-    horizon(up: Vector3, orientation: Quaternion, complete: () => void) {
-      travelTo(up, options.minAltitude, { orientation, complete })
+    flyover(height: number, complete: () => void) {
+      const { up, basis } = flyoverView(camera.position)
+      const pitch = -0.21
+      const orientation = basis
+        .clone()
+        .multiply(new Quaternion().setFromEuler(new Euler(pitch, 0, 0)))
+      travelTo(up, height, {
+        orientation,
+        complete: () => {
+          local = true
+          flightBasis.copy(flyoverView(camera.position).basis)
+          look.set(pitch, 0, 0)
+          camera.quaternion.setFromEuler(look).premultiply(flightBasis)
+          complete()
+        },
+      })
+    },
+    horizon(
+      up: Vector3,
+      orientation: Quaternion,
+      complete: () => void,
+      height = options.minAltitude,
+    ) {
+      travelTo(up, height, { orientation, complete })
     },
     setPreferences(preferences: CameraPreferences) {
       sensitivity = preferences.sensitivity

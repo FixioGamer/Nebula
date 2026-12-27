@@ -27,6 +27,8 @@ interface Props {
   readonly approach: number
   readonly orbit: import('../simulation/index.ts').SatelliteOrbit
   readonly clock: import('../simulation/index.ts').ClockState
+  readonly flyover: number
+  readonly onAltitude: (height: number) => void
   readonly moon: number
   readonly horizon: number
   readonly onFlight: (value: boolean) => void
@@ -48,6 +50,8 @@ function SceneContent({
   recenter,
   flying,
   approach,
+  flyover,
+  onAltitude,
   moon,
   orbit,
   clock,
@@ -112,6 +116,8 @@ function SceneContent({
             flying={flying}
             approach={approach}
             horizon={horizon}
+            flyover={flyover}
+            onAltitude={onAltitude}
             moon={moon}
             orbit={orbit}
             clock={clock}
