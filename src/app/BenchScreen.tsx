@@ -280,6 +280,12 @@ function Bench3D({
               // Choisir de nouveau la même vue y ramène.
               bench.current?.setView(next)
             }}
+            onGrade={(tone) => {
+              setToneMapping(tone)
+              setAutomatic(false)
+              setCompensation(0)
+              setAdaptive(false)
+            }}
             onCapture={capture}
             captureFailed={captureFailed}
           />

@@ -1,5 +1,7 @@
 # Notre Univers
 
+[Voyage dans le temps et réalisme](VOYAGE_TEMPS.md) — 180 sous-étapes complémentaires. Frise narrative et comparaison A/B/C disponibles.
+
 L'accueil donne accès à l'atlas par `#/notre-univers`. La création de mondes par graine et les sauvegardes restent accessibles séparément.
 
 ![Les orbites internes au 1er janvier 1250](orbite/atlas-1250.png)

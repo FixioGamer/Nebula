@@ -1,3 +1,4 @@
+import { History } from '../ui/History.tsx'
 import { SolarAtlas } from '../ui/SolarAtlas.tsx'
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import { APP_CONFIG, DEFAULT_SETTINGS } from '../config/index.ts'
@@ -55,6 +56,7 @@ function App() {
     <>
       {/* On attend les réglages pour ne pas créer la galaxie deux fois. */}
       {settings.ready &&
+        route.screen !== 'history' &&
         route.screen !== 'solar' &&
         route.screen !== 'universe' &&
         route.screen !== 'bench' && (
@@ -103,6 +105,7 @@ function App() {
           onBack={() => navigate({ screen: 'library' })}
         />
       )}
+      {route.screen === 'history' && <History />}
       {route.screen === 'solar' && (
         <SolarAtlas onBack={() => navigate({ screen: 'start' })} />
       )}

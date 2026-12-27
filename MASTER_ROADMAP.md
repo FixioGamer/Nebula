@@ -1,5 +1,7 @@
 # NEBULA — Feuille de route : 440 étapes, 44 phases
 
+[Voyage dans le temps et réalisme](docs/VOYAGE_TEMPS.md) — 180 sous-étapes complémentaires. Frise narrative et comparaison A/B/C disponibles.
+
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
 État mesuré sur le code : 49 terminées, 13 partielles, 378 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).

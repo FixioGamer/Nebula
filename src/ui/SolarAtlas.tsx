@@ -75,7 +75,7 @@ export function SolarAtlas({ onBack }: { onBack: () => void }) {
           ← Accueil
         </button>
         <h1>Notre Univers</h1>
-        <span>01 / Système solaire</span>
+        <a href="#/temps">Voyage dans le temps</a>
       </header>
       <div className="atlas-view">
         <div

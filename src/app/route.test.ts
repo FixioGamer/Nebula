@@ -6,6 +6,7 @@ describe('adresses des écrans', () => {
     const routes: Route[] = [
       { screen: 'start' },
       { screen: 'solar' },
+      { screen: 'history' },
       { screen: 'create' },
       { screen: 'library' },
       { screen: 'bench' },

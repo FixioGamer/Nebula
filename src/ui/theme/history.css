@@ -1,0 +1,60 @@
+.history {
+  background: radial-gradient(ellipse at 75% 15%, #18304c, transparent 58%), #050914;
+  justify-content: space-evenly;
+}
+.history h1 {
+  font-size: clamp(1rem, 3vw, 2rem);
+}
+.epoch,
+.epoch-controls {
+  width: min(50rem, 100%);
+  align-self: center;
+}
+.epoch h2 {
+  font-size: clamp(1.45rem, 5vw, 3rem);
+  margin: 0.4rem 0 1.2rem;
+}
+.epoch-card {
+  border-left: 2px solid #68e2df;
+  background: #09172acc;
+  padding: 1.2rem;
+  min-height: 9rem;
+}
+.epoch h3 {
+  margin: 0.4rem 0;
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+.history p {
+  max-width: 65ch;
+  color: #c5d6e8;
+}
+.history input[type='range'] {
+  width: 100%;
+  padding: 0;
+  accent-color: #77e4df;
+  margin: 1.2rem 0 0.4rem;
+}
+.epoch-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.2rem;
+}
+.epoch-controls .atlas-time,
+.epoch-controls form {
+  margin: 1rem 0;
+}
+.epoch-controls p {
+  font-size: 0.88rem;
+}
+.history input[type='number'] {
+  width: 10rem;
+}
+@media (max-width: 500px) {
+  .history button.secondary {
+    padding: 0.45rem;
+  }
+  .history select {
+    max-width: 100%;
+  }
+}

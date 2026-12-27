@@ -605,3 +605,11 @@ main.photo-hud {
   opacity: 1;
   color: var(--color-sulfur);
 }
+.grades {
+  border: 1px solid #455573;
+  margin: 1rem 0;
+}
+.grades button.secondary {
+  width: 27%;
+  margin: 0.3rem;
+}
