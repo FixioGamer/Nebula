@@ -1,3 +1,4 @@
+import { SolarAtlas } from '../ui/SolarAtlas.tsx'
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import { APP_CONFIG, DEFAULT_SETTINGS } from '../config/index.ts'
 import { BenchScreen } from './BenchScreen.tsx'
@@ -53,9 +54,12 @@ function App() {
   return (
     <>
       {/* On attend les réglages pour ne pas créer la galaxie deux fois. */}
-      {settings.ready && route.screen !== 'universe' && route.screen !== 'bench' && (
-        <IntroBackground onUpdate={update} onUnavailable={onUnavailable} />
-      )}
+      {settings.ready &&
+        route.screen !== 'solar' &&
+        route.screen !== 'universe' &&
+        route.screen !== 'bench' && (
+          <IntroBackground onUpdate={update} onUnavailable={onUnavailable} />
+        )}
       {helpOpen && <CommandsWindow onClose={() => setHelpHash(null)} />}
       {settingsOpen && (
         <SettingsWindow
@@ -99,15 +103,25 @@ function App() {
           onBack={() => navigate({ screen: 'library' })}
         />
       )}
+      {route.screen === 'solar' && (
+        <SolarAtlas onBack={() => navigate({ screen: 'start' })} />
+      )}
       {route.screen === 'start' && (
         <main className="start">
           <h1 className="wordmark">
             <Logo />
             {APP_CONFIG.name}
           </h1>
-          <p>Générateur d’univers et exploration planétaire.</p>
+          <p>Explorer le Système solaire ou créer un univers.</p>
           <div className="actions">
-            <button type="button" onClick={() => navigate({ screen: 'create' })}>
+            <button type="button" onClick={() => navigate({ screen: 'solar' })}>
+              Notre Univers
+            </button>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => navigate({ screen: 'create' })}
+            >
               Créer un univers
             </button>
             <button

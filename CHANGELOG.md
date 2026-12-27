@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 2026-12-27 — Notre Univers
+
+- Atlas des huit planètes, calcul orbital approché du JPL, zoom et lecture dans les deux sens de l’an 1 à 2999. Voir [les limites et la suite](docs/NOTRE_UNIVERS.md).
+
 ## 0.0.0 — 2026-12-23
 
 - Étape 01 : analyse de l'environnement.

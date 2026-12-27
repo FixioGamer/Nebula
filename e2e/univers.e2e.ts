@@ -527,3 +527,22 @@ test('une manette standard sélectionne un monde puis le désélectionne', async
   })()`)
   await expect(panel).toBeHidden()
 })
+
+test('Notre Univers permet de remonter le temps et de changer de planète', async ({
+  page,
+}) => {
+  await page.goto('/#/notre-univers')
+  const date = page.getByLabel('Date UTC')
+  await page.getByRole('button', { name: 'An 1250' }).click()
+  await expect(date).toHaveValue('1250-01-01')
+  await page.getByRole('button', { name: 'Saturne' }).click()
+  await expect(page.getByRole('heading', { name: 'Saturne' })).toBeVisible()
+  await page.getByRole('button', { name: 'Reculer' }).click()
+  await expect(date).toHaveValue(/^1249-/)
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await date.fill('2000-01-01')
+  await page.getByRole('button', { name: 'Avancer' }).click()
+  await expect(date).not.toHaveValue('2000-01-01')
+  await page.getByRole('button', { name: 'Accueil' }).click()
+  await expect(page.getByRole('button', { name: 'Créer un univers' })).toBeVisible()
+})

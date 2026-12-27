@@ -1,0 +1,140 @@
+.atlas {
+  padding: 1.2rem clamp(1rem, 4vw, 5rem);
+  background: radial-gradient(ellipse at 42% 42%, #0b1c31, #050914 66%);
+  align-items: stretch;
+  gap: 1rem;
+}
+.atlas header,
+.atlas footer,
+.atlas-time,
+.atlas-date,
+.atlas-date label,
+.atlas-zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.atlas header,
+.atlas footer {
+  justify-content: space-between;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid #263852;
+}
+.atlas header span,
+.atlas small {
+  letter-spacing: 0.13em;
+  color: #82e0d8;
+  font-size: 0.8rem;
+}
+.atlas-view {
+  display: grid;
+  grid-template-columns: 1fr minmax(18rem, 22rem);
+  align-items: center;
+  gap: 2rem;
+}
+.orbit-chart {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.orbit-chart svg {
+  display: block;
+  width: 100%;
+  height: clamp(490px, calc(100dvh - 200px), 1100px);
+}
+.atlas-zoom {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.atlas aside {
+  padding: 1rem;
+  font-size: 0.93rem;
+  background: #0b1528e8;
+  border: 1px solid #253b57;
+  border-radius: 12px;
+}
+.atlas h2 {
+  font: 1.7rem var(--font-display);
+  margin: 0.55rem 0 1.25rem;
+}
+.atlas-grid,
+.atlas dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+.atlas dl {
+  grid-template-columns: auto auto;
+  margin-block: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94rem;
+}
+.atlas dd {
+  margin: 0;
+  text-align: right;
+}
+.atlas dt,
+.atlas aside p {
+  color: #b6c4df;
+}
+.atlas aside p {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+.atlas a {
+  color: var(--color-oxygen);
+}
+.atlas footer {
+  border-top: 1px solid #263852;
+  border-bottom: 0;
+}
+.atlas input,
+.atlas select,
+.atlas button.secondary {
+  width: auto;
+  padding: 0.52rem 0.8rem;
+  border: 1px solid #2b405e;
+  background: #0d192d;
+  color: #e3edff;
+  border-radius: 6px;
+  font: inherit;
+}
+.atlas button.secondary:hover,
+.atlas button[aria-pressed='true'] {
+  border-color: #57dcd1;
+  color: #92fff1;
+  background: #12313c;
+}
+.atlas button:disabled {
+  opacity: 0.45;
+}
+@media (max-width: 800px) {
+  .atlas-view {
+    display: contents;
+  }
+  .orbit-chart svg {
+    height: auto;
+    max-height: 55dvh;
+  }
+  .atlas-zoom {
+    position: static;
+  }
+  .atlas header span {
+    display: none;
+  }
+  .atlas aside {
+    padding: 1rem;
+    order: 1;
+  }
+  .atlas h1 {
+    font-size: 1.08rem;
+  }
+  .atlas footer {
+    order: 0;
+  }
+  .atlas {
+    font-size: 0.93rem;
+  }
+}

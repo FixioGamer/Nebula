@@ -2,7 +2,9 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 49 terminées, 9 partielles, 382 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
+État mesuré sur le code : 49 terminées, 13 partielles, 378 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
+
+[Notre Univers](docs/NOTRE_UNIVERS.md) ouvre un atlas du Système solaire avec lecture temporelle réversible. Les étapes 160, 161, 162 et 170 sont amorcées dans cet atlas. Leur intégration à la scène 3D reste à faire.
 
 ## Phase 01 — Architecture et consolidation
 
@@ -235,33 +237,33 @@ La 052 distingue [les adresses des mondes](docs/orbite/README.md) et leurs coord
 
 ## Phase 16 — Systèmes stellaires
 
-| Étape | Titre                     | État    |
-| ----- | ------------------------- | ------- |
-| 151   | Étoile et cortège         | à faire |
-| 152   | Binaires                  | à faire |
-| 153   | Systèmes multiples        | à faire |
-| 154   | Architecture des planètes | à faire |
-| 155   | Zone habitable            | à faire |
-| 156   | Lunes                     | à faire |
-| 157   | Anneaux                   | à faire |
-| 158   | Astéroïdes                | à faire |
-| 159   | Comètes                   | à faire |
-| 160   | Vue du système            | à faire |
+| Étape | Titre                     | État      |
+| ----- | ------------------------- | --------- |
+| 151   | Étoile et cortège         | à faire   |
+| 152   | Binaires                  | à faire   |
+| 153   | Systèmes multiples        | à faire   |
+| 154   | Architecture des planètes | à faire   |
+| 155   | Zone habitable            | à faire   |
+| 156   | Lunes                     | à faire   |
+| 157   | Anneaux                   | à faire   |
+| 158   | Astéroïdes                | à faire   |
+| 159   | Comètes                   | à faire   |
+| 160   | Vue du système            | partielle |
 
 ## Phase 17 — Mécanique orbitale
 
-| Étape | Titre                       | État    |
-| ----- | --------------------------- | ------- |
-| 161   | Orbites de Kepler           | à faire |
-| 162   | Excentricité et inclinaison | à faire |
-| 163   | Périodes                    | à faire |
-| 164   | Rotation                    | à faire |
-| 165   | Jours et saisons            | à faire |
-| 166   | Éclipses                    | à faire |
-| 167   | Marées                      | à faire |
-| 168   | Résonances                  | à faire |
-| 169   | Stabilité                   | à faire |
-| 170   | Trajectoires affichées      | à faire |
+| Étape | Titre                       | État      |
+| ----- | --------------------------- | --------- |
+| 161   | Orbites de Kepler           | partielle |
+| 162   | Excentricité et inclinaison | partielle |
+| 163   | Périodes                    | à faire   |
+| 164   | Rotation                    | à faire   |
+| 165   | Jours et saisons            | à faire   |
+| 166   | Éclipses                    | à faire   |
+| 167   | Marées                      | à faire   |
+| 168   | Résonances                  | à faire   |
+| 169   | Stabilité                   | à faire   |
+| 170   | Trajectoires affichées      | partielle |
 
 ## Phase 18 — Formation des planètes
 
