@@ -8,7 +8,7 @@ const SECTIONS = [
     commands: [
       ['Tourner', 'glisser, ou les flèches'],
       ['Zoomer', 'molette, pincement, ou + et −'],
-      ['S’approcher d’un lieu', 'double-clic'],
+      ['S’approcher d’un lieu', 'double-clic, à répéter pour descendre'],
     ],
   },
   {

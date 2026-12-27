@@ -21,7 +21,7 @@ import { orbitFromKey, zoomFromKey } from './orbit.ts'
 import type { Selectable } from './pick.ts'
 import { createSelection } from './selection.ts'
 import { hitSphere, planTravel } from './travel.ts'
-import type { ZoomRange } from './zoom.ts'
+import { approachHeight, type ZoomRange } from './zoom.ts'
 import type { CameraPreferences } from '../../config/index.ts'
 
 /** Part de l'élan d'orbite absorbée par seconde. */
@@ -29,8 +29,6 @@ const ORBIT_BRAKE = 5
 /** Radians par point de souris, en vol. */
 const LOOK = 0.0035
 const PITCH_LIMIT = Math.PI / 2 - 0.02
-/** Hauteur d'arrivée d'un voyage, en rayons de l'objet. */
-const ARRIVAL = 0.4
 
 interface Options extends ZoomRange {
   readonly smooth: boolean
@@ -179,7 +177,7 @@ export function createCameraRig(
     )
     if (!hit) return
     // De près, chaque double-clic divise encore la hauteur.
-    const height = Math.min(altitude() / 2, ARRIVAL * options.surfaceRadius)
+    const height = approachHeight(altitude(), options)
     travelTo(new Vector3(...hit), height)
   }
 
@@ -330,7 +328,7 @@ export function createCameraRig(
     },
     /** Voyage vers ce qui se trouve sous la caméra, à la hauteur d'observation. */
     approach() {
-      travelTo(camera.position.clone(), ARRIVAL * options.surfaceRadius)
+      travelTo(camera.position.clone(), approachHeight(altitude(), options))
     },
     select: selection.select,
     /** Pose la caméra à un endroit donné, en orbite, tournée vers l'objet. */

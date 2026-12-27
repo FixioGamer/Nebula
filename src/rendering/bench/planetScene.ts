@@ -8,7 +8,6 @@ import {
   LinearMipmapLinearFilter,
   Mesh,
   MeshBasicMaterial,
-  MeshStandardMaterial,
   ObjectSpaceNormalMap,
   PerspectiveCamera,
   Points,
@@ -20,7 +19,8 @@ import {
   Vector3,
   type Material,
 } from 'three'
-import { MeshPhysicalNodeMaterial } from 'three/webgpu'
+import { localClouds, localSurface } from '../shaders/localDetail.ts'
+import { MeshStandardNodeMaterial, MeshPhysicalNodeMaterial } from 'three/webgpu'
 import { LIGHT } from '../../config/index.ts'
 import { createNoise } from '../../simulation/index.ts'
 import { createPlanetShadows } from '../shaders/planetShadows.ts'
@@ -82,6 +82,7 @@ export function createPlanetScene(
   atmosphere: Material,
   skySeed = 'ciel',
   count = 2500,
+  detail?: { seed: string; levels: number },
 ) {
   const scene = new Scene()
   // Fond opaque : sur un fond transparent, le halo disparaît avec le moteur récent.
@@ -118,18 +119,30 @@ export function createPlanetScene(
     specularColorMap: textures.specularColorMap,
     metalness: 0,
   })
+  if (detail)
+    Object.assign(
+      ground,
+      localSurface(detail.seed, maps.coverage.family, detail.levels, textures),
+    )
   ground.outputNode = shadows.outputNode
   const segments = maps.width >= 4096 ? 768 : maps.width >= 2048 ? 512 : 256
   const surface = new Mesh(new SphereGeometry(1, segments, segments / 2), ground)
   const clouds = new Mesh(
     new SphereGeometry(CLOUD_RADIUS, segments, segments / 2),
-    new MeshStandardMaterial({
+    new MeshStandardNodeMaterial({
       map: textures.clouds,
       transparent: true,
       depthWrite: false,
       roughness: 1,
     }),
   )
+  if (detail)
+    clouds.material.colorNode = localClouds(
+      detail.seed,
+      maps.coverage.family,
+      detail.levels,
+      textures.clouds,
+    )
   clouds.renderOrder = 1
   const sky = new Mesh(new SphereGeometry(ATMOSPHERE.radius * 1.002, 128, 64), atmosphere)
   sky.renderOrder = 2

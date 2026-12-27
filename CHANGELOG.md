@@ -74,3 +74,4 @@
 ## 2026-12-27
 
 - [Étape 048, première partie](docs/orbite/048.md) — Voyage vers le crépuscule et passage en vol libre. Orientation du ciel, diamètre apparent et flux de référence. Carte Ultra progressive dans l’univers, résolution active dans le HUD et éclat lumineux pour les préréglages concernés.
+- [Étape 048.4](docs/orbite/048.md#survol-rapproché) — Approches successives, rotation de présentation ralentie en survol et détails locaux progressifs des matières et des nuages. Comparaison avant et après sur un désert.

@@ -1,3 +1,4 @@
+import { previewRate } from '../camera/zoom.ts'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { createPlanetScene } from '../bench/planetScene.ts'
@@ -31,6 +32,7 @@ function OrbitalView({
       createAtmosphereMaterial(settings.atmosphereSteps),
       seed + '/ciel',
       settings.universeStars,
+      { seed, levels: settings.detailLevels },
     )
     body.setShadows(settings.shadows)
     return body
@@ -60,7 +62,7 @@ function OrbitalView({
       current.current = planet
     }
     if (moving) {
-      const seconds = Math.min(delta, 0.1)
+      const seconds = Math.min(delta, 0.1) * previewRate(camera.position.length() - 1)
       elapsed.current += seconds
       planet.rotate(seconds)
     }
