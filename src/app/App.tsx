@@ -1,3 +1,4 @@
+import { AlpineScreen } from './AlpineScreen.tsx'
 import { SurfaceScreen } from './SurfaceScreen.tsx'
 import { History } from '../ui/History.tsx'
 import { SolarAtlas } from '../ui/SolarAtlas.tsx'
@@ -58,6 +59,7 @@ function App() {
       {/* On attend les réglages pour ne pas créer la galaxie deux fois. */}
       {settings.ready &&
         route.screen !== 'history' &&
+        route.screen !== 'alpine' &&
         route.screen !== 'surface' &&
         route.screen !== 'solar' &&
         route.screen !== 'universe' &&
@@ -108,6 +110,7 @@ function App() {
         />
       )}
       {route.screen === 'history' && <History />}
+      {route.screen === 'alpine' && <AlpineScreen />}
       {route.screen === 'surface' && <SurfaceScreen />}
       {route.screen === 'solar' && (
         <SolarAtlas onBack={() => navigate({ screen: 'start' })} />

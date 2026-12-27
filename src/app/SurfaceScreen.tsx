@@ -81,6 +81,7 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
       {!hide && (
         <header>
           <a href="#/">← Accueil</a>
+          <a href="#/mont-blanc">Mont Blanc</a>
           <h1>
             Aster <small> / Site fictif</small>
           </h1>

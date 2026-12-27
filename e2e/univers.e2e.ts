@@ -616,3 +616,30 @@ test('Surface indisponible puis relance sans anticrénelage', async ({ page }) =
   )
   await expect(page.getByRole('alert')).toHaveCount(0)
 })
+
+test('Mont Blanc, trois points de vue et qualité réglable', async ({ page }) => {
+  test.setTimeout(240000)
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.text().includes('Shader Error')) errors.push(message.text())
+  })
+  await page.setViewportSize({ width: 720, height: 480 })
+  await page.goto('/#/mont-blanc')
+  const quality = page.getByRole('slider')
+  await expect(quality).toBeVisible({ timeout: 90000 })
+  await expect(quality).toHaveValue('10')
+  await quality.press('Home')
+  await expect(quality).toHaveValue('0')
+  await expect(page.locator('canvas')).toHaveAttribute('width', '468')
+  await quality.press('End')
+  await expect(page.locator('canvas')).toHaveAttribute('width', '1440')
+  for (const name of ['Vue est', 'Panorama', 'Face nord']) {
+    const btn = page.getByRole('button', { name })
+    await btn.click()
+    await expect(btn).toHaveAttribute('aria-pressed', 'true')
+  }
+  await page.getByText('Masquer').click()
+  await page.keyboard.press('Escape')
+  await expect(quality).toBeVisible()
+  expect(errors).toEqual([])
+})

@@ -7,6 +7,7 @@ describe('adresses des écrans', () => {
       { screen: 'start' },
       { screen: 'solar' },
       { screen: 'surface' },
+      { screen: 'alpine' },
       { screen: 'history' },
       { screen: 'create' },
       { screen: 'library' },

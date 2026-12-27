@@ -187,7 +187,7 @@ export function createSite(
   sun.shadow.bias = -0.00006
   sun.shadow.normalBias = 0.009
   scene.add(sun, new T.HemisphereLight(0xc0d3f0, 0xd89574, 0.82))
-  scene.fog = new T.FogExp2(0xd7b59c, 0.0062)
+  scene.fog = new T.FogExp2(0xd7b59c, 0.00365)
   const sky = new T.Mesh(
     new T.SphereGeometry(900, 48, 32),
     new T.ShaderMaterial({
@@ -209,6 +209,14 @@ export function createSite(
   )
   scene.add(sky)
   const noise = grain()
+  const ready = { value: 0 }
+  const cliff = new T.TextureLoader().load('/terrain/rock.webp', () => {
+    if (abort.signal.aborted) return
+    ready.value = 1
+    request()
+  })
+  cliff.wrapS = cliff.wrapT = T.RepeatWrapping
+  cliff.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
   const grains = sediment()
   const level = { value: 2 }
   const sand = new T.MeshStandardMaterial({ color: 0xb4896d, roughness: 0.96 })
@@ -218,6 +226,8 @@ export function createSite(
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.contact = { value: contact }
       shader.uniforms.sedimentMap = { value: grains }
+      shader.uniforms.cliff = { value: cliff }
+      shader.uniforms.hasRock = ready
       shader.uniforms.dust = { value: noise }
       shader.uniforms.grade = level
       shader.vertexShader =
@@ -234,6 +244,8 @@ export function createSite(
         )
       shader.fragmentShader =
         `varying vec3 place;
+ uniform sampler2D cliff;
+ uniform float hasRock;
  uniform sampler2D dust;
  uniform sampler2D sedimentMap;
  uniform sampler2D contact;
@@ -259,6 +271,18 @@ export function createSite(
  diffuseColor.rgb*=1.-min(.82,strength)*(1.-smoothstep(14.,16.,max(abs(place.x),abs(place.z))));
  #endif
  if(grade>.5){
+ vec3 wn=normalize(transpose(mat3(viewMatrix))*normal);
+ vec3 blend=pow(abs(wn),vec3(4.));
+ blend/=dot(blend,vec3(1.));
+ #ifdef LITHIC
+ float amount=hasRock;
+ vec3 uvw=place/2.7;
+ #else
+ float amount=hasRock*smoothstep(14.,42.,dist);
+ vec3 uvw=place/23.;
+ #endif
+ vec3 mineral=texture2D(cliff,uvw.zy).rgb*blend.x+texture2D(cliff,uvw.xz).rgb*blend.y+texture2D(cliff,uvw.xy).rgb*blend.z;
+ diffuseColor.rgb*=mix(vec3(1.),clamp(mineral*mineral*4.8,vec3(.17),vec3(2.15)),amount);
  float fine=grit(turn*p*55.)+.65*grit(p*160.);
  float sandRipple=sin(p.x*46.+p.y*21.+5.*grit(p*.8)+spots*4.);
  #ifdef LITHIC
@@ -289,6 +313,7 @@ export function createSite(
  h+=.00016*micro;
  diffuseColor.rgb*=1.+.44*grit(p*1450.+fine);
  }
+ h+=amount*(mineral.g-.45)*min(.045,.0025*dist);
  vec3 vx=dFdx(-vViewPosition),vy=dFdy(-vViewPosition);
  vec3 r1=cross(vy,normal),r2=cross(normal,vx);
  float det=dot(vx,r1);
@@ -457,6 +482,7 @@ export function createSite(
       sand.dispose()
       rock.dispose()
       grains.dispose()
+      cliff.dispose()
       noise.dispose()
       contact.dispose()
       sun.shadow.dispose()

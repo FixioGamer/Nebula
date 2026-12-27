@@ -1,0 +1,26 @@
+NEBULA — Massif du Mont-Blanc
+
+Relief — Mapzen Terrain Tiles, Tilezen / AWS Open Data.
+Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers.
+SRTM data courtesy of the U.S. Geological Survey.
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+https://registry.opendata.aws/terrain-tiles/
+
+Données modifiées pour NEBULA. Les 16 tuiles Terrarium de niveau 12,
+x de 2124 à 2127 et y de 1457 à 1460, ont été assemblées du nord au sud.
+https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/{x}/{y}.png
+Altitude en mètres = rouge × 256 + vert + bleu / 256 − 32768.
+Extrait de 768 × 768 à partir du pixel (128,224), arrondi au mètre,
+différences horizontales signées 16 bits little-endian compressées en gzip.
+Approximation plane à 26,6 m par échantillon. Ce pas ne garantit pas la
+précision des mesures. Ne pas utiliser pour la navigation.
+
+Matière — Rock Face 03, Poly Haven, CC0.
+Photographie de Dario Barresi, traitement de Rico Cilliers.
+https://polyhaven.com/a/rock_face_03
+https://polyhaven.com/license
+Les fichiers diffus et de déplacement JPEG 2K ont été convertis en WebP.
+La carte de déplacement a été redimensionnée à 1024 × 1024.
+Des irrégularités synthétiques sont ajoutées aux pentes raides pour le rendu.
+Cette roche ne provient pas nécessairement du Mont-Blanc.
+Les textures, le soleil, la neige et la brume sont des interprétations.

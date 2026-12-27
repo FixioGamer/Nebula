@@ -2,6 +2,16 @@
 
 Ces 180 sous-étapes précisent l’ordre de réalisation de la vision temporelle et visuelle. Elles complètent les 440 étapes techniques. Une case signale une fonctionnalité livrée dans ce parcours. Les systèmes existants serviront de base aux autres étapes.
 
+## Observer le Mont-Blanc
+
+Depuis **Explorer le sol → Mont Blanc** ou `#/mont-blanc`, choisir Face nord, Vue est ou Panorama. Glisser pour regarder, zoomer à la molette, puis cliquer de nouveau sur le point de vue pour rétablir son cadrage. Échap réaffiche les commandes.
+
+Le curseur de 0 à 10 ajuste la résolution interne et le relief apparent de la matière. À 10 sur une fenêtre de 1 920 × 1 080, le moteur demande une image de 3 840 × 2 160 avant réduction. Le suréchantillonnage est plafonné à environ 8,3 millions de pixels. La résolution du modèle de terrain reste constante.
+
+![Trois captures du moteur](orbite/mont-blanc.jpg)
+
+La grille de 768 × 768 points couvre environ 20,4 km de côté. La géométrie part des altitudes Mapzen, avec des irrégularités procédurales sur les versants raides. L’ensoleillement est fixe, la neige dépend de la pente et de l’altitude. La matière Rock Face 03 de Poly Haven est projetée selon trois axes. Ces [sources et transformations](../public/terrain/sources.txt) sont disponibles localement. Les points de vue sont aériens et les bords de la zone s’estompent dans le ciel. Cette étude ne représente ni les conditions du jour ni une piste de ski praticable.
+
 ## Comparer les détails au sol
 
 Depuis l’accueil, **Explorer le sol** ouvre Aster, un site rocheux fictif généré à partir d’une graine fixe. Choisir **Debout** (1,62 m) ou **Au ras du sol** (22 cm). Chaque bouton replace la caméra au point de départ. Le changement de qualité conserve le cadrage et la lumière.

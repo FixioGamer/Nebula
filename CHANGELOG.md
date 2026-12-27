@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 2026-12-27 — Massif du Mont-Blanc
+
+- [Trois vues alpines](docs/VOYAGE_TEMPS.md) avec données de terrain, texture de roche et réglage de 0 à 10. Sur Aster, réduction de la brume et ajout de la texture aux parois.
+
 ## 2026-12-27 — Aster, seconde passe
 
 - Relief plus dense, pierres intermédiaires de quatre formes, fissures et grains de sable en Ultra. Diagnostic de démarrage, aperçu fixe et reprise sans anticrénelage.
