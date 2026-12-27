@@ -68,3 +68,29 @@ main.surface {
   opacity: 0.5;
   align-self: flex-end;
 }
+.surface-error {
+  position: relative;
+  align-self: center;
+  margin: auto;
+  max-width: min(100%, 42rem);
+  max-height: 72dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: #102333;
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+.surface-error h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+.surface-error button {
+  margin: 1rem 0.5rem 1rem 0;
+  background: #9ce7de;
+  color: #102125;
+}
+.surface-error img {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+}

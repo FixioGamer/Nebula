@@ -592,3 +592,27 @@ test('Surface rocheuse et niveaux de détail', async ({ page }) => {
   await expect(button('Explorer le sol')).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('Surface indisponible puis relance sans anticrénelage', async ({ page }) => {
+  test.setTimeout(180000)
+  await page.addInitScript(`{
+ const get=HTMLCanvasElement.prototype.getContext
+ HTMLCanvasElement.prototype.getContext=function(type, options){
+ if(type==='webgl2' && (options?.antialias || !document.body?.dataset.retry))return null
+ return get.apply(this,arguments)
+ }
+ }`)
+  await page.goto('/#/surface')
+  await expect(page.getByRole('alert')).toContainText('Le navigateur refuse WebGL 2')
+  await expect(
+    page.getByRole('img', { name: 'Aster debout et au ras du sol' }),
+  ).toBeVisible()
+  await page.evaluate("document.body.dataset.retry = '1'")
+  await page.getByText('Réessayer en mode léger').click()
+  await expect(page.getByRole('button', { name: 'Standard' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+    { timeout: 60000 },
+  )
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})

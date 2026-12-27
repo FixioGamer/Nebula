@@ -1,36 +1,80 @@
 import { useEffect, useRef, useState } from 'react'
 import type { createSite } from '../rendering/surface/site.ts'
+import preview from '../../docs/orbite/aster.jpg'
+import { logging } from './logging.ts'
 import '../ui/theme/surface.css'
 
+const log = logging.logger('surface')
+
 export function SurfaceScreen() {
+  const [attempt, retry] = useState(0)
+  return (
+    <SurfaceAttempt
+      key={attempt}
+      light={attempt > 0}
+      onRetry={() => retry((a) => a + 1)}
+    />
+  )
+}
+
+function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const site = useRef<ReturnType<typeof createSite> | null>(null)
+  const [failure, setFailure] = useState('')
   const [status, setStatus] = useState('loading')
-  const [quality, setQuality] = useState(2)
+  const [quality, setQuality] = useState(light ? 0 : 2)
   const [hide, setHide] = useState(false)
   useEffect(() => {
     let alive = true
+    const element = canvas.current
+    if (!element) return
+    let stage = 'Chargement du moteur'
+    function fail(error: unknown) {
+      if (!alive) return
+      alive = false
+      const detail = error instanceof Error ? error.message : String(error)
+      log.error(stage, error)
+      setFailure(stage + ' — ' + detail)
+      setHide(false)
+      setStatus('error')
+      site.current?.dispose()
+      site.current = null
+    }
+    const lost = () => {
+      stage = 'Connexion à la carte graphique perdue'
+      fail(new Error('Relance la scène en mode léger.'))
+    }
+    element.addEventListener('webglcontextlost', lost)
     void import('../rendering/surface/site.ts')
       .then(({ createSite }) => {
-        if (!alive || !canvas.current) return
-        site.current = createSite(canvas.current)
-        site.current.quality(2)
+        if (!alive) return
+        stage = 'Création du contexte WebGL 2'
+        const gl =
+          (!light && element.getContext('webgl2', { antialias: true, alpha: true })) ||
+          element.getContext('webgl2', { antialias: false, alpha: true })
+        if (!gl)
+          throw new Error(
+            'Le navigateur refuse WebGL 2. Vérifie son accélération graphique puis relance-le.',
+          )
+        stage = 'Construction du terrain'
+        site.current = createSite(element, gl, fail)
+        stage = 'Affichage du terrain'
+        site.current.quality(light ? 0 : 2)
         setStatus('ready')
       })
-      .catch(() => {
-        if (alive) setStatus('error')
-      })
+      .catch(fail)
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setHide(false)
     }
     window.addEventListener('keydown', key)
     return () => {
       alive = false
+      element.removeEventListener('webglcontextlost', lost)
       site.current?.dispose()
       site.current = null
       window.removeEventListener('keydown', key)
     }
-  }, [])
+  }, [light])
   return (
     <main className="surface">
       <canvas ref={canvas} aria-label="Paysage rocheux en trois dimensions" />
@@ -42,12 +86,17 @@ export function SurfaceScreen() {
           </h1>
         </header>
       )}
-      {status !== 'ready' ? (
-        <p role="status">
-          {status === 'loading'
-            ? 'Préparation du relief…'
-            : 'Rendu indisponible. Vérifie WebGL 2 puis recharge la page.'}
-        </p>
+      {status === 'error' ? (
+        <section className="surface-error" role="alert">
+          <h2>La scène 3D n’a pas démarré ou a été interrompue.</h2>
+          <p>{failure}</p>
+          <button onClick={onRetry}>Réessayer en mode léger</button>
+          <button onClick={() => window.location.reload()}>Recharger la page</button>
+          <p>Aperçu fixe du site en Ultra</p>
+          <img src={preview} alt="Aster debout et au ras du sol" />
+        </section>
+      ) : status === 'loading' ? (
+        <p role="status">Préparation du relief…</p>
       ) : hide ? (
         <button className="reveal" onClick={() => setHide(false)}>
           Afficher

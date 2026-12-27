@@ -1,14 +1,15 @@
+import { sediment } from './sediment.ts'
 import * as T from 'three'
 import { createRandom, createNoise } from '../../simulation/index.ts'
 import { elevation, march } from './terrain.ts'
 
 function land() {
-  const count = 384
+  const count = 512
   const geo = new T.PlaneGeometry(1, 1, count, count)
   const attr = geo.getAttribute('position')
   function coord(i: number) {
     const u = (i / count - 0.5) * 2
-    return 20 * u + 450 * u ** 9
+    return 20 * u + 200 * u ** 6 * Math.sign(u) + 250 * u ** 13
   }
   for (let i = 0; i < attr.count; i++) {
     const x = coord(i % (count + 1)),
@@ -66,15 +67,25 @@ function stoneField(
   detail: number,
   material: T.Material,
   floor: (x: number, z: number) => number,
+  variant = 0,
 ) {
-  const rand = createRandom('Aster / ' + start)
-  const shape = createNoise('éboulis')
+  const rand = createRandom('Aster / ' + start + (variant ? ' / ' + variant : ''))
+  const shape = createNoise('éboulis' + variant)
   const geo = new T.IcosahedronGeometry(1, detail)
   const pos = geo.getAttribute('position')
   for (let i = 0; i < pos.count; i++) {
     const v = new T.Vector3().fromBufferAttribute(pos, i)
-    v.multiplyScalar(1 + 0.37 * shape(v.x * 1.7, v.y * 1.7, v.z * 1.7))
-    pos.setXYZ(i, v.x, Math.min(0.65, v.y + 0.12 * v.x), v.z)
+    v.multiplyScalar(
+      1 +
+        0.39 * shape(v.x * 1.7, v.y * 1.7, v.z * 1.7) +
+        0.095 * shape(v.x * 5, v.y * 6, v.z * 5),
+    )
+    pos.setXYZ(
+      i,
+      v.x,
+      Math.min(0.52 + 0.14 * variant + 0.055 * Math.sin(v.z * 7), v.y + 0.12 * v.x),
+      v.z,
+    )
   }
   geo.computeVertexNormals()
   const normals = geo.getAttribute('normal')
@@ -82,7 +93,7 @@ function stoneField(
     const radial = new T.Vector3().fromBufferAttribute(pos, i).normalize()
     const normal = new T.Vector3()
       .fromBufferAttribute(normals, i)
-      .lerp(radial, 0.53)
+      .lerp(radial, 0.42)
       .normalize()
     normals.setXYZ(i, normal.x, normal.y, normal.z)
   }
@@ -119,7 +130,8 @@ function contacts(fields: T.InstancedMesh[]) {
     center = new T.Vector3(),
     extent = new T.Vector3(),
     rotation = new T.Quaternion()
-  fields.forEach((field, channel) => {
+  fields.forEach((field, index) => {
+    const channel = index > 2 ? 1 : index
     for (let i = 0; i < field.count; i++) {
       field.getMatrixAt(i, matrix)
       matrix.decompose(center, rotation, extent)
@@ -148,15 +160,19 @@ function contacts(fields: T.InstancedMesh[]) {
   return tex
 }
 
-export function createSite(canvas: HTMLCanvasElement) {
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true })
+export function createSite(
+  canvas: HTMLCanvasElement,
+  context: WebGL2RenderingContext,
+  onError: (error: unknown) => void,
+) {
+  const renderer = new T.WebGLRenderer({ canvas, context })
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(64, 1, 0.018, 1300)
-  const sun = new T.DirectionalLight(0xffedda, 3.65)
-  sun.position.set(-37, 18, -22)
+  const sun = new T.DirectionalLight(0xffedda, 4.5)
+  sun.position.set(-37, 14, -22)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, {
     left: -24,
@@ -170,7 +186,7 @@ export function createSite(canvas: HTMLCanvasElement) {
   sun.shadow.mapSize.set(2048, 2048)
   sun.shadow.bias = -0.00006
   sun.shadow.normalBias = 0.009
-  scene.add(sun, new T.HemisphereLight(0xd3dbed, 0xc98d72, 0.87))
+  scene.add(sun, new T.HemisphereLight(0xc0d3f0, 0xd89574, 0.82))
   scene.fog = new T.FogExp2(0xd7b59c, 0.0062)
   const sky = new T.Mesh(
     new T.SphereGeometry(900, 48, 32),
@@ -193,6 +209,7 @@ export function createSite(canvas: HTMLCanvasElement) {
   )
   scene.add(sky)
   const noise = grain()
+  const grains = sediment()
   const level = { value: 2 }
   const sand = new T.MeshStandardMaterial({ color: 0xb4896d, roughness: 0.96 })
   const rock = new T.MeshStandardMaterial({ roughness: 0.91 })
@@ -200,6 +217,7 @@ export function createSite(canvas: HTMLCanvasElement) {
   for (const mat of [sand, rock]) {
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.contact = { value: contact }
+      shader.uniforms.sedimentMap = { value: grains }
       shader.uniforms.dust = { value: noise }
       shader.uniforms.grade = level
       shader.vertexShader =
@@ -217,6 +235,7 @@ export function createSite(canvas: HTMLCanvasElement) {
       shader.fragmentShader =
         `varying vec3 place;
  uniform sampler2D dust;
+ uniform sampler2D sedimentMap;
  uniform sampler2D contact;
  uniform float grade;
  float grit(vec2 p){return texture2D(dust,p/256.).r-.5;}
@@ -227,6 +246,8 @@ export function createSite(canvas: HTMLCanvasElement) {
  #include <normal_fragment_maps>
  vec2 p=place.xz+place.y*vec2(.48,.75);
  mat2 turn=mat2(.8,.6,-.6,.8);
+ vec2 warp=vec2(grit(p*.55),grit(turn*p*.37));
+ p+=warp*.21;
  float grain=grit(turn*p*1.7)+.5*grit(p*6.)+.28*grit(turn*p*18.);
  float dist=length(vViewPosition);
  float strata=sin(place.y*6.+place.x*.1+grain*.8+grit(p*.24)*2.);
@@ -241,12 +262,28 @@ export function createSite(canvas: HTMLCanvasElement) {
  float fine=grit(turn*p*55.)+.65*grit(p*160.);
  float sandRipple=sin(p.x*46.+p.y*21.+5.*grit(p*.8)+spots*4.);
  #ifdef LITHIC
- float h=grain*.025+spots*.09+fine*.0023;
+ float split=abs(grit(turn*p*13.)+.28*grit(p*46.)+.1*fine);
+ float seam=(1.-smoothstep(.006,.066,split))*(1.-smoothstep(1.,5.,dist));
+ float h=grain*.025+spots*.09+fine*.0023-.003*seam;
+ diffuseColor.rgb*=mix(vec3(1.),vec3(.39,.33,.32),seam);
  diffuseColor.rgb*=1.+grain*.33+fine*.32;
  #else
  float h=grain*.025+spots*.08+strata*.009+fine*.0012+sandRipple*.001*(1.-smoothstep(1.,6.,dist));
+ float beds=grit(vec2(place.y*1.45+grain*.36,place.x*.05+place.z*.03));
+ float ridge=smoothstep(7.,32.,dist);
+ diffuseColor.rgb*=1.+ridge*(.54*beds+.34*grain);
+ h+=beds*.115*ridge;
  #endif
  if(grade>1.5){
+ #ifndef LITHIC
+ vec4 chips=texture2D(sedimentMap,p*.92);
+ vec4 flecks=texture2D(sedimentMap,turn*p*2.35);
+ float nearField=1.-smoothstep(2.,11.,dist);
+ float cover=clamp(.65+.9*spots+.5*grain,.12,1.)*nearField;
+ diffuseColor.rgb*=mix(1.,(chips.r*1.95)*chips.b*(.66+flecks.r*.82)*flecks.b,cover);
+ vec2 slope=chips.ga-vec2(128./255.)+.5*transpose(turn)*(flecks.ga-vec2(128./255.));
+ normal=normalize(normal-mat3(viewMatrix)*vec3(slope.x,0.,slope.y)*cover*1.65);
+ #endif
  float micro=grit(turn*p*480.)+.55*grit(p*960.);
  diffuseColor.rgb*=1.+micro*.48+fine*.24;
  h+=.00016*micro;
@@ -255,7 +292,7 @@ export function createSite(canvas: HTMLCanvasElement) {
  vec3 vx=dFdx(-vViewPosition),vy=dFdy(-vViewPosition);
  vec3 r1=cross(vy,normal),r2=cross(normal,vx);
  float det=dot(vx,r1);
- normal=normalize(abs(det)*normal-sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*(1.-smoothstep(9.,90.,dist)));
+ normal=normalize(abs(det)*normal-sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*(1.-smoothstep(40.,170.,dist)));
  }`,
         )
     }
@@ -264,12 +301,13 @@ export function createSite(canvas: HTMLCanvasElement) {
   const ground = new T.Mesh(geo, sand)
   ground.receiveShadow = ground.castShadow = true
   const fields = [
-    stoneField(0.26, 1.75, 520, 5, rock, floor),
-    stoneField(0.042, 0.29, 1700, 2, rock, floor),
+    stoneField(0.26, 1.75, 520, 7, rock, floor),
+    stoneField(0.042, 0.29, 740, 4, rock, floor),
     stoneField(0.009, 0.065, 17000, 1, rock, floor),
   ]
-  const contact = contacts(fields)
-  scene.add(ground, ...fields)
+  const variants = [1, 2, 3].map((i) => stoneField(0.042, 0.29, 320, 4, rock, floor, i))
+  const contact = contacts([...fields, ...variants])
+  scene.add(ground, ...fields, ...variants)
   const keys = new Set<string>()
   let x = 0,
     z = 0,
@@ -296,7 +334,11 @@ export function createSite(canvas: HTMLCanvasElement) {
     camera.position.set(x, floor(x, z) + height, z)
     camera.rotation.set(pitch, yaw, 0, 'YXZ')
     sky.position.copy(camera.position)
-    renderer.render(scene, camera)
+    try {
+      renderer.render(scene, camera)
+    } catch (error) {
+      onError(error)
+    }
   }
   function request() {
     dirty = true
@@ -307,7 +349,17 @@ export function createSite(canvas: HTMLCanvasElement) {
       h = Math.max(1, canvas.clientHeight)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
-    renderer.setSize(w, h, false)
+    const ratio =
+      level.value === 0
+        ? 0.75
+        : level.value === 1
+          ? 1
+          : Math.min(
+              2,
+              Math.max(1.5, devicePixelRatio),
+              Math.max(1, Math.sqrt(8294400 / (w * h))),
+            )
+    renderer.setDrawingBufferSize(w, h, ratio)
     request()
   }
   const observer = new ResizeObserver(resize)
@@ -377,11 +429,9 @@ export function createSite(canvas: HTMLCanvasElement) {
   return {
     quality(q: number) {
       level.value = q
+      for (const field of variants) field.visible = q > 0
       fields[1]!.visible = q > 0
       fields[2]!.visible = q > 1
-      renderer.setPixelRatio(
-        q === 0 ? 0.75 : q === 1 ? 1 : Math.min(2, Math.max(1, devicePixelRatio)),
-      )
       renderer.shadowMap.needsUpdate = true
       resize()
     },
@@ -397,7 +447,7 @@ export function createSite(canvas: HTMLCanvasElement) {
       abort.abort()
       observer.disconnect()
       cancelAnimationFrame(frame)
-      for (const mesh of fields) {
+      for (const mesh of [...fields, ...variants]) {
         mesh.geometry.dispose()
         mesh.dispose()
       }
@@ -406,6 +456,7 @@ export function createSite(canvas: HTMLCanvasElement) {
       sky.material.dispose()
       sand.dispose()
       rock.dispose()
+      grains.dispose()
       noise.dispose()
       contact.dispose()
       sun.shadow.dispose()

@@ -12,7 +12,10 @@ export function elevation(x: number, z: number) {
     Math.min(1, (Math.abs(x + z * 0.13) + relief * 34 - 14) / 27),
   )
   const peak = Math.max(0, Math.min(1, (d - 95) / 150))
+  const cut = 1 - Math.abs(fbm(n, x * 0.043 + relief, 41, z * 0.029, 4) * 2)
+  const cliff = Math.max(0, Math.min(1, (d - 27) / 35))
   return (
+    cliff * (cut * 6 + rough * 3) +
     0.34 * rough +
     relief * 1.6 +
     0.035 * n(x * 1.6, 2, z * 1.6) +

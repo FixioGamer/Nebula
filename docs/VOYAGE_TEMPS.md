@@ -12,6 +12,10 @@ Depuis l’accueil, **Explorer le sol** ouvre Aster, un site rocheux fictif gén
 | Élevé    | 1 700 pierres supplémentaires et perturbation des normales | 100 %                                 |
 | Ultra    | 17 000 graviers supplémentaires et grain fin               | 100 à 200 % selon l’écran             |
 
+En Ultra, la texture procédurale répartit 32 000 inclusions sur une tuile répétée du sol. Leurs pentes sont filtrées avant affichage. Ces grains modifient la lumière sans ajouter de géométrie. Le suréchantillonnage vise au moins 150 % par axe dans la limite de 8,3 millions de pixels, sans réduire la résolution sous celle de la fenêtre.
+
+En cas d’échec, lire le diagnostic au-dessus de la capture fixe. **Réessayer en mode léger** recrée le canevas sans anticrénelage matériel et démarre en Standard. WebGL 2 reste nécessaire pour marcher.
+
 Marcher avec les flèches ou ZQSD sur clavier français, glisser pour regarder et utiliser la molette pour zoomer. Masquer les commandes puis appuyer sur Échap pour les retrouver.
 
 ![Aster en vue debout et au ras du sol](orbite/aster.jpg)

@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 2026-12-27 — Aster, seconde passe
+
+- Relief plus dense, pierres intermédiaires de quatre formes, fissures et grains de sable en Ultra. Diagnostic de démarrage, aperçu fixe et reprise sans anticrénelage.
+
 ## 2026-12-27 — Aster
 
 - [Essai au sol](docs/VOYAGE_TEMPS.md) avec deux hauteurs de caméra et trois niveaux de détail sur un même site rocheux fictif.
