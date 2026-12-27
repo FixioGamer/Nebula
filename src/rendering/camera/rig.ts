@@ -69,6 +69,7 @@ export function createCameraRig(
 
   let travel: {
     plan: ReturnType<typeof planTravel>
+    arrival: { orientation: Quaternion; complete: () => void } | undefined
     start: Quaternion
     elapsed: number
   } | null = null
@@ -77,6 +78,7 @@ export function createCameraRig(
   let boost = false
   /** Vitesse de vol, dans le repère de la caméra. */
   let velocity: Vec3 = [0, 0, 0]
+  const flightBasis = new Quaternion()
   const look = new Euler(0, 0, 0, 'YXZ')
   const offset = new Vector3()
   const spherical = new Spherical()
@@ -100,6 +102,10 @@ export function createCameraRig(
     // Si l'on regardait ailleurs, on se tourne vers l'objet en chemin.
     const target = camera.quaternion.clone()
     camera.quaternion.slerpQuaternions(travel.start, target, Math.min(1, t * 2))
+    if (travel.arrival) {
+      const blend = Math.max(0, Math.min(1, (t - 0.35) / 0.65))
+      camera.quaternion.slerp(travel.arrival.orientation, blend * blend * (3 - 2 * blend))
+    }
     fitNear()
     onChange()
   }
@@ -115,7 +121,20 @@ export function createCameraRig(
   }
 
   /** Voyage jusqu'au-dessus de la direction donnée (depuis le centre). */
-  const travelTo = (direction: Vector3, height: number) => {
+  const finishTravel = () => {
+    const arrival = travel?.arrival
+    if (!arrival) return stopTravel()
+    travel = null
+    zoom.sync()
+    setFlying(true)
+    arrival.complete()
+    onChange()
+  }
+  const travelTo = (
+    direction: Vector3,
+    height: number,
+    arrival?: { orientation: Quaternion; complete: () => void },
+  ) => {
     stopTravel()
     setFlying(false)
     // Solde l'élan d'un glissement précédent.
@@ -131,6 +150,7 @@ export function createCameraRig(
       altitude: Math.min(options.maxAltitude, Math.max(options.minAltitude, height)),
     }
     travel = {
+      arrival,
       plan: planTravel(from, to, options.surfaceRadius),
       start: camera.quaternion.clone(),
       elapsed: 0,
@@ -139,7 +159,7 @@ export function createCameraRig(
     // Moins d'animations demandé : on arrive directement.
     if (options.smooth) return onChange()
     follow(1)
-    stopTravel()
+    finishTravel()
   }
 
   const raycaster = new Raycaster()
@@ -180,7 +200,8 @@ export function createCameraRig(
     velocity = [0, 0, 0]
     orbit.enabled = !flying
     if (flying) {
-      look.setFromQuaternion(camera.quaternion)
+      flightBasis.copy(camera.quaternion)
+      look.set(0, 0, 0)
     } else {
       // En orbite, on regarde de nouveau l'objet, depuis là où l'on est.
       orbit.update()
@@ -246,7 +267,7 @@ export function createCameraRig(
     look.x += (event.clientY - drag.y) * LOOK * sensitivity
     look.x = Math.min(PITCH_LIMIT, Math.max(-PITCH_LIMIT, look.x))
     drag = { id: drag.id, x: event.clientX, y: event.clientY }
-    camera.quaternion.setFromEuler(look)
+    camera.quaternion.setFromEuler(look).premultiply(flightBasis)
     onChange()
   }
   const onPointerEnd = () => (drag = null)
@@ -269,7 +290,7 @@ export function createCameraRig(
       travel.elapsed += seconds
       const t = travel.elapsed / travel.plan.seconds
       follow(Math.min(1, t))
-      if (t >= 1) stopTravel()
+      if (t >= 1) finishTravel()
       return
     }
     if (!flying) {
@@ -298,6 +319,9 @@ export function createCameraRig(
 
   return {
     setFlying,
+    horizon(up: Vector3, orientation: Quaternion, complete: () => void) {
+      travelTo(up, options.minAltitude, { orientation, complete })
+    },
     setPreferences(preferences: CameraPreferences) {
       sensitivity = preferences.sensitivity
       chosenFov = preferences.fieldOfView

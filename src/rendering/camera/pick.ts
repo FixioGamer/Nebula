@@ -12,13 +12,14 @@ export interface Selectable {
   readonly facts?: readonly { readonly label: string; readonly value: string }[]
   readonly center: Point
   readonly radius: number
+  readonly distant?: boolean
 }
 
 const minus = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 
 /** Distance jusqu'à l'objet le long du rayon, ou null s'il est manqué. */
 function distanceTo(origin: Point, direction: Point, object: Selectable) {
-  const local = minus(origin, object.center)
+  const local = minus(object.distant ? [0, 0, 0] : origin, object.center)
   const hit = hitSphere(local, direction, object.radius)
   return hit && Math.hypot(...minus(hit, local))
 }
@@ -47,7 +48,7 @@ export function pickObject(
   let closest = minAngle
   const length = Math.hypot(...direction)
   for (const object of objects) {
-    const to = minus(object.center, origin)
+    const to = object.distant ? object.center : minus(object.center, origin)
     const distance = Math.hypot(...to)
     const cos =
       (to[0] * direction[0] + to[1] * direction[1] + to[2] * direction[2]) /

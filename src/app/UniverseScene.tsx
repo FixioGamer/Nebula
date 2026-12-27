@@ -17,6 +17,7 @@ const MainScene = lazy(() => import('../rendering/scene/MainScene.tsx'))
 export type SceneStatus = 'loading' | 'ready' | 'unavailable'
 
 interface Props {
+  readonly onResolution: (size: number) => void
   readonly onCoverage: (coverage: PlanetMaps['coverage'] | null) => void
   readonly seed: string
   readonly onFrame: (time: number | null) => void
@@ -24,6 +25,8 @@ interface Props {
   readonly recenter: number
   readonly flying: boolean
   readonly approach: number
+  readonly horizon: number
+  readonly onFlight: (value: boolean) => void
   readonly selected: string | null
   readonly onSelect: (id: string | null) => void
 }
@@ -37,10 +40,13 @@ function SceneContent({
   seed,
   onFrame,
   onCoverage,
+  onResolution,
   onStatus,
   recenter,
   flying,
   approach,
+  horizon,
+  onFlight,
   selected,
   onSelect,
 }: Props) {
@@ -74,8 +80,9 @@ function SceneContent({
     true,
   )
   useEffect(() => {
+    onResolution(maps?.width ?? 0)
     onCoverage(maps?.coverage ?? null)
-  }, [maps, onCoverage])
+  }, [maps, onCoverage, onResolution])
   useEffect(() => {
     onStatus(!available || failed || losses > MAX_LOSSES ? 'unavailable' : 'loading')
   }, [available, failed, onStatus, losses])
@@ -98,6 +105,8 @@ function SceneContent({
             recenter={recenter}
             flying={flying}
             approach={approach}
+            horizon={horizon}
+            onFlight={onFlight}
             view={view}
             selected={selected}
             onSelect={onSelect}

@@ -1,4 +1,4 @@
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { createPlanetScene } from '../bench/planetScene.ts'
 import type { PlanetMaps } from '../bench/planetMaps.ts'
@@ -12,6 +12,8 @@ import {
 import { applyLook, createRenderer } from '../pipeline/renderer.ts'
 import { OrbitCamera } from './OrbitCamera.tsx'
 
+import { createBloom } from '../shaders/bloom.ts'
+import type { WebGPURenderer } from 'three/webgpu'
 function OrbitalView({
   quality,
   seed,
@@ -34,11 +36,37 @@ function OrbitalView({
     return body
   }, [maps, seed, settings])
   useEffect(() => () => planet.dispose(), [planet])
+  const camera = useThree((state) => state.camera)
+  const invalidate = useThree((state) => state.invalidate)
+  useEffect(() => {
+    invalidate()
+  }, [planet, invalidate])
+  const renderer = useThree((state) => state.gl)
+  const glow = useMemo(
+    () =>
+      settings.bloom
+        ? createBloom(renderer as unknown as WebGPURenderer, planet.scene, camera)
+        : null,
+    [settings, renderer, camera, planet],
+  )
+  useEffect(() => () => glow?.dispose(), [glow])
+  const elapsed = useRef(0)
+  const current = useRef(planet)
   const ready = useRef(false)
   // Priorité positive : un seul rendu, après la mise à jour de la caméra.
   useFrame(({ gl, camera }, delta) => {
-    if (moving) planet.rotate(Math.min(delta, 0.1))
-    gl.render(planet.scene, camera)
+    if (current.current !== planet) {
+      planet.rotate(elapsed.current)
+      current.current = planet
+    }
+    if (moving) {
+      const seconds = Math.min(delta, 0.1)
+      elapsed.current += seconds
+      planet.rotate(seconds)
+    }
+    planet.alignSky(camera.position)
+    if (glow) glow.render()
+    else gl.render(planet.scene, camera)
     if (!ready.current) {
       ready.current = true
       onReady()
@@ -68,6 +96,8 @@ interface Props {
   readonly recenter: number
   readonly flying: boolean
   readonly approach: number
+  readonly horizon: number
+  readonly onFlight: (value: boolean) => void
   readonly view: CameraPreferences
   readonly selected: string | null
   readonly onSelect: (id: string | null) => void
@@ -84,6 +114,8 @@ export default function MainScene({
   recenter,
   flying,
   approach,
+  horizon,
+  onFlight,
   view,
   selected,
   onSelect,
@@ -118,6 +150,8 @@ export default function MainScene({
         flying={flying}
         recenter={recenter}
         approach={approach}
+        horizon={horizon}
+        onFlight={onFlight}
         view={view}
         selected={selected}
         onSelect={onSelect}

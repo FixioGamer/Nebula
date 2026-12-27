@@ -33,7 +33,7 @@ export interface GraphicsSettings {
   /** Pas de calcul de l'atmosphère le long du regard. */
   readonly atmosphereSteps: 16 | 32 | 64
   /** Largeur des textures de planète, en points. */
-  readonly textureWidth: 1024 | 2048
+  readonly textureWidth: 1024 | 2048 | 4096
   /** Étoiles de la scène d'univers et de la galaxie d'accueil. */
   readonly universeStars: number
   readonly introStars: number
@@ -80,7 +80,7 @@ export const GRAPHICS_PRESETS: Readonly<Record<QualityLevel, GraphicsSettings>> 
     shadows: true,
     bloom: true,
     atmosphereSteps: 64,
-    textureWidth: 2048,
+    textureWidth: 4096,
     universeStars: 12_000,
     introStars: 260_000,
   },

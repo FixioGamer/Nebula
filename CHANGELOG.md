@@ -70,3 +70,7 @@
 - Étape 031 — [Aperçu orbital](docs/orbite/README.md) déterministe dans chaque univers. Les textures sont calculées hors du fil principal et le compteur suit la boucle de rendu.
 - Étape 047 — Fiches de la planète et de son étoile. Les statistiques de surface tiennent compte de la latitude. Les géantes montrent une enveloppe atmosphérique sans terrain.
 - Étape 025, partielle — Sept matériaux procéduraux alimentent les cartes de couleur, de normales et de rugosité. Le banc conserve son profil fixe.
+
+## 2026-12-27
+
+- [Étape 048, première partie](docs/orbite/048.md) — Voyage vers le crépuscule et passage en vol libre. Orientation du ciel, diamètre apparent et flux de référence. Carte Ultra progressive dans l’univers, résolution active dans le HUD et éclat lumineux pour les préréglages concernés.

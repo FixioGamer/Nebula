@@ -20,6 +20,7 @@ interface Props {
 }
 
 export function UniverseScreen(props: Props) {
+  const [resolution, setResolution] = useState(0)
   const [coverage, setCoverage] = useState<PlanetMaps['coverage'] | null>(null)
   const [openedAt] = useState(() => Date.now())
   const time = useClock(props.universe.id)
@@ -28,6 +29,7 @@ export function UniverseScreen(props: Props) {
   const fades = useSettings((state) => state.fadeInterface)
   const [recenter, setRecenter] = useState(0)
   const [flying, setFlying] = useState(false)
+  const [horizon, setHorizon] = useState(0)
   const [approach, setApproach] = useState(0)
   const [selected, setSelected] = useState<string | null>(null)
 
@@ -35,12 +37,15 @@ export function UniverseScreen(props: Props) {
     <>
       <UniverseScene
         seed={props.universe.seed}
+        onResolution={setResolution}
         onCoverage={setCoverage}
         onFrame={onFrame}
         onStatus={setScene}
         recenter={recenter}
         flying={flying}
         approach={approach}
+        horizon={horizon}
+        onFlight={setFlying}
         selected={selected}
         onSelect={setSelected}
       />
@@ -56,12 +61,18 @@ export function UniverseScreen(props: Props) {
         sceneStatus={scene}
         fades={fades}
         frameRate={frameRate}
+        textureWidth={resolution}
         onRecenter={() => {
           setFlying(false)
           setRecenter((count) => count + 1)
         }}
         flying={flying}
         onToggleFlight={() => setFlying((value) => !value)}
+        onHorizon={() => {
+          setFlying(false)
+          setSelected(null)
+          setHorizon((count) => count + 1)
+        }}
         onApproach={() => {
           setFlying(false)
           setApproach((count) => count + 1)

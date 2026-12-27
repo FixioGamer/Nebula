@@ -74,7 +74,7 @@ function sunDisk() {
 }
 
 /** Très exagéré, comme le relief, pour que les ombres se voient de l'orbite. */
-const CLOUD_RADIUS = 1.006
+export const CLOUD_RADIUS = 1.006
 
 /** La même scène pour les deux moteurs : seul le ciel change d'écriture. */
 export function createPlanetScene(
@@ -91,7 +91,9 @@ export function createPlanetScene(
 
   const sun = new DirectionalLight(LIGHT.sunColor, SUN_INTENSITY)
   sun.position.set(...SUN_DIRECTION)
-  scene.add(sun, stars(skySeed, count), sunDisk())
+  const background = stars(skySeed, count)
+  const disk = sunDisk()
+  scene.add(sun, background, disk)
 
   const textures = {
     map: texture(maps, maps.color, true),
@@ -117,9 +119,10 @@ export function createPlanetScene(
     metalness: 0,
   })
   ground.outputNode = shadows.outputNode
-  const surface = new Mesh(new SphereGeometry(1, 256, 128), ground)
+  const segments = maps.width >= 4096 ? 768 : maps.width >= 2048 ? 512 : 256
+  const surface = new Mesh(new SphereGeometry(1, segments, segments / 2), ground)
   const clouds = new Mesh(
-    new SphereGeometry(CLOUD_RADIUS, 256, 128),
+    new SphereGeometry(CLOUD_RADIUS, segments, segments / 2),
     new MeshStandardMaterial({
       map: textures.clouds,
       transparent: true,
@@ -139,6 +142,21 @@ export function createPlanetScene(
   return {
     scene,
     camera,
+    // Enveloppe céleste à l’infini pour la scène d’univers.
+    alignSky(observer: Vector3) {
+      background.position.copy(observer)
+      // Approximation de la perte de contraste du ciel dans la haute atmosphère.
+      const distance = observer.length()
+      const inside = Math.min(1, Math.max(0, (ATMOSPHERE.radius - distance) / 0.013))
+      const daylight = Math.min(
+        1,
+        Math.max(0, (observer.dot(worldSun) / distance + 0.19) / 0.14),
+      )
+      background.material.color
+        .setHex(0x555a66)
+        .multiplyScalar(1 - 0.98 * inside * daylight)
+      disk.position.set(...SUN.center).add(observer)
+    },
     rotate(seconds: number) {
       surface.rotation.y += seconds * 0.012
       clouds.rotation.y += seconds * 0.015

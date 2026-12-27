@@ -385,3 +385,22 @@ test('le mode photo masque les panneaux, garde le cadrage et exporte un PNG', as
   ).toBeFocused()
   await expect(canvas).toHaveCount(1)
 })
+
+test('le crépuscule conserve le canevas et permet le retour en orbite', async ({
+  page,
+}) => {
+  test.setTimeout(150000)
+  await page.setViewportSize({ width: 800, height: 500 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await createUniverse(page, 'Horizon', 'aurore')
+  await page.getByRole('button', { name: 'Ouvrir Horizon' }).click()
+  const twilight = page.getByRole('button', { name: 'Voir le crépuscule' })
+  await expect(twilight).toBeVisible({ timeout: 75000 })
+  await page.evaluate("document.querySelector('canvas').id='orbite'")
+  await twilight.click()
+  await expect(page.getByRole('button', { name: 'Revenir en orbite' })).toBeVisible()
+  await expect(page.locator('canvas#orbite')).toBeVisible()
+  await page.getByRole('button', { name: 'Recentrer la vue' }).click()
+  await expect(page.getByRole('button', { name: 'Vol libre' })).toBeVisible()
+  await expect(page.locator('canvas#orbite')).toBeVisible()
+})

@@ -1,11 +1,14 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
-import type { PerspectiveCamera } from 'three'
+import { Vector3, type PerspectiveCamera } from 'three'
 import type { CameraPreferences } from '../../config/index.ts'
 import { UNIVERSE_ZOOM } from '../camera/orbit.ts'
 import { createCameraRig, type CameraRig } from '../camera/rig.ts'
 import { UNIVERSE_OBJECTS } from './objects.ts'
 
+import { twilightView } from '../camera/horizon.ts'
+import { SUN_DIRECTION } from '../shaders/atmosphereModel.ts'
+import { CLOUD_RADIUS } from '../bench/planetScene.ts'
 interface Props {
   /** Inertie ; coupée quand le système demande moins d'animations. */
   readonly smooth: boolean
@@ -14,6 +17,8 @@ interface Props {
   readonly recenter: number
   /** Chaque nouvelle valeur lance un voyage vers l'objet. */
   readonly approach: number
+  readonly horizon: number
+  readonly onFlight: (value: boolean) => void
   readonly view: CameraPreferences
   readonly selected: string | null
   readonly onSelect: (id: string | null) => void
@@ -24,6 +29,8 @@ export function OrbitCamera({
   flying,
   recenter,
   approach,
+  horizon,
+  onFlight,
   view,
   selected,
   onSelect,
@@ -68,6 +75,20 @@ export function OrbitCamera({
   useEffect(() => {
     rig.current?.setPreferences(view)
   }, [view, camera, canvas, smooth])
+
+  const lastHorizon = useRef(horizon)
+  useEffect(() => {
+    if (lastHorizon.current === horizon) return
+    lastHorizon.current = horizon
+    const { up, orientation } = twilightView(
+      camera.position,
+      new Vector3(...SUN_DIRECTION),
+      UNIVERSE_ZOOM.surfaceRadius,
+      UNIVERSE_ZOOM.minAltitude,
+      CLOUD_RADIUS - 1,
+    )
+    rig.current?.horizon(up, orientation, () => onFlight(true))
+  }, [horizon, camera, onFlight])
 
   // Le pas est borné : pas de saut au retour d'un onglet caché.
   useFrame((_, delta) => rig.current?.update(Math.min(delta, 0.1)))

@@ -5,6 +5,7 @@ import { useQuiet } from './useQuiet.ts'
 
 interface Props {
   readonly universe: UniverseDefinition
+  readonly textureWidth?: number
   readonly frameRate: number | null
   readonly sceneStatus: 'loading' | 'ready' | 'unavailable'
   readonly inspection: Inspection
@@ -14,6 +15,7 @@ interface Props {
   readonly onRecenter: () => void
   readonly flying: boolean
   readonly onToggleFlight: () => void
+  readonly onHorizon?: () => void
   readonly onApproach: () => void
   /** Contrôles affichés en bas, même quand les informations sont masquées. */
   readonly children?: ReactNode
@@ -38,6 +40,7 @@ const SCENE_NOTES = {
 export function Hud({
   universe,
   frameRate,
+  textureWidth,
   sceneStatus,
   inspection,
   onOpenSettings,
@@ -47,6 +50,7 @@ export function Hud({
   flying,
   onToggleFlight,
   onApproach,
+  onHorizon,
   children,
   selection,
   fades = false,
@@ -88,6 +92,18 @@ export function Hud({
             Approcher l’objet
           </button>
         )}
+        {sceneStatus === 'ready' && onHorizon && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={(event) => {
+              event.currentTarget.blur()
+              onHorizon()
+            }}
+          >
+            Voir le crépuscule
+          </button>
+        )}
         {sceneStatus === 'ready' && (
           <button type="button" className="secondary" onClick={onRecenter}>
             Recentrer la vue
@@ -119,6 +135,14 @@ export function Hud({
               <dd>{universe.seed}</dd>
               <dt>Créé le</dt>
               <dd>{dateFormat.format(universe.createdAt)}</dd>
+              {textureWidth && sceneStatus === 'ready' ? (
+                <>
+                  <dt>Carte planétaire</dt>
+                  <dd>
+                    {textureWidth} × {textureWidth / 2} px
+                  </dd>
+                </>
+              ) : null}
               <dt>Images par seconde</dt>
               <dd>{sceneStatus === 'ready' ? (frameRate ?? '—') : '—'}</dd>
             </dl>

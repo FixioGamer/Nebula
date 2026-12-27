@@ -12,14 +12,28 @@ export function usePlanetMaps(seed: string, width: number, varied = false) {
 
   useEffect(() => {
     const controller = new AbortController()
-    runJob<PlanetRequest, PlanetMaps>(
-      () =>
-        new Worker(new URL('../rendering/bench/planetWorker.ts', import.meta.url), {
-          type: 'module',
-        }),
-      { seed, width, varied },
-      { onProgress: setProgress, signal: controller.signal },
-    ).then(setMaps, (error: unknown) => {
+    const calculate = (size: number) =>
+      runJob<PlanetRequest, PlanetMaps>(
+        () =>
+          new Worker(new URL('../rendering/bench/planetWorker.ts', import.meta.url), {
+            type: 'module',
+          }),
+        { seed, width: size, varied },
+        { onProgress: setProgress, signal: controller.signal },
+      )
+    // Le banc garde sa résolution de référence pour les comparaisons.
+    const load = async () => {
+      const preview = varied && width === 4096
+      if (preview) setMaps(await calculate(1024))
+      try {
+        setMaps(await calculate(width))
+      } catch (error) {
+        if (!preview) throw error
+        if (!controller.signal.aborted)
+          log.warn('Calcul Ultra interrompu, aperçu conservé.')
+      }
+    }
+    void load().catch((error: unknown) => {
       // Quitter l'écran annule le calcul : ce n'est pas une panne.
       if (controller.signal.aborted) return
       log.error('Textures non calculées', error)

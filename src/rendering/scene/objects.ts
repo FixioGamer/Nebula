@@ -1,6 +1,6 @@
 import { names } from '../bench/families.ts'
 import type { PlanetMaps } from '../bench/planetMaps.ts'
-import { SUN } from '../bench/objects.ts'
+import { SUN, SUN_VIEW_FACTS } from '../bench/objects.ts'
 import type { Selectable } from '../camera/pick.ts'
 export const UNIVERSE_OBJECTS: readonly Selectable[] = [
   {
@@ -13,8 +13,10 @@ export const UNIVERSE_OBJECTS: readonly Selectable[] = [
   {
     id: 'star',
     name: 'Étoile de référence',
-    note: 'Source lumineuse de la scène. Sa distance est réduite pour le rendu.',
+    note: 'Référence solaire à une unité astronomique. La direction reste fixe dans cet aperçu.',
     ...SUN,
+    distant: true,
+    facts: SUN_VIEW_FACTS,
   },
 ]
 

@@ -54,3 +54,17 @@ export function orbitalPeriod(semiMajorAxis: number, centralMass: number) {
   positive(semiMajorAxis, centralMass)
   return 2 * Math.PI * Math.sqrt(semiMajorAxis ** 3 / (G * centralMass))
 }
+
+/** Diamètre angulaire d'une sphère en radians, en géométrie euclidienne.
+ * La distance est mesurée depuis l'observateur jusqu'au centre. */
+export function angularDiameter(radius: number, distance: number) {
+  positive(radius, distance)
+  if (distance < radius) throw new RangeError('Observateur à l’intérieur de la sphère.')
+  return 2 * Math.asin(radius / distance)
+}
+
+/** Flux bolométrique incident à incidence normale, en W/m² dans le vide. */
+export function irradiance(power: number, distance: number) {
+  positive(power, distance)
+  return power / (4 * Math.PI * distance ** 2)
+}
