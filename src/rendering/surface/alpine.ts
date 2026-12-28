@@ -66,15 +66,20 @@ const fragmentShader = `
  float crag=ridge(a)*weights.x+ridge(b)*weights.y+ridge(c)*weights.z;
  float chip=dot(face,vec3(.29,.57,.14))-.46;
  float dist=length(world-cameraPosition);
- float h=large*80.+crag*26.+chip*(1.+detail*2.);
+ // Fissures et strates à une seconde échelle. Le filtrage dépend de la taille projetée.
+ vec2 q=vec2(world.x*.017+world.z*.009, world.y*.023+world.z*.004);
+ float vein=ridge(q+crag*.33);
+ float flakes=ridge(q*3.71+large*.51);
+ float layer=detail*(vein+.37*flakes);
+ float h=layer*2.7+large*80.+crag*26.+chip*(1.+detail*2.);
  vec3 vx=dFdx(world),vy=dFdy(world);
  vec3 r1=cross(vy,N),r2=cross(N,vx);
  float det=dot(vx,r1);
  vec3 bumped=normalize(abs(det)*N-sign(det)*(dFdx(h)*r1+dFdy(h)*r2));
  float altitude=smoothstep(1780.,3250.,world.y+400.*large+100.*crag);
- float coverage=altitude*smoothstep(.70,.865,N.y+crag*.42+chip*.51+large*.27);
- vec3 granite=mix(vec3(.075,.085,.097),face*face,.33)*(.85+large*.43+crag*.58+chip*.6);
- vec3 base=mix(granite,vec3(.86,.91,.97)*(.99+chip*.1),coverage);
+ float coverage=altitude*smoothstep(.70,.865,N.y+crag*.42+chip*.51+large*.27+layer*.25);
+ vec3 granite=mix(vec3(.075,.085,.097),face*face,.33)*(.85+large*.43+crag*.58+chip*.6+layer*.58);
+ vec3 base=mix(granite,vec3(.86,.91,.97)*(.99+chip*.1+layer*.09),coverage);
  vec3 normal=normalize(mix(bumped,N,coverage*.66));
  float lambert=max(0.,dot(normal,light));
  float ao=clamp(.65+.38*N.y+large*.29,.3,1.);
@@ -82,7 +87,7 @@ const fragmentShader = `
  vec3 direct=vec3(1.34,1.21,1.08)*lambert*smoothstep(.05,.97,lit);
  vec3 col=base*(sky+direct);
  col=col/(.93+col*.54);
- float mist=1.-exp(-dist*.000014*exp((2900.-world.y)*.0004));
+ float mist=1.-exp(-dist*.000011*exp((2900.-world.y)*.0004));
  col=mix(col,vec3(.48,.65,.86),mist);
  float edge=max(abs(world.x),abs(world.z));
  col=mix(col,vec3(.54,.72,.92),smoothstep(9180.,10190.,edge));
@@ -163,11 +168,14 @@ export async function createAlpine(canvas: HTMLCanvasElement, signal: AbortSigna
         [531, 441, 2730, 35],
         [800, 701, 4140, 36],
         [399, 281, 3000, 42],
+        [531, 441, 2730, 7],
       ] as const
     )[i]!
     camera.position.set((col - 511.5) * spacing, height, (row - 607.5) * spacing)
     yaw = Math.atan2(col - 537, row - 751)
-    pitch = Math.atan2(4540 - height, spacing * Math.hypot(col - 537, row - 751)) - 0.1
+    pitch =
+      Math.atan2(4540 - height, spacing * Math.hypot(col - 537, row - 751)) -
+      (i === 3 ? 0.002 : 0.1)
     camera.fov = fov
     camera.updateProjectionMatrix()
     draw()
@@ -205,7 +213,7 @@ export async function createAlpine(canvas: HTMLCanvasElement, signal: AbortSigna
     'wheel',
     (e) => {
       e.preventDefault()
-      camera.fov = T.MathUtils.clamp(camera.fov * Math.exp(e.deltaY * 0.001), 10, 72)
+      camera.fov = T.MathUtils.clamp(camera.fov * Math.exp(e.deltaY * 0.001), 2.5, 72)
       camera.updateProjectionMatrix()
       draw()
     },

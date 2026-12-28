@@ -578,7 +578,13 @@ test('Surface rocheuse et niveaux de détail', async ({ page }) => {
   await expect(button('Ultra')).toHaveAttribute('aria-pressed', 'true', {
     timeout: 60000,
   })
+  await button('Macro sable').click()
+  await expect(page.getByText('1 mm', { exact: true })).toBeVisible({ timeout: 60000 })
+  await page.mouse.move(400, 310)
+  await page.mouse.wheel(0, -2000)
+  await expect(page.getByText('0,25 mm', { exact: true })).toBeVisible({ timeout: 60000 })
   await button('Au ras du sol').click()
+  await expect(button('Macro sable')).toHaveAttribute('aria-pressed', 'false')
   const width = await page.locator('canvas').getAttribute('width')
   await button('Standard').click()
   await expect(page.locator('canvas')).not.toHaveAttribute('width', width!)
@@ -617,7 +623,7 @@ test('Surface indisponible puis relance sans anticrénelage', async ({ page }) =
   await expect(page.getByRole('alert')).toHaveCount(0)
 })
 
-test('Mont Blanc, trois points de vue et qualité réglable', async ({ page }) => {
+test('Mont Blanc, quatre points de vue et qualité réglable', async ({ page }) => {
   test.setTimeout(240000)
   const errors: string[] = []
   page.on('console', (message) => {
@@ -633,7 +639,7 @@ test('Mont Blanc, trois points de vue et qualité réglable', async ({ page }) =
   await expect(page.locator('canvas')).toHaveAttribute('width', '468')
   await quality.press('End')
   await expect(page.locator('canvas')).toHaveAttribute('width', '1440')
-  for (const name of ['Vue est', 'Panorama', 'Face nord']) {
+  for (const name of ['Vue est', 'Panorama', 'Téléobjectif', 'Face nord']) {
     const btn = page.getByRole('button', { name })
     await btn.click()
     await expect(btn).toHaveAttribute('aria-pressed', 'true')

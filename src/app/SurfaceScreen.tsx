@@ -23,6 +23,9 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
   const [failure, setFailure] = useState('')
   const [status, setStatus] = useState('loading')
   const [quality, setQuality] = useState(light ? 0 : 2)
+  const [scale, setScale] = useState(0)
+  const unit = scale > 160 ? 0.25 : 1
+  const [macro, showMacro] = useState(false)
   const [hide, setHide] = useState(false)
   useEffect(() => {
     let alive = true
@@ -57,7 +60,7 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
             'Le navigateur refuse WebGL 2. Vérifie son accélération graphique puis relance-le.',
           )
         stage = 'Construction du terrain'
-        site.current = createSite(element, gl, fail)
+        site.current = createSite(element, gl, fail, setScale)
         stage = 'Affichage du terrain'
         site.current.quality(light ? 0 : 2)
         setStatus('ready')
@@ -83,8 +86,18 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
           <a href="#/">← Accueil</a>
           <a href="#/mont-blanc">Mont Blanc</a>
           <h1>
-            Aster <small> / Site fictif</small>
+            Aster{' '}
+            <small>{macro ? ' / Échantillon simulé en mm' : ' / Site fictif'}</small>
           </h1>
+          {macro && scale > 0 && (
+            <span
+              className="grain-scale"
+              title="Échelle approximative au centre de la vue"
+            >
+              <span style={{ width: unit * scale }} />
+              {unit === 1 ? '1' : '0,25'} mm
+            </span>
+          )}
         </header>
       )}
       {status === 'error' ? (
@@ -119,12 +132,37 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
             ))}
           </div>
           <div>
-            <button onClick={() => site.current?.pose(false)}>Debout</button>
-            <button onClick={() => site.current?.pose(true)}>Au ras du sol</button>
+            <button
+              onClick={() => {
+                showMacro(false)
+                site.current?.pose(false)
+              }}
+            >
+              Debout
+            </button>
+            <button
+              onClick={() => {
+                showMacro(false)
+                site.current?.pose(true)
+              }}
+            >
+              Au ras du sol
+            </button>
+            <button
+              aria-pressed={macro}
+              onClick={() => {
+                site.current?.inspect()
+                showMacro(true)
+              }}
+            >
+              Macro sable
+            </button>
             <button onClick={() => setHide(true)}>Masquer</button>
           </div>
           <p>
-            Flèches ou ZQSD pour marcher · Glisser pour regarder · Molette pour zoomer
+            {macro
+              ? 'Glisser pour déplacer la loupe · Molette pour grossir · Debout pour sortir'
+              : 'Flèches ou ZQSD pour marcher · Glisser pour regarder · Molette pour zoomer'}
           </p>
         </footer>
       )}

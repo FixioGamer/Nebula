@@ -4,13 +4,23 @@ Ces 180 sous-étapes précisent l’ordre de réalisation de la vision temporell
 
 ## Observer le Mont-Blanc
 
-Depuis **Explorer le sol → Mont Blanc** ou `#/mont-blanc`, choisir Face nord, Vue est ou Panorama. Glisser pour regarder, zoomer à la molette, puis cliquer de nouveau sur le point de vue pour rétablir son cadrage. Échap réaffiche les commandes.
+Depuis **Explorer le sol → Mont Blanc** ou `#/mont-blanc`, choisir Face nord, Vue est, Panorama ou Téléobjectif. Le téléobjectif cadre le sommet avec un champ vertical de 7° qui descend à 2,5° à la molette. Les strates fines sont synthétiques. Glisser pour regarder, zoomer à la molette, puis cliquer de nouveau sur le point de vue pour rétablir son cadrage. Échap réaffiche les commandes.
 
 Le curseur de 0 à 10 ajuste la résolution interne et le relief apparent de la matière. À 10 sur une fenêtre de 1 920 × 1 080, le moteur demande une image de 3 840 × 2 160 avant réduction. Le suréchantillonnage est plafonné à environ 8,3 millions de pixels. La résolution du modèle de terrain reste constante.
 
 ![Trois captures du moteur](orbite/mont-blanc.jpg)
 
 La grille de 768 × 768 points couvre environ 20,4 km de côté. La géométrie part des altitudes Mapzen, avec des irrégularités procédurales sur les versants raides. L’ensoleillement est fixe, la neige dépend de la pente et de l’altitude. La matière Rock Face 03 de Poly Haven est projetée selon trois axes. Ces [sources et transformations](../public/terrain/sources.txt) sont disponibles localement. Les points de vue sont aériens et les bords de la zone s’estompent dans le ciel. Cette étude ne représente ni les conditions du jour ni une piste de ski praticable.
+
+![Vue au téléobjectif](orbite/teleobjectif.jpg)
+
+## Observer le sable
+
+Dans **Explorer le sol → Macro sable**, déplacer la loupe avec la souris ou les flèches et régler le grossissement à la molette. La barre représente environ 1 mm ou 0,25 mm au centre du plan de référence. Les grains en relief peuvent paraître plus grands ou plus petits selon leur distance. **Debout** et **Au ras du sol** ramènent au paysage.
+
+![Échantillon simulé à deux grossissements](orbite/sable.jpg)
+
+La loupe présente toujours le même échantillon de 46 × 38 mm, indépendant du point où la marche s’est arrêtée. Un générateur déterministe place les gros fragments puis remplit les interstices. Six géométries partagées donnent des grains de diamètres nominaux compris entre 0,124 et 1,56 mm. La texture minérale est une interprétation visuelle. Les contacts peuvent se chevaucher et aucune physique granulaire n’est calculée.
 
 ## Comparer les détails au sol
 
@@ -118,7 +128,7 @@ Repères scientifiques utilisés pour les ordres de grandeur du récit, [histoir
 - [ ] T051 · Associer une graine persistante à chaque petite parcelle.
 - [ ] T052 · Distribuer les pierres selon leur taille et le sens du ruissellement.
 - [ ] T053 · Remplacer progressivement les normales de surface par du vrai relief.
-- [ ] T054 · Faire apparaître les grains de sable visibles depuis la caméra.
+- [ ] T054 · Faire apparaître les grains de sable visibles depuis la caméra. Loupe disponible sur échantillon fixe, raccord au terrain à réaliser.
 - [ ] T055 · Générer des fissures qui suivent la structure de la roche.
 - [ ] T056 · Distribuer les mousses selon l’humidité et l’ombre.
 - [ ] T057 · Construire des brins d’herbe avec courbure et nervures.

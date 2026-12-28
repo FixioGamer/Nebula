@@ -107,3 +107,16 @@ main.surface {
 .alpine footer {
   max-width: 48rem;
 }
+.grain-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+}
+.grain-scale span {
+  display: inline-block;
+  height: 0.4rem;
+  border: solid #a1eae3;
+  border-width: 0 2px 2px;
+  box-sizing: border-box;
+}

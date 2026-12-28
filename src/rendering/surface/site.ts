@@ -1,3 +1,4 @@
+import { createMacro, pixelsPerMillimeter } from './macro.ts'
 import { sediment } from './sediment.ts'
 import * as T from 'three'
 import { createRandom, createNoise } from '../../simulation/index.ts'
@@ -164,6 +165,7 @@ export function createSite(
   canvas: HTMLCanvasElement,
   context: WebGL2RenderingContext,
   onError: (error: unknown) => void,
+  onScale: (pixels: number) => void,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, context })
   renderer.shadowMap.enabled = true
@@ -187,7 +189,7 @@ export function createSite(
   sun.shadow.bias = -0.00006
   sun.shadow.normalBias = 0.009
   scene.add(sun, new T.HemisphereLight(0xc0d3f0, 0xd89574, 0.82))
-  scene.fog = new T.FogExp2(0xd7b59c, 0.00365)
+  scene.fog = new T.FogExp2(0xd7b59c, 0.0028)
   const sky = new T.Mesh(
     new T.SphereGeometry(900, 48, 32),
     new T.ShaderMaterial({
@@ -317,7 +319,7 @@ export function createSite(
  vec3 vx=dFdx(-vViewPosition),vy=dFdy(-vViewPosition);
  vec3 r1=cross(vy,normal),r2=cross(normal,vx);
  float det=dot(vx,r1);
- normal=normalize(abs(det)*normal-sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*(1.-smoothstep(40.,170.,dist)));
+ normal=normalize(abs(det)*normal-sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*(1.-smoothstep(90.,320.,dist)));
  }`,
         )
     }
@@ -333,6 +335,8 @@ export function createSite(
   const variants = [1, 2, 3].map((i) => stoneField(0.042, 0.29, 320, 4, rock, floor, i))
   const contact = contacts([...fields, ...variants])
   scene.add(ground, ...fields, ...variants)
+  let macro: ReturnType<typeof createMacro> | undefined
+  let inspecting = false
   const keys = new Set<string>()
   let x = 0,
     z = 0,
@@ -350,7 +354,10 @@ export function createSite(
       const held = (k: string) => Number(keys.has(k))
       const forward = held('KeyW') + held('ArrowUp') - held('KeyS') - held('ArrowDown')
       const side = held('KeyD') + held('ArrowRight') - held('KeyA') - held('ArrowLeft')
-      ;[x, z] = march(x, z, yaw, forward, side, dt * 1.9)
+      if (inspecting) macro?.pan(side * dt * 5, -forward * dt * 5)
+      else {
+        ;[x, z] = march(x, z, yaw, forward, side, dt * 1.9)
+      }
       dirty = true
       request()
     }
@@ -360,7 +367,12 @@ export function createSite(
     camera.rotation.set(pitch, yaw, 0, 'YXZ')
     sky.position.copy(camera.position)
     try {
-      renderer.render(scene, camera)
+      if (inspecting && macro) {
+        macro.camera.aspect = camera.aspect
+        macro.frame()
+        onScale(pixelsPerMillimeter(canvas.clientHeight, macro.camera.fov))
+        renderer.render(macro.scene, macro.camera)
+      } else renderer.render(scene, camera)
     } catch (error) {
       onError(error)
     }
@@ -433,6 +445,14 @@ export function createSite(
     'pointermove',
     (e) => {
       if (!canvas.hasPointerCapture(e.pointerId)) return
+      if (inspecting && macro) {
+        const scale = (macro.camera.fov * 0.32) / canvas.clientHeight
+        macro.pan((px - e.clientX) * scale, (py - e.clientY) * scale)
+        px = e.clientX
+        py = e.clientY
+        request()
+        return
+      }
       yaw -= (e.clientX - px) * 0.004
       pitch = T.MathUtils.clamp(pitch - (e.clientY - py) * 0.004, -1.55, 1.5)
       px = e.clientX
@@ -445,7 +465,16 @@ export function createSite(
     'wheel',
     (e) => {
       e.preventDefault()
-      camera.fov = T.MathUtils.clamp(camera.fov + e.deltaY * 0.035, 22, 82)
+      if (inspecting && macro) {
+        macro.camera.fov = T.MathUtils.clamp(
+          macro.camera.fov * Math.exp(e.deltaY * 0.001),
+          6,
+          36,
+        )
+        request()
+        return
+      }
+      camera.fov = T.MathUtils.clamp(camera.fov + e.deltaY * 0.035, 9, 82)
       camera.updateProjectionMatrix()
       request()
     },
@@ -460,7 +489,16 @@ export function createSite(
       renderer.shadowMap.needsUpdate = true
       resize()
     },
+    inspect() {
+      macro ??= createMacro(cliff, ready)
+      inspecting = true
+      macro.reset()
+      renderer.shadowMap.needsUpdate = true
+      request()
+    },
     pose(close: boolean) {
+      inspecting = false
+      renderer.shadowMap.needsUpdate = true
       x = z = yaw = 0
       pitch = close ? -0.48 : -0.105
       height = close ? 0.22 : 1.62
@@ -469,6 +507,7 @@ export function createSite(
       request()
     },
     dispose() {
+      macro?.dispose()
       abort.abort()
       observer.disconnect()
       cancelAnimationFrame(frame)

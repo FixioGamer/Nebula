@@ -52,7 +52,7 @@ export function AlpineScreen() {
         <header>
           <a href="#/surface">← Aster</a>
           <h1>Mont Blanc</h1>
-          <small>Relief mesuré · neige simulée</small>
+          <small>Base topographique · détails simulés</small>
         </header>
       )}
       {status ? (
@@ -64,7 +64,7 @@ export function AlpineScreen() {
       ) : (
         <footer>
           <div>
-            {['Face nord', 'Vue est', 'Panorama'].map((name, i) => (
+            {['Face nord', 'Vue est', 'Panorama', 'Téléobjectif'].map((name, i) => (
               <button
                 key={i}
                 aria-pressed={i === view}

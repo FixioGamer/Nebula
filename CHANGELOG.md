@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 2026-12-29 — Du sable aux crêtes
+
+- Aster propose une loupe sur un échantillon de grains en 3D avec échelle et ombres. Le Mont-Blanc gagne une vue au téléobjectif et des strates simulées. [Parcours et limites](docs/VOYAGE_TEMPS.md).
+
 ## 2026-12-27 — Massif du Mont-Blanc
 
 - [Trois vues alpines](docs/VOYAGE_TEMPS.md) avec données de terrain, texture de roche et réglage de 0 à 10. Sur Aster, réduction de la brume et ajout de la texture aux parois.
