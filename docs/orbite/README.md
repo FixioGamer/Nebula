@@ -16,7 +16,7 @@ Le catalogue de démonstration tire quatre à dix entrées par système pour fac
 
 Dans **Inspecter**, la hauteur de la lune est un angle par rapport au plan horizontal local. Son diamètre apparent dépend de son rayon et de la distance à la caméra. Le moteur compare les deux bords du disque à l’horizon géométrique de la planète. Un observateur en altitude peut ainsi voir une lune légèrement sous son plan horizontal. Un disque dégagé peut rester sombre, hors champ ou caché par des nuages. Le calcul ignore la réfraction, le relief et l’opacité locale des nuages.
 
-La planète, la caméra et la lune utilisent des positions relatives en mètres. Pour deux repères ayant la même origine lointaine, le calcul enlève les translations communes avant de soustraire les positions. Ce modèle suppose des axes parallèles. Les destinations du menu ne possèdent pas encore de positions galactiques communes.
+La planète, la caméra et la lune utilisent des positions relatives en mètres. Pour deux repères ayant la même origine lointaine, le calcul enlève les translations communes avant de soustraire les positions. Ce modèle suppose des axes parallèles. Dans **Mondes**, chaque destination affiche sa distance depuis la planète visitée. La galaxie 1 est à l’origine de l’univers, les autres à quelques millions d’années-lumière. Les systèmes occupent un disque de 50 000 années-lumière de rayon. Les rayons des planètes croissent avec leur numéro. Ces positions sont fixes, fictives et ne pilotent pas encore le rendu.
 
 ## Premiers mondes de référence
 

@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { destinations, type Destination } from '../simulation/index.ts'
+import {
+  destinations,
+  formatLength,
+  worldDistance,
+  type Destination,
+} from '../simulation/index.ts'
 import { Window } from './Window.tsx'
 
 interface Props {
@@ -17,7 +22,7 @@ export function WorldsWindow({ root, current, describe, visit, onClose }: Props)
     <Window title="Mondes" onClose={onClose}>
       <p className="muted">
         Aperçus générés par la graine de cet univers. Les adresses servent à retrouver un
-        monde. Les orbites entre ces mondes restent à simuler.
+        monde. Les positions sont fixes et fictives ; les orbites restent à simuler.
       </p>
       <div className="world-nav">
         <button
@@ -73,7 +78,11 @@ export function WorldsWindow({ root, current, describe, visit, onClose }: Props)
               <span>
                 Planète {world.planet + 1} · {describe(world.seed)}
               </span>
-              <span>{active ? 'Ici' : 'Explorer'}</span>
+              <span className="world-distance">
+                {active
+                  ? 'Ici'
+                  : `à ${formatLength(worldDistance(root, current, world))}`}
+              </span>
             </button>
           )
         })}

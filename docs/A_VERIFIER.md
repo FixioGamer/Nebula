@@ -23,6 +23,11 @@ Avant : « Pull origin », `npm install`, `npm run dev`.
 
 - [ ] Univers : comparer les graines aurore et poussière, sélectionner la planète et vérifier la fiche au retour.
 
+## Étape 052 · Distances entre mondes
+
+- [ ] Dans un univers, ouvrir « Mondes » : chaque planète affiche « à … au » ; « Ici » pour la planète visitée.
+- [ ] Changer de système (distances en al), puis de galaxie (millions d'al) : lisible ?
+
 ## Menus
 
 - [ ] Encadré « Bienvenue » et « Revoir la présentation ».

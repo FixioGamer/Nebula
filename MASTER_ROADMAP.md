@@ -4,7 +4,7 @@
 
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 49 terminées, 13 partielles, 378 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
+État mesuré sur le code : 50 terminées, 12 partielles, 378 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
 
 [Notre Univers](docs/NOTRE_UNIVERS.md) ouvre un atlas du Système solaire avec lecture temporelle réversible. Les étapes 160, 161, 162 et 170 sont amorcées dans cet atlas. Leur intégration à la scène 3D reste à faire.
 
@@ -89,18 +89,18 @@ La 048 couvre le changement d’échelle de l’aperçu orbital au survol. Le re
 
 La 052 distingue [les adresses des mondes](docs/orbite/README.md) et leurs coordonnées physiques. Les adresses et les positions relatives dans le repère de la planète fonctionnent. Les positions communes à toutes les échelles restent à construire.
 
-| Étape | Titre                      | État      |
-| ----- | -------------------------- | --------- |
-| 051   | Unités astronomiques       | terminée  |
-| 052   | Coordonnées hiérarchiques  | partielle |
-| 053   | Origine flottante          | à faire   |
-| 054   | Profondeur logarithmique   | à faire   |
-| 055   | Repères locaux             | à faire   |
-| 056   | Précision dans les shaders | à faire   |
-| 057   | Secteurs de l'espace       | à faire   |
-| 058   | Transitions de repère      | à faire   |
-| 059   | Orientation des corps      | à faire   |
-| 060   | Validation de la précision | à faire   |
+| Étape | Titre                      | État     |
+| ----- | -------------------------- | -------- |
+| 051   | Unités astronomiques       | terminée |
+| 052   | Coordonnées hiérarchiques  | terminée |
+| 053   | Origine flottante          | à faire  |
+| 054   | Profondeur logarithmique   | à faire  |
+| 055   | Repères locaux             | à faire  |
+| 056   | Précision dans les shaders | à faire  |
+| 057   | Secteurs de l'espace       | à faire  |
+| 058   | Transitions de repère      | à faire  |
+| 059   | Orientation des corps      | à faire  |
+| 060   | Validation de la précision | à faire  |
 
 ## Phase 07 — Génération procédurale et seeds
 

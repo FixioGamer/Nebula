@@ -601,6 +601,10 @@ main.photo-hud {
   text-align: left;
   gap: var(--space-1);
 }
+.world-distance {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .world-list button[aria-current] {
   opacity: 1;
   color: var(--color-sulfur);

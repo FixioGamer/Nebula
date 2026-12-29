@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 2026-12-29 — Coordonnées hiérarchiques (étape 052)
+
+- Positions des galaxies, systèmes et planètes tirées de la graine, chacune dans le repère de son parent. La fenêtre Mondes affiche la distance vers chaque destination.
+
 ## 2026-12-29 — Du sable aux crêtes
 
 - Sur Aster, double-clic pour examiner le sable à un endroit précis, avec sillons et creux. Retour au cadrage précédent et export PNG 8K dans la loupe et sur le Mont-Blanc.
