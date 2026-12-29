@@ -1,3 +1,5 @@
+import { ExportButton } from './ExportButton.tsx'
+import type { Anchor } from '../rendering/surface/macro.ts'
 import { useEffect, useRef, useState } from 'react'
 import type { createSite } from '../rendering/surface/site.ts'
 import preview from '../../docs/orbite/aster.jpg'
@@ -25,7 +27,8 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
   const [quality, setQuality] = useState(light ? 0 : 2)
   const [scale, setScale] = useState(0)
   const unit = scale > 160 ? 0.25 : 1
-  const [macro, showMacro] = useState(false)
+  const [anchor, setAnchor] = useState<Anchor | null>(null)
+  const macro = anchor !== null
   const [hide, setHide] = useState(false)
   useEffect(() => {
     let alive = true
@@ -60,7 +63,7 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
             'Le navigateur refuse WebGL 2. Vérifie son accélération graphique puis relance-le.',
           )
         stage = 'Construction du terrain'
-        site.current = createSite(element, gl, fail, setScale)
+        site.current = createSite(element, gl, fail, setScale, setAnchor)
         stage = 'Affichage du terrain'
         site.current.quality(light ? 0 : 2)
         setStatus('ready')
@@ -87,7 +90,9 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
           <a href="#/mont-blanc">Mont Blanc</a>
           <h1>
             Aster{' '}
-            <small>{macro ? ' / Échantillon simulé en mm' : ' / Site fictif'}</small>
+            <small>
+              {macro ? ` / X ${anchor.x} · Z ${anchor.z} mm` : ' / Site fictif'}
+            </small>
           </h1>
           {macro && scale > 0 && (
             <span
@@ -134,7 +139,7 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
           <div>
             <button
               onClick={() => {
-                showMacro(false)
+                setAnchor(null)
                 site.current?.pose(false)
               }}
             >
@@ -142,7 +147,7 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
             </button>
             <button
               onClick={() => {
-                showMacro(false)
+                setAnchor(null)
                 site.current?.pose(true)
               }}
             >
@@ -152,17 +157,27 @@ function SurfaceAttempt({ light, onRetry }: { light: boolean; onRetry: () => voi
               aria-pressed={macro}
               onClick={() => {
                 site.current?.inspect()
-                showMacro(true)
               }}
             >
               Macro sable
             </button>
+            {macro && (
+              <>
+                <button onClick={() => site.current?.leave()}>
+                  Retour au point de vue
+                </button>
+                <ExportButton
+                  name="sable"
+                  capture={(progress) => site.current?.capture(progress)}
+                />
+              </>
+            )}
             <button onClick={() => setHide(true)}>Masquer</button>
           </div>
           <p>
             {macro
-              ? 'Glisser pour déplacer la loupe · Molette pour grossir · Debout pour sortir'
-              : 'Flèches ou ZQSD pour marcher · Glisser pour regarder · Molette pour zoomer'}
+              ? 'Glisser pour déplacer la loupe · Molette pour grossir · Relief simulé'
+              : 'ZQSD ou flèches · Glisser pour regarder · Molette pour zoomer · Double-clic sur le sol pour examiner le sable'}
           </p>
         </footer>
       )}

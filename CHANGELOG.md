@@ -2,6 +2,7 @@
 
 ## 2026-12-29 — Du sable aux crêtes
 
+- Sur Aster, double-clic pour examiner le sable à un endroit précis, avec sillons et creux. Retour au cadrage précédent et export PNG 8K dans la loupe et sur le Mont-Blanc.
 - Aster propose une loupe sur un échantillon de grains en 3D avec échelle et ombres. Le Mont-Blanc gagne une vue au téléobjectif et des strates simulées. [Parcours et limites](docs/VOYAGE_TEMPS.md).
 
 ## 2026-12-27 — Massif du Mont-Blanc

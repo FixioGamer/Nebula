@@ -1,4 +1,5 @@
-import { createMacro, pixelsPerMillimeter } from './macro.ts'
+import { export8K } from './export.ts'
+import { createMacro, pixelsPerMillimeter, anchorAt, type Anchor } from './macro.ts'
 import { sediment } from './sediment.ts'
 import * as T from 'three'
 import { createRandom, createNoise } from '../../simulation/index.ts'
@@ -166,6 +167,7 @@ export function createSite(
   context: WebGL2RenderingContext,
   onError: (error: unknown) => void,
   onScale: (pixels: number) => void,
+  onAnchor: (anchor: Anchor | null) => void,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, context })
   renderer.shadowMap.enabled = true
@@ -468,7 +470,7 @@ export function createSite(
       if (inspecting && macro) {
         macro.camera.fov = T.MathUtils.clamp(
           macro.camera.fov * Math.exp(e.deltaY * 0.001),
-          6,
+          3,
           36,
         )
         request()
@@ -480,6 +482,35 @@ export function createSite(
     },
     { ...options, passive: false },
   )
+  function inspectAt(anchor: Anchor) {
+    if (!macro || macro.origin.x !== anchor.x || macro.origin.z !== anchor.z) {
+      macro?.dispose()
+      macro = createMacro(cliff, ready, anchor)
+    }
+    inspecting = true
+    macro.reset()
+    onAnchor(anchor)
+    renderer.shadowMap.needsUpdate = true
+    request()
+  }
+  canvas.addEventListener(
+    'dblclick',
+    (e) => {
+      if (inspecting) return
+      const box = canvas.getBoundingClientRect()
+      const ray = new T.Raycaster()
+      ray.setFromCamera(
+        new T.Vector2(
+          ((e.clientX - box.left) * 2) / box.width - 1,
+          1 - ((e.clientY - box.top) * 2) / box.height,
+        ),
+        camera,
+      )
+      const hit = ray.intersectObject(ground, false)[0]
+      if (hit) inspectAt(anchorAt(hit.point.x, hit.point.z))
+    },
+    options,
+  )
   return {
     quality(q: number) {
       level.value = q
@@ -490,11 +521,18 @@ export function createSite(
       resize()
     },
     inspect() {
-      macro ??= createMacro(cliff, ready)
-      inspecting = true
-      macro.reset()
+      inspectAt(anchorAt(x, z))
+    },
+    leave() {
+      inspecting = false
+      onAnchor(null)
       renderer.shadowMap.needsUpdate = true
       request()
+    },
+    capture(progress: (part: number) => void) {
+      if (!inspecting || !macro) throw new Error('Loupe fermée')
+      macro.frame()
+      return export8K(renderer, macro.scene, macro.camera, abort.signal, progress)
     },
     pose(close: boolean) {
       inspecting = false

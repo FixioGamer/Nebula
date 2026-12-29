@@ -16,11 +16,19 @@ La grille de 768 × 768 points couvre environ 20,4 km de côté. La géométrie 
 
 ## Observer le sable
 
-Dans **Explorer le sol → Macro sable**, déplacer la loupe avec la souris ou les flèches et régler le grossissement à la molette. La barre représente environ 1 mm ou 0,25 mm au centre du plan de référence. Les grains en relief peuvent paraître plus grands ou plus petits selon leur distance. **Debout** et **Au ras du sol** ramènent au paysage.
+Sur Aster, double-cliquer sur le terrain pour choisir un point ou ouvrir **Macro sable** pour regarder sous ses pieds. La loupe indique les coordonnées X et Z en millimètres. Glisser ou utiliser les flèches pour explorer la parcelle, puis tourner la molette pour grossir. La barre représente environ 1 mm ou 0,25 mm au centre du plan de référence. **Retour au point de vue** conserve la position et le cadrage de la promenade.
 
-![Échantillon simulé à deux grossissements](orbite/sable.jpg)
+![Même point à deux grossissements](orbite/sable.jpg)
 
-La loupe présente toujours le même échantillon de 46 × 38 mm, indépendant du point où la marche s’est arrêtée. Un générateur déterministe place les gros fragments puis remplit les interstices. Six géométries partagées donnent des grains de diamètres nominaux compris entre 0,124 et 1,56 mm. La texture minérale est une interprétation visuelle. Les contacts peuvent se chevaucher et aucune physique granulaire n’est calculée.
+La loupe reconstruit 46 × 38 mm autour du point choisi. Chaque cellule de 1 mm propose des grains en fonction de ses coordonnées. Les cellules voisines déterminent quels grains restent visibles. Les sillons et les dépressions suivent un champ de hauteur continu. Les diamètres nominaux vont de 0,124 à 1,56 mm. Les contacts peuvent se chevaucher et aucune physique granulaire n’est calculée.
+
+Cette vue séparée simule du sable, même si le rayon passe à travers un rocher avant de toucher le terrain. Le passage entre la marche et la loupe reste discontinu.
+
+### Photographie 8K
+
+**PNG 8K** dans la loupe ou sur le Mont-Blanc calcule quatre vues de 3 840 × 2 160 pixels et les assemble sans interface. Si le téléchargement est bloqué, choisir **Ouvrir le PNG** pour enregistrer la photo depuis un nouvel onglet. La photo conserve le champ vertical et adopte un cadre 16:9. Prévoir plusieurs centaines de Mo disponibles. La résolution du fichier ne change ni la précision des données sources ni la résolution de la promenade.
+
+[Deux extraits des photos 8K](orbite/extraits-8k.jpg) · 960 × 540 pixels au centre de chaque cliché, enregistrés en JPEG sans redimensionnement.
 
 ## Comparer les détails au sol
 
@@ -128,7 +136,7 @@ Repères scientifiques utilisés pour les ordres de grandeur du récit, [histoir
 - [ ] T051 · Associer une graine persistante à chaque petite parcelle.
 - [ ] T052 · Distribuer les pierres selon leur taille et le sens du ruissellement.
 - [ ] T053 · Remplacer progressivement les normales de surface par du vrai relief.
-- [ ] T054 · Faire apparaître les grains de sable visibles depuis la caméra. Loupe disponible sur échantillon fixe, raccord au terrain à réaliser.
+- [ ] T054 · Faire apparaître les grains de sable visibles depuis la caméra. Loupe liée aux coordonnées du terrain. Reste à rendre la transition continue et à distinguer les matériaux.
 - [ ] T055 · Générer des fissures qui suivent la structure de la roche.
 - [ ] T056 · Distribuer les mousses selon l’humidité et l’ombre.
 - [ ] T057 · Construire des brins d’herbe avec courbure et nervures.

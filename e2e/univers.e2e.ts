@@ -578,6 +578,10 @@ test('Surface rocheuse et niveaux de détail', async ({ page }) => {
   await expect(button('Ultra')).toHaveAttribute('aria-pressed', 'true', {
     timeout: 60000,
   })
+  await page.locator('canvas').dblclick({ position: { x: 400, y: 400 } })
+  await expect(page.getByText('Retour au point de vue')).toBeVisible()
+  await expect(button('PNG 8K')).toBeEnabled()
+  await button('Retour au point de vue').click()
   await button('Macro sable').click()
   await expect(page.getByText('1 mm', { exact: true })).toBeVisible({ timeout: 60000 })
   await page.mouse.move(400, 310)

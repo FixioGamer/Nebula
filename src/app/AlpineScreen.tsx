@@ -1,3 +1,4 @@
+import { ExportButton } from './ExportButton.tsx'
 import { useEffect, useRef, useState } from 'react'
 import type { createAlpine } from '../rendering/surface/alpine.ts'
 import '../ui/theme/surface.css'
@@ -91,6 +92,10 @@ export function AlpineScreen() {
               }}
             />
           </label>
+          <ExportButton
+            name="mont-blanc"
+            capture={(progress) => engine.current?.capture(progress)}
+          />
           <button onClick={() => hide(true)}>Masquer</button>
           <p>
             Glisser pour regarder · Molette pour zoomer ·{' '}

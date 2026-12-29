@@ -1,3 +1,4 @@
+import { export8K } from './export.ts'
 import { createNoise } from '../../simulation/index.ts'
 import * as T from 'three'
 import { decodeHeights, density, side, spacing, slope, visibility } from './massif.ts'
@@ -238,6 +239,9 @@ export async function createAlpine(canvas: HTMLCanvasElement, signal: AbortSigna
   resize()
   return {
     pose,
+    capture(progress: (part: number) => void) {
+      return export8K(renderer, scene, camera, signal, progress)
+    },
     quality(q: number) {
       quality = q
       detail.value = q / 10
