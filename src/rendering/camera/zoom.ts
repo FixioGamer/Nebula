@@ -36,3 +36,14 @@ export function easeAltitude(current: number, target: number, seconds: number): 
   const next = target * (current / target) ** Math.exp(-EASING * Math.max(0, seconds))
   return Math.abs(next / target - 1) < 0.001 ? target : next
 }
+
+/** Chaque approche diminue l'altitude sans éloigner une caméra déjà proche. */
+export function approachHeight(altitude: number, range: ZoomRange) {
+  return clampAltitude(Math.min(altitude * 0.5, 0.4 * range.surfaceRadius), range)
+}
+
+/** Ralentit seulement l'animation de présentation pour pouvoir observer la matière.
+ * Le temps de la simulation reste indépendant de la distance. */
+export function previewRate(altitude: number) {
+  return Math.max(0, Math.min(1, altitude / 0.4))
+}

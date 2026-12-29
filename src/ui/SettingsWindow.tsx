@@ -73,9 +73,9 @@ export function SettingsWindow({
         </p>
         <p className="muted">Vise {preset.budget.framesPerSecond} images par seconde.</p>
         <p className="muted">
-          Banc d’essai : textures de {preset.textureWidth} points, atmosphère en{' '}
-          {preset.atmosphereSteps} pas, ombres : {yesNo(preset.shadows)}, éclat :{' '}
-          {yesNo(preset.bloom)}.
+          Planètes · textures de {preset.textureWidth} × {preset.textureWidth / 2} pixels,
+          atmosphère en {preset.atmosphereSteps} pas, ombres : {yesNo(preset.shadows)},
+          éclat : {yesNo(preset.bloom)}.
         </p>
         {saveFailed && (
           <p role="alert" className="error">

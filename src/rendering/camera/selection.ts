@@ -36,6 +36,14 @@ export function createSelection(
     if (!selected) return
     camera.updateMatrixWorld()
     position.set(...selected.center)
+    if (selected.distant) {
+      if (
+        pickObject(camera.position.toArray(), selected.center, options.objects, 0) !==
+        selected
+      )
+        return
+      position.add(camera.position)
+    }
     const distance = position.distanceTo(camera.position)
     camera.getWorldDirection(forward)
     // Derrière la caméra, la projection serait trompeuse.

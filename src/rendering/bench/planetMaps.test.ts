@@ -55,3 +55,44 @@ describe('carte du relief', () => {
     expect(highest).toBeGreaterThan(50)
   })
 })
+
+describe('aperçu orbital des univers', () => {
+  const make = (seed: string, width = 128) =>
+    generatePlanetMaps(seed, width, undefined, true)
+  it('conserve le profil après réouverture et changement de qualité', () => {
+    const a = make('aurore')
+    expect(make('aurore').coverage).toEqual(a.coverage)
+    expect(make('aurore', 256).coverage.ocean).toBeCloseTo(a.coverage.ocean, 1)
+    expect(make('poussière').coverage).not.toEqual(a.coverage)
+  })
+  it('pondère les nuages par la surface des rangées et sépare mer et glace', () => {
+    const a = make('aurore')
+    let total = 0,
+      clouds = 0
+    for (let i = 0; i < a.width * a.height; i++) {
+      const w = Math.sin(((Math.floor(i / a.width) + 0.5) * Math.PI) / a.height)
+      total += w
+      if (a.clouds[i * 4 + 3]! >= 120) clouds += w
+    }
+    expect(a.coverage.clouds).toBeCloseTo(clouds / total, 6)
+    expect(a.coverage.ocean + a.coverage.ice).toBeLessThanOrEqual(1)
+  })
+})
+
+describe('familles orbitales', () => {
+  const make = (seed: string) => generatePlanetMaps(seed, 64, undefined, true)
+  it('sépare les bassins des déserts et les océans des glaces', () => {
+    expect(make('nebula').coverage).toMatchObject({ family: 'desert', ocean: 0, ice: 0 })
+    expect(make('lune').coverage.ocean).toBeGreaterThan(0.8)
+    expect(make('poussière').coverage.ice).toBeGreaterThan(0.95)
+  })
+  it('ne donne aucun relief rocheux aux géantes et varie les bandes', () => {
+    const gas = make('delta')
+    const cold = make('azur')
+    expect(gas.coverage.family).toBe('gas')
+    expect(cold.coverage.family).toBe('neptune')
+    expect(gas.relief.some(Boolean) || cold.relief.some(Boolean)).toBe(false)
+    expect(gas.color).not.toEqual(cold.color)
+    expect(make('delta').color).toEqual(gas.color)
+  })
+})

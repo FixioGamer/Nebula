@@ -1,8 +1,12 @@
 # NEBULA — Feuille de route : 440 étapes, 44 phases
 
+[Voyage dans le temps et réalisme](docs/VOYAGE_TEMPS.md) — 180 sous-étapes complémentaires. Frise narrative et comparaison A/B/C disponibles.
+
 Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Remplace le plan à 2 000 étapes (docs/archives). Phases 41 à 44 ajoutées pour couvrir la vision du porteur du projet. Les étapes sont suivies dans l'ordre des numéros ; les partielles des phases 01 à 03 sont complétées quand elles deviennent nécessaires.
 
-État mesuré sur le code : 43 terminées, 10 partielles, 387 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
+État mesuré sur le code : 49 terminées, 13 partielles, 378 à faire. Les étapes sont suivies dans l'ordre des numéros ; depuis le 26 décembre 2026, on reprend d'abord celles laissées de côté (006 à 030).
+
+[Notre Univers](docs/NOTRE_UNIVERS.md) ouvre un atlas du Système solaire avec lecture temporelle réversible. Les étapes 160, 161, 162 et 170 sont amorcées dans cet atlas. Leur intégration à la scène 3D reste à faire.
 
 ## Phase 01 — Architecture et consolidation
 
@@ -51,48 +55,52 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 
 ## Phase 04 — Moteur graphique 3D
 
-| Étape | Titre                                 | État      |
-| ----- | ------------------------------------- | --------- |
-| 031   | Scène principale et boucle de rendu   | partielle |
-| 032   | Choix WebGL2 ou WebGPU                | terminée  |
-| 033   | Pipeline HDR linéaire et tone mapping | terminée  |
-| 034   | Exposition physique                   | terminée  |
-| 035   | Matériaux PBR                         | terminée  |
-| 036   | Organisation des shaders              | terminée  |
-| 037   | Ombres                                | terminée  |
-| 038   | Post-traitement mesuré                | terminée  |
-| 039   | Ressources GPU et cycle de vie        | terminée  |
-| 040   | Qualité adaptée au matériel           | terminée  |
+| Étape | Titre                                 | État     |
+| ----- | ------------------------------------- | -------- |
+| 031   | Scène principale et boucle de rendu   | terminée |
+| 032   | Choix WebGL2 ou WebGPU                | terminée |
+| 033   | Pipeline HDR linéaire et tone mapping | terminée |
+| 034   | Exposition physique                   | terminée |
+| 035   | Matériaux PBR                         | terminée |
+| 036   | Organisation des shaders              | terminée |
+| 037   | Ombres                                | terminée |
+| 038   | Post-traitement mesuré                | terminée |
+| 039   | Ressources GPU et cycle de vie        | terminée |
+| 040   | Qualité adaptée au matériel           | terminée |
 
 ## Phase 05 — Caméras, échelles et navigation
 
-| Étape | Titre                      | État      |
-| ----- | -------------------------- | --------- |
-| 041   | Caméra orbitale            | terminée  |
-| 042   | Zoom continu               | terminée  |
-| 043   | Vol libre                  | terminée  |
-| 044   | Approche d'une cible       | terminée  |
-| 045   | Inertie et confort         | terminée  |
-| 046   | Champ de vision naturel    | terminée  |
-| 047   | Sélection d'objets         | partielle |
-| 048   | Changement d'échelle       | à faire   |
-| 049   | Clavier, souris et manette | à faire   |
-| 050   | Repères de distance        | à faire   |
+La 048 couvre le changement d’échelle de l’aperçu orbital au survol. Le relief appartient aux étapes 191 à 200, l’atterrissage à la 315, la marche à la 322 et les collisions au sol à la 333. Voir [le périmètre et les limites](docs/orbite/048.md).
+
+| Étape | Titre                      | État     |
+| ----- | -------------------------- | -------- |
+| 041   | Caméra orbitale            | terminée |
+| 042   | Zoom continu               | terminée |
+| 043   | Vol libre                  | terminée |
+| 044   | Approche d'une cible       | terminée |
+| 045   | Inertie et confort         | terminée |
+| 046   | Champ de vision naturel    | terminée |
+| 047   | Sélection d'objets         | terminée |
+| 048   | Changement d'échelle       | terminée |
+| 049   | Clavier, souris et manette | terminée |
+| 050   | Repères de distance        | terminée |
 
 ## Phase 06 — Coordonnées et distances extrêmes
 
-| Étape | Titre                      | État    |
-| ----- | -------------------------- | ------- |
-| 051   | Unités astronomiques       | à faire |
-| 052   | Coordonnées hiérarchiques  | à faire |
-| 053   | Origine flottante          | à faire |
-| 054   | Profondeur logarithmique   | à faire |
-| 055   | Repères locaux             | à faire |
-| 056   | Précision dans les shaders | à faire |
-| 057   | Secteurs de l'espace       | à faire |
-| 058   | Transitions de repère      | à faire |
-| 059   | Orientation des corps      | à faire |
-| 060   | Validation de la précision | à faire |
+La 052 distingue [les adresses des mondes](docs/orbite/README.md) et leurs coordonnées physiques. Les adresses et les positions relatives dans le repère de la planète fonctionnent. Les positions communes à toutes les échelles restent à construire.
+
+| Étape | Titre                      | État      |
+| ----- | -------------------------- | --------- |
+| 051   | Unités astronomiques       | terminée  |
+| 052   | Coordonnées hiérarchiques  | partielle |
+| 053   | Origine flottante          | à faire   |
+| 054   | Profondeur logarithmique   | à faire   |
+| 055   | Repères locaux             | à faire   |
+| 056   | Précision dans les shaders | à faire   |
+| 057   | Secteurs de l'espace       | à faire   |
+| 058   | Transitions de repère      | à faire   |
+| 059   | Orientation des corps      | à faire   |
+| 060   | Validation de la précision | à faire   |
 
 ## Phase 07 — Génération procédurale et seeds
 
@@ -231,33 +239,33 @@ Références : docs/CAHIER_DES_CHARGES_V3.md et docs/EXIGENCES_VISUELLES.md. Rem
 
 ## Phase 16 — Systèmes stellaires
 
-| Étape | Titre                     | État    |
-| ----- | ------------------------- | ------- |
-| 151   | Étoile et cortège         | à faire |
-| 152   | Binaires                  | à faire |
-| 153   | Systèmes multiples        | à faire |
-| 154   | Architecture des planètes | à faire |
-| 155   | Zone habitable            | à faire |
-| 156   | Lunes                     | à faire |
-| 157   | Anneaux                   | à faire |
-| 158   | Astéroïdes                | à faire |
-| 159   | Comètes                   | à faire |
-| 160   | Vue du système            | à faire |
+| Étape | Titre                     | État      |
+| ----- | ------------------------- | --------- |
+| 151   | Étoile et cortège         | à faire   |
+| 152   | Binaires                  | à faire   |
+| 153   | Systèmes multiples        | à faire   |
+| 154   | Architecture des planètes | à faire   |
+| 155   | Zone habitable            | à faire   |
+| 156   | Lunes                     | à faire   |
+| 157   | Anneaux                   | à faire   |
+| 158   | Astéroïdes                | à faire   |
+| 159   | Comètes                   | à faire   |
+| 160   | Vue du système            | partielle |
 
 ## Phase 17 — Mécanique orbitale
 
-| Étape | Titre                       | État    |
-| ----- | --------------------------- | ------- |
-| 161   | Orbites de Kepler           | à faire |
-| 162   | Excentricité et inclinaison | à faire |
-| 163   | Périodes                    | à faire |
-| 164   | Rotation                    | à faire |
-| 165   | Jours et saisons            | à faire |
-| 166   | Éclipses                    | à faire |
-| 167   | Marées                      | à faire |
-| 168   | Résonances                  | à faire |
-| 169   | Stabilité                   | à faire |
-| 170   | Trajectoires affichées      | à faire |
+| Étape | Titre                       | État      |
+| ----- | --------------------------- | --------- |
+| 161   | Orbites de Kepler           | partielle |
+| 162   | Excentricité et inclinaison | partielle |
+| 163   | Périodes                    | à faire   |
+| 164   | Rotation                    | à faire   |
+| 165   | Jours et saisons            | à faire   |
+| 166   | Éclipses                    | à faire   |
+| 167   | Marées                      | à faire   |
+| 168   | Résonances                  | à faire   |
+| 169   | Stabilité                   | à faire   |
+| 170   | Trajectoires affichées      | partielle |
 
 ## Phase 18 — Formation des planètes
 

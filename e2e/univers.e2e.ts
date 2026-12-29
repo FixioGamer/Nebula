@@ -39,7 +39,9 @@ test('un univers créé est retrouvé après rechargement et rouvert', async ({ 
   ).toBeVisible()
   await expect(page.getByText('graine-e2e')).toBeVisible()
   // La scène principale a réellement dessiné une image.
-  await expect(page.getByText('Scène de travail', { exact: false })).toBeVisible()
+  await expect(page.getByText('Aperçu orbital', { exact: false })).toBeVisible({
+    timeout: 45000,
+  })
   await expect(page.locator('canvas')).toHaveCount(1)
 })
 
@@ -104,7 +106,7 @@ test('la scène d’univers repart après une perte de la carte graphique', asyn
   await page.getByLabel('Nom').fill('Panne')
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Panne' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
 
   // Sans effet si la scène tourne en WebGPU : le test est alors sans objet.
   const lost = await page.evaluate(`(() => {
@@ -123,18 +125,23 @@ test('la scène d’univers repart après une perte de la carte graphique', asyn
 })
 
 test('la caméra tourne autour de la scène et se recentre', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 960, height: 600 })
   // Sans animations, deux vues identiques donnent la même image.
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/creer')
   await page.getByLabel('Nom').fill('Orbite')
+  await page.getByLabel('Graine').fill('aurore')
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Orbite' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
+  // L'orbite de la lune évolue même quand les animations sont réduites.
+  await page.getByRole('button', { name: 'Pause' }).click()
   await page.getByRole('button', { name: 'Masquer les informations' }).click()
 
   // Une bande au centre, loin des boutons et de l'horloge.
   const view = () =>
-    page.screenshot({ clip: { x: 340, y: 160, width: 600, height: 300 } })
+    page.screenshot({ clip: { x: 310, y: 170, width: 350, height: 175 } })
   // Sur une machine lente, la première image tarde : on attend une vue stable.
   let start = await view()
   await expect
@@ -174,7 +181,7 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
   await expect.poll(moved).toBe(true)
   await page.getByRole('button', { name: 'Recentrer la vue' }).click()
   await expect.poll(moved).toBe(false)
-  await page.mouse.dblclick(655, 345)
+  await page.mouse.dblclick(495, 285)
   await expect.poll(moved).toBe(true)
   // Le double-clic a aussi sélectionné l'objet : on retire le cercle.
   await page.evaluate('document.activeElement.blur()')
@@ -184,13 +191,19 @@ test('la caméra tourne autour de la scène et se recentre', async ({ page }) =>
 
   // Vol libre : avancer au clavier, regarder à la souris, puis tout annuler.
   await page.getByRole('button', { name: 'Vol libre' }).click()
+  await expect(page.locator('canvas')).toHaveCSS('cursor', 'grab')
+  await expect(page.getByRole('button', { name: 'Revenir en orbite' })).toBeVisible()
+  // Laisser passer un rendu de vol puis arrêter avant la capture.
   await page.keyboard.down('KeyW')
-  await page.waitForTimeout(800)
+  await page.evaluate(
+    'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
+  )
   await page.keyboard.up('KeyW')
   await expect.poll(moved).toBe(true)
   await page.getByRole('button', { name: 'Recentrer la vue' }).click()
   await expect.poll(moved).toBe(false)
   await page.getByRole('button', { name: 'Vol libre' }).click()
+  await expect(page.locator('canvas')).toHaveCSS('cursor', 'grab')
   await page.mouse.move(400, 300)
   await page.mouse.down()
   await page.mouse.move(600, 300, { steps: 5 })
@@ -204,9 +217,10 @@ test('un objet se sélectionne au clic ou au clavier', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/creer')
   await page.getByLabel('Nom').fill('Choix')
+  await page.getByLabel('Graine').fill('aurore')
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Choix' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
   await page.getByRole('button', { name: 'Masquer les informations' }).click()
   const panel = page.getByRole('region', { name: 'Sélection' })
   const marker = page.locator('.selection-marker')
@@ -214,7 +228,8 @@ test('un objet se sélectionne au clic ou au clavier', async ({ page }) => {
   const centre = { x: size.width / 2, y: size.height / 2 }
 
   await page.mouse.click(centre.x, centre.y)
-  await expect(panel.getByRole('heading', { name: 'Objet témoin' })).toBeVisible()
+  await expect(panel.getByRole('heading', { name: 'Planète rocheuse' })).toBeVisible()
+  await expect(panel.getByText('Océans libres de glace')).toBeVisible()
   await expect(marker).toBeVisible()
   // Glisser fait tourner la vue sans toucher à la sélection.
   await page.mouse.move(centre.x, 120)
@@ -275,7 +290,7 @@ test('les vues 3D passent le contrôle d’accessibilité', async ({ page }) => 
   test.setTimeout(180_000)
   await createUniverse(page, 'Vue', '1')
   await page.getByRole('button', { name: 'Ouvrir Vue' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
   expect(await problems(page)).toEqual([])
 
   await page.evaluate('document.activeElement.blur()')
@@ -311,7 +326,7 @@ test('l’interface s’efface au repos et revient au mouvement', async ({ page 
   await page.getByLabel('Nom').fill('Repos')
   await page.getByRole('button', { name: 'Créer l’univers' }).click()
   await page.getByRole('button', { name: 'Ouvrir Repos' }).click()
-  await expect(page.getByText('Scène de travail')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 45_000 })
   const actions = page.locator('main.hud > .actions')
   await expect(actions).toHaveCSS('opacity', '0', { timeout: 15_000 })
   await page.mouse.move(500, 300)
@@ -373,4 +388,268 @@ test('le mode photo masque les panneaux, garde le cadrage et exporte un PNG', as
     page.getByRole('button', { name: 'Mode photo', exact: true }),
   ).toBeFocused()
   await expect(canvas).toHaveCount(1)
+})
+
+test('le crépuscule conserve le canevas et permet le retour en orbite', async ({
+  page,
+}) => {
+  test.setTimeout(150000)
+  await page.setViewportSize({ width: 800, height: 500 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await createUniverse(page, 'Horizon', 'aurore')
+  await page.getByRole('button', { name: 'Ouvrir Horizon' }).click()
+  const twilight = page.getByRole('button', { name: 'Voir le crépuscule' })
+  await expect(twilight).toBeVisible({ timeout: 75000 })
+  await page.evaluate("document.querySelector('canvas').id='orbite'")
+  await twilight.click()
+  await expect(page.getByRole('button', { name: 'Revenir en orbite' })).toBeVisible()
+  await expect(page.locator('canvas#orbite')).toBeVisible()
+  await page.getByRole('button', { name: 'Recentrer la vue' }).click()
+  await expect(page.getByRole('button', { name: 'Vol libre' })).toBeVisible()
+  await expect(page.locator('canvas#orbite')).toBeVisible()
+})
+
+test('la lune rejoint le champ de vision et sa fiche décrit l’orbite', async ({
+  page,
+}) => {
+  test.setTimeout(150000)
+  await page.setViewportSize({ width: 960, height: 600 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await createUniverse(page, 'Satellite', 'nebula')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Ouvrir Satellite').click()
+  await expect(button('Voir la lune')).toBeVisible({ timeout: 75000 })
+  await button('Pause').click()
+  await button('Voir la lune').click()
+  await expect(button('Revenir en orbite')).toBeVisible()
+  await expect(button('Reprendre')).toBeVisible()
+  await button('Inspecter').click()
+  await expect(page.getByText('Période orbitale')).toBeVisible()
+  await expect(page.getByText('Disque dégagé')).toBeVisible()
+  await expect(page.getByText('Diamètre apparent')).toBeVisible()
+  await button('Fermer la fiche').click()
+  await button('Recentrer la vue').click()
+  await expect(button('Vol libre')).toBeVisible()
+})
+
+for (const [seed, command, altitude] of [
+  ['nebula', 'Survoler la surface', '3,5 km'],
+  ['delta', 'Survoler les nuages', '105 km'],
+] as const) {
+  test('survol local · ' + seed, async ({ page }) => {
+    test.setTimeout(150000)
+    await page.setViewportSize({ width: 960, height: 600 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await createUniverse(page, 'Survol', seed)
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    await button('Ouvrir Survol').click()
+    await expect(button(command)).toBeVisible({ timeout: 75000 })
+    await button(command).click()
+    await expect(page.locator('canvas')).toHaveCSS('cursor', 'grab')
+    const reading = page.getByText(altitude, { exact: true })
+    await expect(reading).toBeVisible()
+    await page.keyboard.down('ArrowUp')
+    await page.evaluate(
+      'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
+    )
+    await page.keyboard.up('ArrowUp')
+    await expect(reading).toBeVisible()
+    await page.keyboard.down('Space')
+    try {
+      await expect(reading).toHaveCount(0)
+    } finally {
+      await page.keyboard.up('Space')
+    }
+    await button('Recentrer la vue').click()
+    await expect(button('Vol libre')).toBeVisible()
+  })
+}
+
+test('les mondes partagent l’horloge et retrouvent leur adresse', async ({ page }) => {
+  test.setTimeout(300000)
+  await page.setViewportSize({ width: 960, height: 680 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await createUniverse(page, 'Voyage', 'nebula')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Ouvrir Voyage').click()
+  const ready = async (name: string) =>
+    expect(button(name)).toBeVisible({ timeout: 90000 })
+  await ready('Survoler la surface')
+  await button('Pause').click()
+  const date = await page.locator('.time-value').innerText()
+  await button('Mondes').click()
+  await button('Système suivant').click()
+  await expect(page.getByText('Système 2', { exact: true })).toBeVisible()
+  await button('Système précédent').click()
+  await page.getByRole('button', { name: /Planète 7 · Géante gazeuse/ }).click()
+  await ready('Survoler les nuages')
+  await expect(page.locator('.time-value')).toHaveText(date)
+  await button('Inspecter').click()
+  await expect(page.getByText('Caméra → centre lunaire')).toBeVisible()
+  await button('Fermer la fiche').click()
+  await button('Mondes').click()
+  await page.getByRole('button', { name: /Planète 1 · Monde désertique/ }).click()
+  await ready('Survoler la surface')
+  await expect(page.locator('.time-value')).toHaveText(date)
+  await expect(page.getByText('G1 · S1 · P1 · Monde désertique')).toBeVisible()
+})
+
+test('une manette standard sélectionne un monde puis le désélectionne', async ({
+  page,
+}) => {
+  test.setTimeout(150000)
+  await page.setViewportSize({ width: 900, height: 630 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await createUniverse(page, 'Manette', 'nebula')
+  await page.getByRole('button', { name: 'Ouvrir Manette' }).click()
+  await expect(page.getByText('Aperçu orbital')).toBeVisible({ timeout: 75000 })
+  await page.evaluate(`(() => {
+    Object.defineProperty(navigator, 'getGamepads', {
+      configurable: true,
+      value: () => [
+        {
+          connected: true,
+          mapping: 'standard',
+          axes: [0, 0, 0, 0],
+          buttons: [0, 1].map((i) => ({
+            value: document.body.dataset.pad === String(i) ? 1 : 0,
+          })),
+        },
+      ],
+    })
+    document.body.dataset.pad = '0'
+    window.dispatchEvent(new Event('gamepadconnected'))
+  })()`)
+  const panel = page.getByRole('region', { name: 'Sélection' })
+  await expect(panel).toBeVisible()
+  await page.evaluate(`(() => {
+    document.body.dataset.pad = '1'
+  })()`)
+  await expect(panel).toBeHidden()
+})
+
+test('Notre Univers permet de remonter le temps et de changer de planète', async ({
+  page,
+}) => {
+  await page.goto('/#/notre-univers')
+  const date = page.getByLabel('Date UTC')
+  await page.getByRole('button', { name: 'An 1250' }).click()
+  await expect(date).toHaveValue('1250-01-01')
+  await page.getByRole('button', { name: 'Saturne' }).click()
+  await expect(page.getByRole('heading', { name: 'Saturne' })).toBeVisible()
+  await page.getByRole('button', { name: 'Reculer' }).click()
+  await expect(date).toHaveValue(/^1249-/)
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await date.fill('2000-01-01')
+  await page.getByRole('button', { name: 'Avancer' }).click()
+  await expect(date).not.toHaveValue('2000-01-01')
+  await page.getByRole('button', { name: 'Accueil' }).click()
+  await expect(page.getByRole('button', { name: 'Créer un univers' })).toBeVisible()
+})
+
+test('Chronologie du Big Bang aux archives futures', async ({ page }) => {
+  await page.goto('/#/notre-univers')
+  await page.getByText('Voyage dans le temps').click()
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Big Bang').click()
+  await expect(button('Reculer')).toBeDisabled()
+  await button('Avancer').click()
+  await expect(button('Reculer')).toBeEnabled()
+  await button('Pause').click()
+  await page.getByRole('spinbutton').fill('-776')
+  await button('Aller').click()
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('An 1250')
+  await page.getByLabel('Chapitre', { exact: true }).selectOption('250')
+  await expect(page.getByRole('heading', { name: 'Les ports lunaires' })).toBeVisible()
+  await button('+12 milliards').click()
+  await expect(button('Avancer')).toBeDisabled()
+  await button('Reculer').click()
+  await expect(button('Avancer')).toBeEnabled()
+})
+
+test('Surface rocheuse et niveaux de détail', async ({ page }) => {
+  test.setTimeout(200_000)
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.text().includes('Shader Error')) errors.push(message.text())
+  })
+  await page.goto('/#/surface')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await expect(button('Ultra')).toHaveAttribute('aria-pressed', 'true', {
+    timeout: 60000,
+  })
+  await page.locator('canvas').dblclick({ position: { x: 400, y: 400 } })
+  await expect(page.getByText('Retour au point de vue')).toBeVisible()
+  await expect(button('PNG 8K')).toBeEnabled()
+  await button('Retour au point de vue').click()
+  await button('Macro sable').click()
+  await expect(page.getByText('1 mm', { exact: true })).toBeVisible({ timeout: 60000 })
+  await page.mouse.move(400, 310)
+  await page.mouse.wheel(0, -2000)
+  await expect(page.getByText('0,25 mm', { exact: true })).toBeVisible({ timeout: 60000 })
+  await button('Au ras du sol').click()
+  await expect(button('Macro sable')).toHaveAttribute('aria-pressed', 'false')
+  const width = await page.locator('canvas').getAttribute('width')
+  await button('Standard').click()
+  await expect(page.locator('canvas')).not.toHaveAttribute('width', width!)
+  await button('Élevé').click()
+  await button('Ultra').click()
+  await expect(page.locator('canvas')).toHaveAttribute('width', width!)
+  await button('Masquer').click()
+  await page.keyboard.press('Escape')
+  await button('Debout').click()
+  await page.getByText('← Accueil').click()
+  await expect(button('Explorer le sol')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('Surface indisponible puis relance sans anticrénelage', async ({ page }) => {
+  test.setTimeout(180000)
+  await page.addInitScript(`{
+ const get=HTMLCanvasElement.prototype.getContext
+ HTMLCanvasElement.prototype.getContext=function(type, options){
+ if(type==='webgl2' && (options?.antialias || !document.body?.dataset.retry))return null
+ return get.apply(this,arguments)
+ }
+ }`)
+  await page.goto('/#/surface')
+  await expect(page.getByRole('alert')).toContainText('Le navigateur refuse WebGL 2')
+  await expect(
+    page.getByRole('img', { name: 'Aster debout et au ras du sol' }),
+  ).toBeVisible()
+  await page.evaluate("document.body.dataset.retry = '1'")
+  await page.getByText('Réessayer en mode léger').click()
+  await expect(page.getByRole('button', { name: 'Standard' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+    { timeout: 60000 },
+  )
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})
+
+test('Mont Blanc, quatre points de vue et qualité réglable', async ({ page }) => {
+  test.setTimeout(240000)
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.text().includes('Shader Error')) errors.push(message.text())
+  })
+  await page.setViewportSize({ width: 720, height: 480 })
+  await page.goto('/#/mont-blanc')
+  const quality = page.getByRole('slider')
+  await expect(quality).toBeVisible({ timeout: 90000 })
+  await expect(quality).toHaveValue('10')
+  await quality.press('Home')
+  await expect(quality).toHaveValue('0')
+  await expect(page.locator('canvas')).toHaveAttribute('width', '468')
+  await quality.press('End')
+  await expect(page.locator('canvas')).toHaveAttribute('width', '1440')
+  for (const name of ['Vue est', 'Panorama', 'Téléobjectif', 'Face nord']) {
+    const btn = page.getByRole('button', { name })
+    await btn.click()
+    await expect(btn).toHaveAttribute('aria-pressed', 'true')
+  }
+  await page.getByText('Masquer').click()
+  await page.keyboard.press('Escape')
+  await expect(quality).toBeVisible()
+  expect(errors).toEqual([])
 })

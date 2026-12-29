@@ -11,8 +11,8 @@ export interface Orbit {
   readonly theta: number
 }
 
-/** Zoom autour de l'objet témoin, de tout près à très loin. */
-export const UNIVERSE_ZOOM = { surfaceRadius: 1.1, minAltitude: 0.15, maxAltitude: 40 }
+/** Zoom autour de l'astre central, de tout près à très loin. */
+export const UNIVERSE_ZOOM = { surfaceRadius: 1, minAltitude: 0.012, maxAltitude: 40 }
 
 const TURN = Math.PI / 36
 const ZOOM = 1.25

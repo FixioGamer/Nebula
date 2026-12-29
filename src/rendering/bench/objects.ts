@@ -1,4 +1,7 @@
 import {
+  angularDiameter,
+  ASTRONOMICAL_UNIT,
+  irradiance,
   formatGravity,
   formatLength,
   formatMass,
@@ -10,7 +13,8 @@ import type { Selectable } from '../camera/pick.ts'
 import { SUN_DIRECTION } from '../shaders/atmosphereModel.ts'
 
 /** Demi-diamètre apparent du Soleil vu de la Terre, en radians. */
-const SUN_ANGULAR_RADIUS = 0.00465
+export const SUN_ANGULAR_RADIUS =
+  angularDiameter(SUN_REFERENCE.radius, ASTRONOMICAL_UNIT) / 2
 const SUN_DISTANCE = 100
 const length = Math.hypot(...SUN_DIRECTION)
 
@@ -20,7 +24,7 @@ export const SUN = {
     (SUN_DIRECTION[1] / length) * SUN_DISTANCE,
     (SUN_DIRECTION[2] / length) * SUN_DISTANCE,
   ],
-  radius: SUN_DISTANCE * SUN_ANGULAR_RADIUS,
+  radius: SUN_DISTANCE * Math.sin(SUN_ANGULAR_RADIUS),
 } as const
 
 export const BENCH_OBJECTS: readonly Selectable[] = [
@@ -45,5 +49,22 @@ export const BENCH_OBJECTS: readonly Selectable[] = [
     ],
     note: 'Il éclaire la planète. Sa taille apparente est celle du Soleil vu de la Terre.',
     ...SUN,
+  },
+]
+
+export const SUN_VIEW_FACTS = [
+  {
+    label: 'Diamètre apparent',
+    value:
+      ((SUN_ANGULAR_RADIUS * 360) / Math.PI).toLocaleString('fr-FR', {
+        maximumFractionDigits: 3,
+      }) + '°',
+  },
+  {
+    label: 'Flux hors atmosphère',
+    value:
+      Math.round(irradiance(SUN_REFERENCE.luminosity, ASTRONOMICAL_UNIT)).toLocaleString(
+        'fr-FR',
+      ) + ' W/m²',
   },
 ]

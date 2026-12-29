@@ -5,6 +5,10 @@ describe('adresses des écrans', () => {
   it('retrouve chaque écran depuis son adresse', () => {
     const routes: Route[] = [
       { screen: 'start' },
+      { screen: 'solar' },
+      { screen: 'surface' },
+      { screen: 'alpine' },
+      { screen: 'history' },
       { screen: 'create' },
       { screen: 'library' },
       { screen: 'bench' },

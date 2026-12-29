@@ -7,6 +7,8 @@ import {
   Vector3,
   type PerspectiveCamera,
 } from 'three'
+import { advanceFlyover, flyoverView } from './flyover.ts'
+import { watchPad, type PadInput } from './gamepad.ts'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createContinuousZoom } from './continuousZoom.ts'
 import {
@@ -21,7 +23,7 @@ import { orbitFromKey, zoomFromKey } from './orbit.ts'
 import type { Selectable } from './pick.ts'
 import { createSelection } from './selection.ts'
 import { hitSphere, planTravel } from './travel.ts'
-import type { ZoomRange } from './zoom.ts'
+import { approachHeight, type ZoomRange } from './zoom.ts'
 import type { CameraPreferences } from '../../config/index.ts'
 
 /** Part de l'élan d'orbite absorbée par seconde. */
@@ -29,8 +31,6 @@ const ORBIT_BRAKE = 5
 /** Radians par point de souris, en vol. */
 const LOOK = 0.0035
 const PITCH_LIMIT = Math.PI / 2 - 0.02
-/** Hauteur d'arrivée d'un voyage, en rayons de l'objet. */
-const ARRIVAL = 0.4
 
 interface Options extends ZoomRange {
   readonly smooth: boolean
@@ -52,6 +52,7 @@ export function createCameraRig(
   options: Options,
 ) {
   let flying = false
+  let local = false
   let sensitivity = 1
   let chosenFov = camera.fov
   const onChange = () => options.onChange?.()
@@ -69,6 +70,7 @@ export function createCameraRig(
 
   let travel: {
     plan: ReturnType<typeof planTravel>
+    arrival: { orientation: Quaternion; complete: () => void } | undefined
     start: Quaternion
     elapsed: number
   } | null = null
@@ -77,10 +79,13 @@ export function createCameraRig(
   let boost = false
   /** Vitesse de vol, dans le repère de la caméra. */
   let velocity: Vec3 = [0, 0, 0]
+  const flightBasis = new Quaternion()
   const look = new Euler(0, 0, 0, 'YXZ')
   const offset = new Vector3()
   const spherical = new Spherical()
   const initialNear = camera.near
+  const homePosition = camera.position.clone()
+  const homeOrientation = camera.quaternion.clone()
 
   const altitude = () => camera.position.length() - options.surfaceRadius
   const fitNear = () => {
@@ -98,6 +103,10 @@ export function createCameraRig(
     // Si l'on regardait ailleurs, on se tourne vers l'objet en chemin.
     const target = camera.quaternion.clone()
     camera.quaternion.slerpQuaternions(travel.start, target, Math.min(1, t * 2))
+    if (travel.arrival) {
+      const blend = Math.max(0, Math.min(1, (t - 0.35) / 0.65))
+      camera.quaternion.slerp(travel.arrival.orientation, blend * blend * (3 - 2 * blend))
+    }
     fitNear()
     onChange()
   }
@@ -113,7 +122,20 @@ export function createCameraRig(
   }
 
   /** Voyage jusqu'au-dessus de la direction donnée (depuis le centre). */
-  const travelTo = (direction: Vector3, height: number) => {
+  const finishTravel = () => {
+    const arrival = travel?.arrival
+    if (!arrival) return stopTravel()
+    travel = null
+    zoom.sync()
+    setFlying(true)
+    arrival.complete()
+    onChange()
+  }
+  const travelTo = (
+    direction: Vector3,
+    height: number,
+    arrival?: { orientation: Quaternion; complete: () => void },
+  ) => {
     stopTravel()
     setFlying(false)
     // Solde l'élan d'un glissement précédent.
@@ -129,6 +151,7 @@ export function createCameraRig(
       altitude: Math.min(options.maxAltitude, Math.max(options.minAltitude, height)),
     }
     travel = {
+      arrival,
       plan: planTravel(from, to, options.surfaceRadius),
       start: camera.quaternion.clone(),
       elapsed: 0,
@@ -137,7 +160,7 @@ export function createCameraRig(
     // Moins d'animations demandé : on arrive directement.
     if (options.smooth) return onChange()
     follow(1)
-    stopTravel()
+    finishTravel()
   }
 
   const raycaster = new Raycaster()
@@ -157,7 +180,7 @@ export function createCameraRig(
     )
     if (!hit) return
     // De près, chaque double-clic divise encore la hauteur.
-    const height = Math.min(altitude() / 2, ARRIVAL * options.surfaceRadius)
+    const height = approachHeight(altitude(), options)
     travelTo(new Vector3(...hit), height)
   }
 
@@ -174,11 +197,13 @@ export function createCameraRig(
     if (next === flying) return
     stopTravel()
     flying = next
+    local = false
     pressed.clear()
     velocity = [0, 0, 0]
     orbit.enabled = !flying
     if (flying) {
-      look.setFromQuaternion(camera.quaternion)
+      flightBasis.copy(camera.quaternion)
+      look.set(0, 0, 0)
     } else {
       // En orbite, on regarde de nouveau l'objet, depuis là où l'on est.
       orbit.update()
@@ -244,7 +269,7 @@ export function createCameraRig(
     look.x += (event.clientY - drag.y) * LOOK * sensitivity
     look.x = Math.min(PITCH_LIMIT, Math.max(-PITCH_LIMIT, look.x))
     drag = { id: drag.id, x: event.clientX, y: event.clientY }
-    camera.quaternion.setFromEuler(look)
+    camera.quaternion.setFromEuler(look).premultiply(flightBasis)
     onChange()
   }
   const onPointerEnd = () => (drag = null)
@@ -261,13 +286,45 @@ export function createCameraRig(
   element.addEventListener('pointerup', onPointerEnd)
   element.addEventListener('pointercancel', onPointerEnd)
 
+  let pad: PadInput | null = null
+  const stopPad = watchPad((next) => {
+    if (next?.choose && !pad?.choose) selection.handleKey('Enter')
+    if (next?.cancel && !pad?.cancel) selection.handleKey('Escape')
+    pad = next
+    onChange()
+  })
+  const steer = (input: PadInput, dt: number) => {
+    const { x, y, turn, pitch, lift } = input
+    if (!(x || y || turn || pitch || lift)) return
+    stopTravel()
+    const rate = Math.min(0.1, dt) * sensitivity
+    if (flying) {
+      look.y -= turn * rate * 1.6
+      look.x = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, look.x - pitch * rate * 1.6))
+      camera.quaternion.setFromEuler(look).premultiply(flightBasis)
+    } else {
+      if (lift) zoom.zoomBy(Math.exp(-lift * rate * 2))
+      if (x || y || turn || pitch) {
+        spherical.setFromVector3(camera.position)
+        const speed = rate * Math.min(1, altitude() / options.surfaceRadius)
+        spherical.theta -= (turn + x) * speed
+        spherical.phi = Math.min(
+          Math.PI - 0.001,
+          Math.max(0.001, spherical.phi + (pitch + y) * speed),
+        )
+        camera.position.setFromSpherical(spherical)
+        orbit.update()
+      }
+    }
+  }
   const step = (seconds: number) => {
+    if (pad) steer(pad, seconds)
     fitFov()
     if (travel) {
       travel.elapsed += seconds
       const t = travel.elapsed / travel.plan.seconds
       follow(Math.min(1, t))
-      if (t >= 1) stopTravel()
+      if (t >= 1) finishTravel()
       return
     }
     if (!flying) {
@@ -278,15 +335,38 @@ export function createCameraRig(
       orbit.update()
       return
     }
-    const wanted = flightDirection(pressed) ?? [0, 0, 0]
+    let wanted: Vec3 = flightDirection(pressed) ?? [0, 0, 0]
+    if (pad) {
+      offset.set(...wanted)
+      offset.x += pad.x
+      offset.y += pad.lift
+      offset.z += pad.y
+      wanted = offset.clampLength(0, 1).toArray()
+    }
+    const fast = boost || !!pad?.boost
     velocity = options.smooth ? easeVelocity(velocity, wanted, seconds) : wanted
     if (Math.hypot(...velocity) === 0) return
+    if (local) {
+      advanceFlyover(
+        camera.position,
+        flightBasis,
+        look.y,
+        velocity,
+        seconds,
+        fast,
+        options,
+      )
+      camera.quaternion.setFromEuler(look).premultiply(flightBasis)
+      fitNear()
+      onChange()
+      return
+    }
     offset.set(...velocity).applyQuaternion(camera.quaternion)
     const next = flyStep(
       camera.position.toArray(),
       offset.toArray(),
       seconds,
-      boost,
+      fast,
       options,
     )
     camera.position.set(...next)
@@ -296,6 +376,31 @@ export function createCameraRig(
 
   return {
     setFlying,
+    flyover(height: number, complete: () => void) {
+      const { up, basis } = flyoverView(camera.position)
+      const pitch = -0.21
+      const orientation = basis
+        .clone()
+        .multiply(new Quaternion().setFromEuler(new Euler(pitch, 0, 0)))
+      travelTo(up, height, {
+        orientation,
+        complete: () => {
+          local = true
+          flightBasis.copy(flyoverView(camera.position).basis)
+          look.set(pitch, 0, 0)
+          camera.quaternion.setFromEuler(look).premultiply(flightBasis)
+          complete()
+        },
+      })
+    },
+    horizon(
+      up: Vector3,
+      orientation: Quaternion,
+      complete: () => void,
+      height = options.minAltitude,
+    ) {
+      travelTo(up, height, { orientation, complete })
+    },
     setPreferences(preferences: CameraPreferences) {
       sensitivity = preferences.sensitivity
       chosenFov = preferences.fieldOfView
@@ -304,7 +409,7 @@ export function createCameraRig(
     },
     /** Voyage vers ce qui se trouve sous la caméra, à la hauteur d'observation. */
     approach() {
-      travelTo(camera.position.clone(), ARRIVAL * options.surfaceRadius)
+      travelTo(camera.position.clone(), approachHeight(altitude(), options))
     },
     select: selection.select,
     /** Pose la caméra à un endroit donné, en orbite, tournée vers l'objet. */
@@ -332,8 +437,14 @@ export function createCameraRig(
       setFlying(false)
       orbit.reset()
       zoom.reset()
+      // Évite les écarts numériques après les conversions sphériques du vol.
+      camera.position.copy(homePosition)
+      camera.quaternion.copy(homeOrientation)
+      fitNear()
+      onChange()
     },
     dispose() {
+      stopPad()
       window.removeEventListener('keydown', onKeyDown)
       element.removeEventListener('wheel', stopTravel, { capture: true })
       element.removeEventListener('pointerdown', stopTravel, { capture: true })

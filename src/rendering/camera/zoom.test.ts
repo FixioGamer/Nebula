@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { easeAltitude, wheelFactor, zoomAltitude, type ZoomRange } from './zoom.ts'
+import {
+  approachHeight,
+  previewRate,
+  easeAltitude,
+  wheelFactor,
+  zoomAltitude,
+  type ZoomRange,
+} from './zoom.ts'
 
 const range: ZoomRange = { surfaceRadius: 1, minAltitude: 0.05, maxAltitude: 20 }
 
@@ -30,4 +37,18 @@ describe('zoom continu', () => {
     expect(many).toBeGreaterThan(0.1)
     expect(easeAltitude(10, 0.1, 5)).toBe(0.1)
   })
+})
+
+it('approche par paliers jusqu’au dernier survol', () => {
+  let h = 4
+  const steps = []
+  for (let i = 0; i < 5; i++) {
+    h = approachHeight(h, range)
+    steps.push(h)
+  }
+  expect(steps).toEqual([0.4, 0.2, 0.1, 0.05, 0.05])
+})
+it('stabilise la vitesse apparente en approche sans accélérer en orbite', () => {
+  expect(previewRate(0.012) / 0.012).toBeCloseTo(previewRate(0.2) / 0.2)
+  expect(previewRate(8)).toBe(1)
 })

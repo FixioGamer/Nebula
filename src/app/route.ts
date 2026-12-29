@@ -4,6 +4,10 @@
  */
 export type Route =
   | { readonly screen: 'start' }
+  | { readonly screen: 'history' }
+  | { readonly screen: 'alpine' }
+  | { readonly screen: 'surface' }
+  | { readonly screen: 'solar' }
   | { readonly screen: 'create' }
   | { readonly screen: 'library' }
   | { readonly screen: 'bench' }
@@ -12,6 +16,10 @@ export type Route =
 const UNIVERSE = '#/univers/'
 
 export function parseRoute(hash: string): Route {
+  if (hash === '#/temps') return { screen: 'history' }
+  if (hash === '#/mont-blanc') return { screen: 'alpine' }
+  if (hash === '#/surface') return { screen: 'surface' }
+  if (hash === '#/notre-univers') return { screen: 'solar' }
   if (hash === '#/creer') return { screen: 'create' }
   if (hash === '#/banc') return { screen: 'bench' }
   if (hash === '#/bibliotheque') return { screen: 'library' }
@@ -27,6 +35,14 @@ export function parseRoute(hash: string): Route {
 
 export function formatRoute(route: Route): string {
   switch (route.screen) {
+    case 'history':
+      return '#/temps'
+    case 'alpine':
+      return '#/mont-blanc'
+    case 'surface':
+      return '#/surface'
+    case 'solar':
+      return '#/notre-univers'
     case 'start':
       return '#/'
     case 'create':
@@ -42,6 +58,10 @@ export function formatRoute(route: Route): string {
 
 export const ROUTE_TITLES: Record<Route['screen'], string> = {
   start: 'NEBULA',
+  history: 'Voyage dans le temps · NEBULA',
+  alpine: 'Mont Blanc · NEBULA',
+  surface: 'Surface · NEBULA',
+  solar: 'Notre Univers · NEBULA',
   create: 'Créer un univers · NEBULA',
   library: 'Bibliothèque · NEBULA',
   bench: 'Banc d’essai · NEBULA',

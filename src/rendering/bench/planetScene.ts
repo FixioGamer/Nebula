@@ -4,11 +4,12 @@ import {
   Color,
   DataTexture,
   DirectionalLight,
+  DoubleSide,
+  FrontSide,
   LinearFilter,
   LinearMipmapLinearFilter,
   Mesh,
   MeshBasicMaterial,
-  MeshStandardMaterial,
   ObjectSpaceNormalMap,
   PerspectiveCamera,
   Points,
@@ -20,7 +21,11 @@ import {
   Vector3,
   type Material,
 } from 'three'
-import { MeshPhysicalNodeMaterial } from 'three/webgpu'
+import type { SatelliteOrbit } from '../../simulation/index.ts'
+import { CLOUD_HEIGHT } from '../camera/flyover.ts'
+import { createMoon } from '../scene/satellite.ts'
+import { localClouds, localSurface } from '../shaders/localDetail.ts'
+import { MeshStandardNodeMaterial, MeshPhysicalNodeMaterial } from 'three/webgpu'
 import { LIGHT } from '../../config/index.ts'
 import { createNoise } from '../../simulation/index.ts'
 import { createPlanetShadows } from '../shaders/planetShadows.ts'
@@ -41,9 +46,8 @@ function texture(maps: PlanetMaps, data: Uint8Array<ArrayBuffer>, srgb = false) 
 }
 
 /** Étoiles faibles : face à une planète éclairée, l'œil les distingue à peine. */
-function stars() {
-  const noise = createNoise('ciel')
-  const count = 2500
+function stars(seed: string, count: number) {
+  const noise = createNoise(seed)
   const positions = new Float32Array(count * 3)
   for (let i = 0; i < count; i++) {
     const y = 1 - (2 * (i + 0.5)) / count
@@ -75,10 +79,16 @@ function sunDisk() {
 }
 
 /** Très exagéré, comme le relief, pour que les ombres se voient de l'orbite. */
-const CLOUD_RADIUS = 1.006
+export const CLOUD_RADIUS = 1 + CLOUD_HEIGHT
 
 /** La même scène pour les deux moteurs : seul le ciel change d'écriture. */
-export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
+export function createPlanetScene(
+  maps: PlanetMaps,
+  atmosphere: Material,
+  skySeed = 'ciel',
+  count = 2500,
+  detail?: { seed: string; levels: number; orbit: SatelliteOrbit },
+) {
   const scene = new Scene()
   // Fond opaque : sur un fond transparent, le halo disparaît avec le moteur récent.
   scene.background = new Color(0x000000)
@@ -87,7 +97,14 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
 
   const sun = new DirectionalLight(LIGHT.sunColor, SUN_INTENSITY)
   sun.position.set(...SUN_DIRECTION)
-  scene.add(sun, stars(), sunDisk())
+  const background = stars(skySeed, count)
+  const disk = sunDisk()
+  scene.add(sun, background, disk)
+  const moon = detail ? createMoon(detail.seed, detail.orbit) : null
+  if (moon) {
+    background.scale.setScalar(2)
+    scene.add(moon)
+  }
 
   const textures = {
     map: texture(maps, maps.color, true),
@@ -112,17 +129,34 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
     specularColorMap: textures.specularColorMap,
     metalness: 0,
   })
+  if (detail)
+    Object.assign(
+      ground,
+      localSurface(detail.seed, maps.coverage.family, detail.levels, textures),
+    )
   ground.outputNode = shadows.outputNode
-  const surface = new Mesh(new SphereGeometry(1, 256, 128), ground)
+  const segments = maps.width >= 4096 ? 768 : maps.width >= 2048 ? 512 : 256
+  const surface = new Mesh(new SphereGeometry(1, segments, segments / 2), ground)
   const clouds = new Mesh(
-    new SphereGeometry(CLOUD_RADIUS, 256, 128),
-    new MeshStandardMaterial({
+    new SphereGeometry(CLOUD_RADIUS, segments, segments / 2),
+    new MeshStandardNodeMaterial({
       map: textures.clouds,
+      side:
+        detail && maps.coverage.family !== 'gas' && maps.coverage.family !== 'neptune'
+          ? DoubleSide
+          : FrontSide,
       transparent: true,
       depthWrite: false,
       roughness: 1,
     }),
   )
+  if (detail)
+    clouds.material.colorNode = localClouds(
+      detail.seed,
+      maps.coverage.family,
+      detail.levels,
+      textures.clouds,
+    )
   clouds.renderOrder = 1
   const sky = new Mesh(new SphereGeometry(ATMOSPHERE.radius * 1.002, 128, 64), atmosphere)
   sky.renderOrder = 2
@@ -135,6 +169,26 @@ export function createPlanetScene(maps: PlanetMaps, atmosphere: Material) {
   return {
     scene,
     camera,
+    placeMoon(center: Vector3) {
+      if (!moon) return
+      moon.position.copy(center)
+      moon.lookAt(0, 0, 0)
+    },
+    // Enveloppe céleste à l’infini pour la scène d’univers.
+    alignSky(observer: Vector3) {
+      background.position.copy(observer)
+      // Approximation de la perte de contraste du ciel dans la haute atmosphère.
+      const distance = observer.length()
+      const inside = Math.min(1, Math.max(0, (ATMOSPHERE.radius - distance) / 0.013))
+      const daylight = Math.min(
+        1,
+        Math.max(0, (observer.dot(worldSun) / distance + 0.19) / 0.14),
+      )
+      background.material.color
+        .setHex(0x555a66)
+        .multiplyScalar(1 - 0.98 * inside * daylight)
+      disk.position.set(...SUN.center).add(observer)
+    },
     rotate(seconds: number) {
       surface.rotation.y += seconds * 0.012
       clouds.rotation.y += seconds * 0.015

@@ -581,3 +581,35 @@ main.photo-hud {
   border-radius: var(--radius-control);
   font-size: var(--text-small);
 }
+
+.world-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+  margin-block: var(--space-2);
+}
+.world-list {
+  display: grid;
+  gap: var(--space-1);
+}
+.world-list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: var(--space-1);
+}
+.world-list button[aria-current] {
+  opacity: 1;
+  color: var(--color-sulfur);
+}
+.grades {
+  border: 1px solid #455573;
+  margin: 1rem 0;
+}
+.grades button.secondary {
+  width: 27%;
+  margin: 0.3rem;
+}

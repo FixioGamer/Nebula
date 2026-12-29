@@ -11,6 +11,7 @@ import {
 } from './laws.ts'
 import {
   ASTRONOMICAL_UNIT,
+  convertLength,
   EARTH_REFERENCE as EARTH,
   LIGHT_YEAR,
   PARSEC,
@@ -50,4 +51,11 @@ describe('lois physiques', () => {
     expect(plain(formatMass(EARTH.mass))).toBe('1 masse terrestre')
     expect(plain(formatTemperature(SUN.temperature))).toBe('5 772 K (5 499 °C)')
   })
+})
+
+it('convertit les distances astronomiques signées sans perdre les unités', () => {
+  expect(convertLength(1, 'au', 'km')).toBe(149597870.7)
+  expect(convertLength(1, 'pc', 'al')).toBeCloseTo(3.26156, 4)
+  expect(convertLength(convertLength(-8.1, 'al', 'au'), 'au', 'al')).toBeCloseTo(-8.1, 12)
+  expect(() => convertLength(Infinity, 'm', 'au')).toThrow()
 })

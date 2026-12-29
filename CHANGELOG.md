@@ -1,5 +1,30 @@
 # Journal des modifications
 
+## 2026-12-29 — Du sable aux crêtes
+
+- Sur Aster, double-clic pour examiner le sable à un endroit précis, avec sillons et creux. Retour au cadrage précédent et export PNG 8K dans la loupe et sur le Mont-Blanc.
+- Aster propose une loupe sur un échantillon de grains en 3D avec échelle et ombres. Le Mont-Blanc gagne une vue au téléobjectif et des strates simulées. [Parcours et limites](docs/VOYAGE_TEMPS.md).
+
+## 2026-12-27 — Massif du Mont-Blanc
+
+- [Trois vues alpines](docs/VOYAGE_TEMPS.md) avec données de terrain, texture de roche et réglage de 0 à 10. Sur Aster, réduction de la brume et ajout de la texture aux parois.
+
+## 2026-12-27 — Aster, seconde passe
+
+- Relief plus dense, pierres intermédiaires de quatre formes, fissures et grains de sable en Ultra. Diagnostic de démarrage, aperçu fixe et reprise sans anticrénelage.
+
+## 2026-12-27 — Aster
+
+- [Essai au sol](docs/VOYAGE_TEMPS.md) avec deux hauteurs de caméra et trois niveaux de détail sur un même site rocheux fictif.
+
+## 2026-12-27 — Voyage dans le temps
+
+- Frise narrative à vingt chapitres, lecture réversible et comparaison graphique à exposition fixe. [Plan détaillé](docs/VOYAGE_TEMPS.md).
+
+## 2026-12-27 — Notre Univers
+
+- Atlas des huit planètes, calcul orbital approché du JPL, zoom et lecture dans les deux sens de l’an 1 à 2999. Voir [les limites et la suite](docs/NOTRE_UNIVERS.md).
+
 ## 0.0.0 — 2026-12-23
 
 - Étape 01 : analyse de l'environnement.
@@ -67,3 +92,15 @@
 
 - Étape 029 : mode photo du banc (pause de la rotation et des nuages, panneaux et marqueur masqués, pleine résolution du préréglage, capture PNG, retour au cadrage et aux réglages précédents). Reprise du projet sur la base de `main` et état des 440 étapes documenté.
 - Étape 030 — [Revue artistique en cinq vues](docs/revue-030/README.md). Tourbillons nuageux propres à chaque graine, transition des rivages, atténuation des reflets nocturnes et nouveaux cadrages du bord et des côtes.
+- Étape 031 — [Aperçu orbital](docs/orbite/README.md) déterministe dans chaque univers. Les textures sont calculées hors du fil principal et le compteur suit la boucle de rendu.
+- Étape 047 — Fiches de la planète et de son étoile. Les statistiques de surface tiennent compte de la latitude. Les géantes montrent une enveloppe atmosphérique sans terrain.
+- Étape 025, partielle — Sept matériaux procéduraux alimentent les cartes de couleur, de normales et de rugosité. Le banc conserve son profil fixe.
+
+## 2026-12-27
+
+- [Étape 048, première partie](docs/orbite/048.md) — Voyage vers le crépuscule et passage en vol libre. Orientation du ciel, diamètre apparent et flux de référence. Carte Ultra progressive dans l’univers, résolution active dans le HUD et éclat lumineux pour les préréglages concernés.
+- [Étape 048.4](docs/orbite/048.md#survol-rapproché) — Approches successives, rotation de présentation ralentie en survol et détails locaux progressifs des matières et des nuages. Comparaison avant et après sur un désert.
+- [Étape 048.5](docs/orbite/048.md#observer-une-lune) — Première lune fictive liée à la date de l’univers. Orbite circulaire à deux corps, parallaxe en vol libre, phases et commande « Voir la lune ». La fiche indique la période et les dimensions.
+- [Étape 048.6a](docs/orbite/048.md#survol-à-altitude-constante) — Survol avec transport du repère tangent, altimètre et limites de descente par famille. Grain des surfaces, nuages visibles depuis le dessous et filaments des géantes.
+- Étapes 049 à 052 — Manette standard, distances à la lune, conversions astronomiques et [navigation par adresse](docs/orbite/README.md). La hiérarchie spatiale de la 052 reste partielle.
+- Étape 052 — Repères locaux reliés par translations en mètres. La fiche lunaire indique le diamètre apparent, la hauteur et le masquage par la planète.

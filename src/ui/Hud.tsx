@@ -5,6 +5,7 @@ import { useQuiet } from './useQuiet.ts'
 
 interface Props {
   readonly universe: UniverseDefinition
+  readonly textureWidth?: number
   readonly frameRate: number | null
   readonly sceneStatus: 'loading' | 'ready' | 'unavailable'
   readonly inspection: Inspection
@@ -14,6 +15,13 @@ interface Props {
   readonly onRecenter: () => void
   readonly flying: boolean
   readonly onToggleFlight: () => void
+  readonly altitude?: number | null
+  readonly giant?: boolean
+  readonly onFlyover?: () => void
+  readonly onWorlds?: () => void
+  readonly location?: string
+  readonly onMoon?: () => void
+  readonly onHorizon?: () => void
   readonly onApproach: () => void
   /** Contrôles affichés en bas, même quand les informations sont masquées. */
   readonly children?: ReactNode
@@ -30,8 +38,7 @@ const dateFormat = new Intl.DateTimeFormat('fr-FR', {
 
 const SCENE_NOTES = {
   loading: 'Préparation de la scène 3D…',
-  ready:
-    'Scène de travail : l’objet central est un témoin, l’univers n’est pas encore généré.',
+  ready: 'Aperçu orbital · Planète issue de la graine. Évolution cosmique à venir.',
   unavailable: 'La 3D est indisponible sur ce navigateur.',
 }
 
@@ -39,6 +46,7 @@ const SCENE_NOTES = {
 export function Hud({
   universe,
   frameRate,
+  textureWidth,
   sceneStatus,
   inspection,
   onOpenSettings,
@@ -48,6 +56,13 @@ export function Hud({
   flying,
   onToggleFlight,
   onApproach,
+  altitude,
+  giant,
+  onFlyover,
+  onWorlds,
+  location,
+  onMoon,
+  onHorizon,
   children,
   selection,
   fades = false,
@@ -71,6 +86,11 @@ export function Hud({
         >
           Inspecter
         </button>
+        {onWorlds && (
+          <button type="button" className="secondary" onClick={onWorlds}>
+            Mondes
+          </button>
+        )}
         {sceneStatus === 'ready' && (
           <button
             type="button"
@@ -87,6 +107,42 @@ export function Hud({
         {sceneStatus === 'ready' && (
           <button type="button" className="secondary" onClick={onApproach}>
             Approcher l’objet
+          </button>
+        )}
+        {sceneStatus === 'ready' && onFlyover && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={(event) => {
+              event.currentTarget.blur()
+              onFlyover()
+            }}
+          >
+            {giant ? 'Survoler les nuages' : 'Survoler la surface'}
+          </button>
+        )}
+        {sceneStatus === 'ready' && onMoon && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={(event) => {
+              event.currentTarget.blur()
+              onMoon()
+            }}
+          >
+            Voir la lune
+          </button>
+        )}
+        {sceneStatus === 'ready' && onHorizon && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={(event) => {
+              event.currentTarget.blur()
+              onHorizon()
+            }}
+          >
+            Voir le crépuscule
           </button>
         )}
         {sceneStatus === 'ready' && (
@@ -118,10 +174,35 @@ export function Hud({
             <dl>
               <dt>Graine</dt>
               <dd>{universe.seed}</dd>
+              {location && (
+                <>
+                  <dt>Destination</dt>
+                  <dd>{location}</dd>
+                </>
+              )}
               <dt>Créé le</dt>
               <dd>{dateFormat.format(universe.createdAt)}</dd>
+              {textureWidth && sceneStatus === 'ready' ? (
+                <>
+                  <dt>Carte planétaire</dt>
+                  <dd>
+                    {textureWidth} × {textureWidth / 2} px
+                  </dd>
+                </>
+              ) : null}
+              {sceneStatus === 'ready' && altitude != null && (
+                <>
+                  <dt>{giant ? 'Au-dessus des nuages' : 'Altitude de référence'}</dt>
+                  <dd>
+                    {(altitude / 1000).toLocaleString('fr-FR', {
+                      maximumFractionDigits: 2,
+                    })}{' '}
+                    km
+                  </dd>
+                </>
+              )}
               <dt>Images par seconde</dt>
-              <dd>{frameRate ?? 'mesure en cours'}</dd>
+              <dd>{sceneStatus === 'ready' ? (frameRate ?? '—') : '—'}</dd>
             </dl>
             <p className="muted">{SCENE_NOTES[sceneStatus]}</p>
             {sceneStatus === 'ready' && flying && (

@@ -2,12 +2,13 @@ import { serveJob } from '../../jobs/jobs.ts'
 import { generatePlanetMaps, type PlanetMaps } from './planetMaps.ts'
 
 export interface PlanetRequest {
+  readonly varied: boolean
   readonly seed: string
   readonly width: number
 }
 
-serveJob<PlanetRequest, PlanetMaps>(({ seed, width }, onProgress) => {
-  const maps = generatePlanetMaps(seed, width, onProgress)
+serveJob<PlanetRequest, PlanetMaps>(({ seed, width, varied }, onProgress) => {
+  const maps = generatePlanetMaps(seed, width, onProgress, varied)
   return {
     result: maps,
     transfer: [

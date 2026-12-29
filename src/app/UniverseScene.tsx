@@ -1,4 +1,8 @@
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
+import type { Observation } from '../simulation/index.ts'
+import type { PlanetMaps } from '../rendering/bench/planetMaps.ts'
+import { lazy, Suspense, useEffect, useCallback, useMemo, useState } from 'react'
+import { GRAPHICS_PRESETS } from '../config/index.ts'
+import { usePlanetMaps } from './usePlanetMaps.ts'
 import { useSettings } from '../state/index.ts'
 import { logging } from './logging.ts'
 import { OptionalScenery } from './scenery.tsx'
@@ -14,20 +18,46 @@ const MainScene = lazy(() => import('../rendering/scene/MainScene.tsx'))
 export type SceneStatus = 'loading' | 'ready' | 'unavailable'
 
 interface Props {
+  readonly onResolution: (size: number) => void
+  readonly onCoverage: (coverage: PlanetMaps['coverage'] | null) => void
+  readonly seed: string
+  readonly onFrame: (time: number | null) => void
   readonly onStatus: (status: SceneStatus) => void
   readonly recenter: number
   readonly flying: boolean
   readonly approach: number
+  readonly orbit: import('../simulation/index.ts').SatelliteOrbit
+  readonly clock: import('../simulation/index.ts').ClockState
+  readonly flyover: number
+  readonly onDistances: (reading: Observation) => void
+  readonly moon: number
+  readonly horizon: number
+  readonly onFlight: (value: boolean) => void
   readonly selected: string | null
   readonly onSelect: (id: string | null) => void
 }
 
 /** Charge la scène principale à la demande et rend compte de son état. */
-export function UniverseScene({
+export function UniverseScene(props: Props) {
+  const quality = useSettings((state) => state.quality)
+  return <SceneContent key={props.seed + '-' + quality} {...props} />
+}
+function SceneContent({
+  seed,
+  onFrame,
+  onCoverage,
+  onResolution,
   onStatus,
   recenter,
   flying,
   approach,
+  flyover,
+  onDistances,
+  moon,
+  orbit,
+  clock,
+  horizon,
+  onFlight,
   selected,
   onSelect,
 }: Props) {
@@ -55,7 +85,19 @@ export function UniverseScene({
     })
   }, [onStatus])
 
-  if (!available) return null
+  const { maps, failed } = usePlanetMaps(
+    seed,
+    GRAPHICS_PRESETS[quality].textureWidth,
+    true,
+  )
+  useEffect(() => {
+    onResolution(maps?.width ?? 0)
+    onCoverage(maps?.coverage ?? null)
+  }, [maps, onCoverage, onResolution])
+  useEffect(() => {
+    onStatus(!available || failed || losses > MAX_LOSSES ? 'unavailable' : 'loading')
+  }, [available, failed, onStatus, losses])
+  if (!available || !maps || failed) return null
   if (losses > MAX_LOSSES) return null
 
   return (
@@ -64,13 +106,23 @@ export function UniverseScene({
         <Suspense fallback={null}>
           {/* Certains réglages exigent un nouveau rendu 3D. */}
           <MainScene
-            key={`${quality}-${losses}`}
+            maps={maps}
+            seed={seed}
+            onFrame={onFrame}
+            key={`${seed}-${quality}-${losses}`}
             quality={quality}
             onReady={onReady}
             onLost={onLost}
             recenter={recenter}
             flying={flying}
             approach={approach}
+            horizon={horizon}
+            flyover={flyover}
+            onDistances={onDistances}
+            moon={moon}
+            orbit={orbit}
+            clock={clock}
+            onFlight={onFlight}
             view={view}
             selected={selected}
             onSelect={onSelect}

@@ -8,7 +8,7 @@ const SECTIONS = [
     commands: [
       ['Tourner', 'glisser, ou les flèches'],
       ['Zoomer', 'molette, pincement, ou + et −'],
-      ['S’approcher d’un lieu', 'double-clic'],
+      ['S’approcher d’un lieu', 'double-clic, à répéter pour descendre'],
     ],
   },
   {
@@ -22,10 +22,29 @@ const SECTIONS = [
   {
     title: 'Vol libre',
     commands: [
+      [
+        'Cadrer le satellite dans un univers',
+        'Voir la lune, de préférence en pause à grande vitesse',
+      ],
       ['Avancer, reculer, aller de côté', 'Z Q S D, ou les flèches'],
+      [
+        'Survoler la surface ou les nuages',
+        'Les flèches suivent la courbure à altitude constante, même si tu regardes vers le bas.',
+      ],
       ['Monter, descendre', 'Espace, C'],
       ['Accélérer', 'Maj'],
       ['Regarder', 'glisser'],
+    ],
+  },
+  {
+    title: 'Manette standard',
+    commands: [
+      ['Tourner en orbite', 'stick gauche ou droit'],
+      ['Avancer et se déplacer en vol', 'stick gauche'],
+      ['Regarder en vol', 'stick droit'],
+      ['Zoomer en orbite, monter ou descendre en vol', 'gâchettes droite et gauche'],
+      ['Accélérer en vol', 'bouton supérieur droit'],
+      ['Sélection suivante, annuler', 'bouton du bas, bouton de droite'],
     ],
   },
   {
@@ -43,7 +62,7 @@ export function CommandsWindow({ onClose }: { readonly onClose: () => void }) {
     <Window title="Commandes" onClose={onClose}>
       <p className="muted">
         Les touches agissent sur la vue quand aucun bouton n’est sélectionné : cliquez
-        d’abord dans la vue. La manette n’est pas encore gérée.
+        d’abord dans la vue. Pour activer une manette standard, appuyer sur un bouton.
       </p>
       {SECTIONS.map(({ title, commands }) => (
         <section key={title} aria-label={title}>
